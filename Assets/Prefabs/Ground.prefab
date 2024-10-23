@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6316820185434208636}
   - component: {fileID: 2883597083495741298}
   - component: {fileID: 197640547724761724}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Ground
   m_TagString: Ground
   m_Icon: {fileID: 0}
@@ -92,7 +92,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7144643210815492628}
   - component: {fileID: 6987817408324873055}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Ground Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
