@@ -182,7 +182,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   movementSpeed: 1
-  jumpSpeed: 10
+  jumpSpeed: 9
   maxSpeed: 4
   horizontalInAirDampening: 0.8
   fallFactor: 3

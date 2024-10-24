@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class ArrowKeyMovement : MonoBehaviour
+public class BasicMovement : MonoBehaviour
 {
     Rigidbody rb;
     public float movementSpeed = 3f;
@@ -28,10 +28,6 @@ public class ArrowKeyMovement : MonoBehaviour
     {
         UpdateHorizontal();
         CheckIfGrounded();
-        //if (Input.GetKeyDown(KeyCode.Space))
-        //{
-        //    Debug.Log("trying to jump, on ground is" + on_ground);
-        //}
         if (Input.GetKeyDown(KeyCode.Space) && on_ground)
         {
             EventBus.Publish<JumpEvent>(new JumpEvent(true));
@@ -80,17 +76,6 @@ public class ArrowKeyMovement : MonoBehaviour
         rb.velocity = new Vector2(horizontal_velocity, rb.velocity.y);
     }
 
-    //private void OnCollisionEnter(Collision collision)
-    //{
-    //    //Debug.Log("Player ran into " + collision.gameObject);
-    //    if ((collision.transform.CompareTag("Ground") || collision.transform.CompareTag("Box")) && !on_ground)
-    //    {
-    //        EventBus.Publish<JumpEvent>(new JumpEvent(false));
-    //        on_ground = true;
-    //        jumping = false;
-    //    }
-    //}
-
     void CheckIfGrounded()
     {
         RaycastHit hit1;
@@ -122,7 +107,7 @@ public class ArrowKeyMovement : MonoBehaviour
             {
                 if (!on_ground)
                 {
-                    Debug.Log("Detected the ground/box, publishing that jumping ended");
+                    //Debug.Log("Detected the ground/box, publishing that jumping ended");
                     EventBus.Publish<JumpEvent>(new JumpEvent(false));
                 }
                 return true;
