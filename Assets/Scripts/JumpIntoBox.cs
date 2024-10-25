@@ -110,7 +110,7 @@ public class JumpIntoBox : MonoBehaviour
 
 
         // change to dead
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(0.5f);
 
         elapsedTime = 0.0f;
         while (elapsedTime < jumpDuration)
