@@ -122,15 +122,11 @@ public class BasicMovement : MonoBehaviour
     {
         if (hit.collider != null)
         {
-            if (hit.collider.transform.CompareTag("Ground") || hit.collider.transform.CompareTag("Box"))
+            if (hit.collider.transform.CompareTag("Ground"))
             {
                 if (!on_ground)
                 {
-                    if (hit.collider.transform.CompareTag("Box"))
-                    {
-                        Debug.Log("landed on box");
-                        hss.toggleState();
-                    }
+                    
                     //Debug.Log("Detected the ground/box, publishing that jumping ended");
                     EventBus.Publish<JumpEvent>(new JumpEvent(false));
                 }

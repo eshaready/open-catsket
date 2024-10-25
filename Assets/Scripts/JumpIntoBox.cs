@@ -12,7 +12,8 @@ public class JumpIntoBox : MonoBehaviour
     Rigidbody rb;
     Rigidbody boxRb;
     BoxCollider boxColl;
-   
+    HasSuperStates hss;
+
 
     // Start is called before the first frame update
     void Start()
@@ -21,6 +22,7 @@ public class JumpIntoBox : MonoBehaviour
         inBox = false;
         isJumping = false;
         rb = GetComponent<Rigidbody>();
+        hss = GetComponent<HasSuperStates>();
     }
 
     // Update is called once per frame
@@ -111,6 +113,7 @@ public class JumpIntoBox : MonoBehaviour
 
         // change to dead
         yield return new WaitForSeconds(0.5f);
+        hss.toggleState();
 
         elapsedTime = 0.0f;
         while (elapsedTime < jumpDuration)
