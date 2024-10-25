@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 public class BasicMovement : MonoBehaviour
 {
     Rigidbody rb;
+    HasSuperStates hss;
     public float movementSpeed = 3f;
     public float jumpSpeed = 1f;
     public float maxSpeed = 5f;
@@ -13,14 +14,15 @@ public class BasicMovement : MonoBehaviour
     bool jumping;
     bool stopjumping;
     public float horizontalInAirDampening = 0.9f;
-    public float fallFactor = 3.0f;
+    public float fallFactor = 4.0f;
 
     // Start is called before the first frame update
-    void Start()
+    void Awake()
     {
         on_ground = false;
         jumping = false;
         rb = GetComponent<Rigidbody>();
+        hss = GetComponent<HasSuperStates>();
     }
 
     // Update is called once per frame
@@ -37,6 +39,22 @@ public class BasicMovement : MonoBehaviour
         if (Input.GetKeyUp(KeyCode.Space) && !on_ground)
         {
             stopjumping = true;
+        }
+    }
+
+    public void updatePhysicsBasedOnState(HasSuperStates.SuperState state)
+    {
+        switch (state)
+        {
+            case HasSuperStates.SuperState.GHOST:
+                maxSpeed = 3f;
+                fallFactor = 1.0f;
+                break;
+            case HasSuperStates.SuperState.ALIVE:
+            default:
+                maxSpeed = 5f;
+                fallFactor = 4.0f;
+                break;
         }
     }
 
@@ -65,9 +83,9 @@ public class BasicMovement : MonoBehaviour
         {
             horizontal_velocity = maxSpeed;
         }
-        else if (horizontal_velocity < maxSpeed * -1)
+        else if (horizontal_velocity < -maxSpeed)
         {
-            horizontal_velocity = maxSpeed * -1;
+            horizontal_velocity = -maxSpeed;
         }
         if (!on_ground)
         {
@@ -93,7 +111,8 @@ public class BasicMovement : MonoBehaviour
         if (CheckColliderGrounded(hit1) || CheckColliderGrounded(hit2) || CheckColliderGrounded(hit3))
         {
             on_ground = true;
-        } else
+        }
+        else
         {
             on_ground = false;
         }
@@ -103,10 +122,11 @@ public class BasicMovement : MonoBehaviour
     {
         if (hit.collider != null)
         {
-            if (hit.collider.transform.CompareTag("Ground") || hit.collider.transform.CompareTag("Box"))
+            if (hit.collider.transform.CompareTag("Ground"))
             {
                 if (!on_ground)
                 {
+                    
                     //Debug.Log("Detected the ground/box, publishing that jumping ended");
                     EventBus.Publish<JumpEvent>(new JumpEvent(false));
                 }

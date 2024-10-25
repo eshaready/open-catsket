@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2243141878339652504}
   - component: {fileID: 7286487683538497287}
+  - component: {fileID: 6659166948144728876}
   m_Layer: 0
   m_Name: Cat Sprite
   m_TagString: Untagged
@@ -73,7 +74,7 @@ SpriteRenderer:
   m_SortingLayerID: 2012512437
   m_SortingLayer: 3
   m_SortingOrder: 2
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Sprite: {fileID: -9095717837082945937, guid: 207ee8102dd4143d288186ef0be518ee, type: 3}
   m_Color: {r: 0.4528302, g: 0.2951419, b: 0.21146315, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -84,6 +85,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &6659166948144728876
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3670446971847998103}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dfb765b04949456ab5975a1c583458e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  color: {r: 1, g: 1, b: 1, a: 1}
+  color_alive: {r: 0.4509804, g: 0.29411766, b: 0.21176471, a: 1}
+  color_ghost: {r: 0.8490566, g: 0.8490566, b: 0.8490566, a: 0.7294118}
 --- !u!1 &7162634377994547556
 GameObject:
   m_ObjectHideFlags: 0
@@ -97,6 +113,7 @@ GameObject:
   - component: {fileID: 20614603118623090}
   - component: {fileID: 5441742745281919099}
   - component: {fileID: 3059826191576693416}
+  - component: {fileID: 879506333932420014}
   m_Layer: 0
   m_Name: Cat
   m_TagString: Player
@@ -199,3 +216,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1df1e86f7557e456b82a7066e7cd36f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &879506333932420014
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7162634377994547556}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a04c54772aa024cfd92cb3ac1724c889, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hcs: {fileID: 0}
+  bm: {fileID: 0}
+  state: 0
