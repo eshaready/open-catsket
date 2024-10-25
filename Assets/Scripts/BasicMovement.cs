@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class ArrowKeyMovement : MonoBehaviour
+public class BasicMovement : MonoBehaviour
 {
     Rigidbody rb;
     public float movementSpeed = 3f;
@@ -27,6 +27,7 @@ public class ArrowKeyMovement : MonoBehaviour
     void Update()
     {
         UpdateHorizontal();
+        CheckIfGrounded();
         if (Input.GetKeyDown(KeyCode.Space) && on_ground)
         {
             EventBus.Publish<JumpEvent>(new JumpEvent(true));
@@ -75,14 +76,51 @@ public class ArrowKeyMovement : MonoBehaviour
         rb.velocity = new Vector2(horizontal_velocity, rb.velocity.y);
     }
 
-    private void OnCollisionEnter(Collision collision)
+    void CheckIfGrounded()
     {
-        //Debug.Log("Player ran into " + collision.gameObject);
-        if (collision.transform.CompareTag("Ground") && !on_ground)
+        RaycastHit hit1;
+        RaycastHit hit2;
+        RaycastHit hit3;
+
+        Physics.Raycast(transform.position, new Vector3(0, -0.5f, 0), out hit1, 0.5f);
+        Physics.Raycast(transform.position - new Vector3(-0.5f, 0, 0), new Vector3(0, -0.5f, 0), out hit2, 0.5f);
+        Physics.Raycast(transform.position + new Vector3(-0.5f, 0, 0), new Vector3(0, -0.5f, 0), out hit3, 0.5f);
+
+        Debug.DrawRay(transform.position, new Vector3(0, -0.5f, 0), Color.blue);
+        Debug.DrawRay(transform.position - new Vector3(-0.5f, 0, 0), new Vector3(0, -0.5f, 0), Color.blue);
+        Debug.DrawRay(transform.position + new Vector3(-0.5f, 0, 0), new Vector3(0, -0.5f, 0), Color.blue);
+
+        if (CheckColliderGrounded(hit1) || CheckColliderGrounded(hit2) || CheckColliderGrounded(hit3))
         {
-            EventBus.Publish<JumpEvent>(new JumpEvent(false));
             on_ground = true;
-            jumping = false;
+        } else
+        {
+            on_ground = false;
+        }
+    }
+
+    bool CheckColliderGrounded(RaycastHit hit)
+    {
+        if (hit.collider != null)
+        {
+            if (hit.collider.transform.CompareTag("Ground") || hit.collider.transform.CompareTag("Box"))
+            {
+                if (!on_ground)
+                {
+                    //Debug.Log("Detected the ground/box, publishing that jumping ended");
+                    EventBus.Publish<JumpEvent>(new JumpEvent(false));
+                }
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+        else
+        {
+            //removing this actually allows double jumps lol
+            return false;
         }
     }
 }
