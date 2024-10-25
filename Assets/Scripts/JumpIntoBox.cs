@@ -7,12 +7,20 @@ public class JumpIntoBox : MonoBehaviour
     bool catNearBox;
     bool inBox;
     GameObject nearestBox;
+    float jumpDuration = 0.2f;
+    bool isJumping;
+    Rigidbody rb;
+    Rigidbody boxRb;
+    BoxCollider boxColl;
+   
 
     // Start is called before the first frame update
     void Start()
     {
         catNearBox = false;
         inBox = false;
+        isJumping = false;
+        rb = GetComponent<Rigidbody>();
     }
 
     // Update is called once per frame
@@ -20,8 +28,10 @@ public class JumpIntoBox : MonoBehaviour
     {
         if (catNearBox && !inBox)
         {
-            if (Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.RightShift))
+            if (Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.RightShift) && !isJumping && !inBox)
             {
+                StartCoroutine(JumpingAnimation());
+                
                 // we want to actually get into the box
                 // lerp the cat into the box
                 // do changes to switch it into a dead cat
@@ -36,6 +46,9 @@ public class JumpIntoBox : MonoBehaviour
         {
             catNearBox = true;
             nearestBox = other.gameObject;
+            boxRb = nearestBox.GetComponentInParent<Rigidbody>();
+            boxColl = nearestBox.transform.parent.GetComponent<BoxCollider>();
+            Debug.Log("Cat is touching box");
         }
     }
 
@@ -45,6 +58,83 @@ public class JumpIntoBox : MonoBehaviour
         {
             catNearBox = false;
             nearestBox = null;
+           
+            inBox = false; // for testing rn
+            Debug.Log("Cat is no longer touching box");
         }
+    }
+
+
+    IEnumerator JumpingAnimation()
+    {
+        
+        isJumping = true;
+        inBox = true;
+        Vector2 priorPosition = transform.position;
+        Vector2 priorPeakPosition = priorPosition;
+        priorPeakPosition.y += 1;
+
+        // needs two vectors so we can jump up and then in
+        Vector2 boxPosition = nearestBox.transform.position;
+        Vector2 boxPeakPosition = boxPosition;
+        boxPeakPosition.y += 1;
+
+        Vector2 startPosition = transform.position;
+        float elapsedTime = 0.0f;
+
+        boxRb.isKinematic = true;
+        boxColl.enabled = false;
+
+        
+
+        // first we jump UP above the box
+        while (elapsedTime < jumpDuration)
+        {
+            transform.position = Vector2.Lerp(startPosition, boxPeakPosition, (elapsedTime/jumpDuration));
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+        //transform.position = boxPeakPosition; // i've had issues and problems if i don't assure position is good
+        elapsedTime = 0.0f; // reset so we can lerp again
+
+        
+       
+        while (elapsedTime < jumpDuration)
+        {
+            transform.position = Vector2.Lerp(boxPeakPosition, boxPosition, (elapsedTime / jumpDuration));
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+        //transform.position = boxPosition;
+
+
+
+        // change to dead
+        yield return new WaitForSeconds(2f);
+
+        elapsedTime = 0.0f;
+        while (elapsedTime < jumpDuration)
+        {
+            transform.position = Vector2.Lerp(boxPosition, priorPeakPosition, (elapsedTime / jumpDuration));
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+
+        elapsedTime = 0.0f;
+
+        while (elapsedTime < jumpDuration)
+        {
+            transform.position = Vector2.Lerp(priorPeakPosition, priorPosition, (elapsedTime / jumpDuration));
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+
+        // aaand we're back!
+
+        isJumping = false;
+        inBox = false;
+        boxRb.isKinematic = false;
+        boxColl.enabled = true;
+
     }
 }
