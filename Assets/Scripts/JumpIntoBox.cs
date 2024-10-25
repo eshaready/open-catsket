@@ -9,6 +9,9 @@ public class JumpIntoBox : MonoBehaviour
     GameObject nearestBox;
     float jumpDuration = 0.2f;
     bool isJumping;
+    Rigidbody rb;
+    Rigidbody boxRb;
+    BoxCollider boxColl;
    
 
     // Start is called before the first frame update
@@ -17,6 +20,7 @@ public class JumpIntoBox : MonoBehaviour
         catNearBox = false;
         inBox = false;
         isJumping = false;
+        rb = GetComponent<Rigidbody>();
     }
 
     // Update is called once per frame
@@ -42,6 +46,8 @@ public class JumpIntoBox : MonoBehaviour
         {
             catNearBox = true;
             nearestBox = other.gameObject;
+            boxRb = nearestBox.GetComponentInParent<Rigidbody>();
+            boxColl = nearestBox.transform.parent.GetComponent<BoxCollider>();
             Debug.Log("Cat is touching box");
         }
     }
@@ -52,13 +58,16 @@ public class JumpIntoBox : MonoBehaviour
         {
             catNearBox = false;
             nearestBox = null;
+           
             inBox = false; // for testing rn
             Debug.Log("Cat is no longer touching box");
         }
     }
 
+
     IEnumerator JumpingAnimation()
     {
+        
         isJumping = true;
         inBox = true;
         Vector2 priorPosition = transform.position;
@@ -72,6 +81,11 @@ public class JumpIntoBox : MonoBehaviour
 
         Vector2 startPosition = transform.position;
         float elapsedTime = 0.0f;
+
+        boxRb.isKinematic = true;
+        boxColl.enabled = false;
+
+        
 
         // first we jump UP above the box
         while (elapsedTime < jumpDuration)
@@ -96,7 +110,7 @@ public class JumpIntoBox : MonoBehaviour
 
 
         // change to dead
-        yield return new WaitForSeconds(0.7f);
+        yield return new WaitForSeconds(2f);
 
         elapsedTime = 0.0f;
         while (elapsedTime < jumpDuration)
@@ -119,5 +133,8 @@ public class JumpIntoBox : MonoBehaviour
 
         isJumping = false;
         inBox = false;
+        boxRb.isKinematic = false;
+        boxColl.enabled = true;
+
     }
 }
