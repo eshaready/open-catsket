@@ -72,7 +72,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 2012512437
   m_SortingLayer: 3
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 0.5566038, g: 0.41707778, b: 0.31243324, a: 1}
   m_FlipX: 0
@@ -179,7 +179,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8508839105710380101}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: b046c56f7fd594df8b03dab2cb22e3b6, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0

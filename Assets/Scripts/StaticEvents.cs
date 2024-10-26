@@ -4,20 +4,25 @@ using UnityEngine;
 
 public class LevelCompleteEvent
 {
-    public int level;
+    public string current_level;
+    public string next_level;
 
-    public LevelCompleteEvent(int _level)
+    public LevelCompleteEvent(string _curr_level, string _next_level)
     {
-        level = _level;
+        current_level = _curr_level;
+        next_level = _next_level;
     }
 }
 
-public class JumpEvent
-{
-    public bool currently_jumping;
+public class JumpEvent { }
+public class GroundedEvent { }
 
-    public JumpEvent(bool _currently_jumping)
+public class TutorialTriggerEvent
+{
+    public string tutorial_text;
+
+    public TutorialTriggerEvent(string _text)
     {
-        currently_jumping = _currently_jumping;
+        tutorial_text = _text;
     }
 }
