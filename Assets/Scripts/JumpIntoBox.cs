@@ -13,6 +13,7 @@ public class JumpIntoBox : MonoBehaviour
     Rigidbody boxRb;
     BoxCollider boxColl;
     HasSuperStates hss;
+    SpriteRenderer sr;
 
 
     // Start is called before the first frame update
@@ -23,6 +24,7 @@ public class JumpIntoBox : MonoBehaviour
         isJumping = false;
         rb = GetComponent<Rigidbody>();
         hss = GetComponent<HasSuperStates>();
+        sr = transform.GetChild(0).GetComponent<SpriteRenderer>();
     }
 
     // Update is called once per frame
@@ -99,8 +101,8 @@ public class JumpIntoBox : MonoBehaviour
         //transform.position = boxPeakPosition; // i've had issues and problems if i don't assure position is good
         elapsedTime = 0.0f; // reset so we can lerp again
 
-        
-       
+
+        sr.sortingOrder = 0;
         while (elapsedTime < jumpDuration)
         {
             transform.position = Vector2.Lerp(boxPeakPosition, boxPosition, (elapsedTime / jumpDuration));
@@ -134,6 +136,7 @@ public class JumpIntoBox : MonoBehaviour
 
         // aaand we're back!
 
+        sr.sortingOrder = 2;
         isJumping = false;
         inBox = false;
         boxRb.isKinematic = false;

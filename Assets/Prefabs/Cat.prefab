@@ -199,11 +199,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 711c81d252a2e4251ac6d0345848a14b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  movementSpeed: 1
-  jumpSpeed: 9
-  maxSpeed: 4
-  horizontalInAirDampening: 0.8
-  fallFactor: 3
+  aliveMovementSpeed: 2
+  aliveJumpSpeed: 8
+  aliveMaxSpeed: 4
+  aliveHorizontalInAirDampening: 0.8
+  aliveFallFactor: 3
+  deadMovementSpeed: 1
+  deadJumpSpeed: 6
+  deadMaxSpeed: 3
+  deadHorizontalInAirDampening: 1
+  deadFallFactor: 1
 --- !u!114 &3059826191576693416
 MonoBehaviour:
   m_ObjectHideFlags: 0

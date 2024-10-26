@@ -7,14 +7,28 @@ public class BasicMovement : MonoBehaviour
 {
     Rigidbody rb;
     HasSuperStates hss;
-    public float movementSpeed = 3f;
-    public float jumpSpeed = 1f;
-    public float maxSpeed = 5f;
+
+    float movementSpeed;
+    float jumpSpeed;
+    float maxSpeed;
+    float horizontalInAirDampening;
+    float fallFactor;
+
+    public float aliveMovementSpeed = 2f;
+    public float aliveJumpSpeed = 8f;
+    public float aliveMaxSpeed = 4f;
+    public float aliveHorizontalInAirDampening = 0.8f;
+    public float aliveFallFactor = 3.0f;
+
+    public float deadMovementSpeed = 1f;
+    public float deadJumpSpeed = 9.5f;
+    public float deadMaxSpeed = 3f;
+    public float deadHorizontalInAirDampening = 1.0f;
+    public float deadFallFactor = 1.0f;
+
     bool on_ground;
     bool jumping;
     bool stopjumping;
-    public float horizontalInAirDampening = 0.9f;
-    public float fallFactor = 4.0f;
 
     // Start is called before the first frame update
     void Awake()
@@ -23,6 +37,12 @@ public class BasicMovement : MonoBehaviour
         jumping = false;
         rb = GetComponent<Rigidbody>();
         hss = GetComponent<HasSuperStates>();
+
+        movementSpeed = aliveMovementSpeed;
+        jumpSpeed = aliveJumpSpeed;
+        maxSpeed = aliveMaxSpeed;
+        horizontalInAirDampening = aliveHorizontalInAirDampening;
+        fallFactor = aliveFallFactor;
     }
 
     // Update is called once per frame
@@ -32,7 +52,7 @@ public class BasicMovement : MonoBehaviour
         CheckIfGrounded();
         if (Input.GetKeyDown(KeyCode.Space) && on_ground)
         {
-            EventBus.Publish<JumpEvent>(new JumpEvent(true));
+            EventBus.Publish<JumpEvent>(new JumpEvent());
             jumping = true;
             on_ground = false;
         }
@@ -47,13 +67,21 @@ public class BasicMovement : MonoBehaviour
         switch (state)
         {
             case HasSuperStates.SuperState.GHOST:
-                maxSpeed = 3f;
-                fallFactor = 1.0f;
+                movementSpeed = deadMovementSpeed;
+                jumpSpeed = deadJumpSpeed;
+                maxSpeed = deadMaxSpeed;
+                horizontalInAirDampening = deadHorizontalInAirDampening;
+                fallFactor = deadFallFactor;
+                gameObject.layer = LayerMask.NameToLayer("Ghost");
                 break;
             case HasSuperStates.SuperState.ALIVE:
             default:
-                maxSpeed = 5f;
-                fallFactor = 4.0f;
+                movementSpeed = aliveMovementSpeed;
+                jumpSpeed = aliveJumpSpeed;
+                maxSpeed = aliveMaxSpeed;
+                horizontalInAirDampening = aliveHorizontalInAirDampening;
+                fallFactor = aliveFallFactor;
+                gameObject.layer = LayerMask.NameToLayer("Default");
                 break;
         }
     }
@@ -122,13 +150,13 @@ public class BasicMovement : MonoBehaviour
     {
         if (hit.collider != null)
         {
-            if (hit.collider.transform.CompareTag("Ground"))
+            if (hit.collider.transform.CompareTag("Ground") || hit.collider.transform.CompareTag("Box"))
             {
                 if (!on_ground)
                 {
                     
                     //Debug.Log("Detected the ground/box, publishing that jumping ended");
-                    EventBus.Publish<JumpEvent>(new JumpEvent(false));
+                    EventBus.Publish<GroundedEvent>(new GroundedEvent());
                 }
                 return true;
             }
