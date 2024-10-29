@@ -27,6 +27,11 @@ public class JumpIntoBox : MonoBehaviour
         sr = transform.GetChild(0).GetComponent<SpriteRenderer>();
     }
 
+    public Vector3 getCurrentBoxPos()
+    {
+        return nearestBox.transform.position;
+    }
+
     // Update is called once per frame
     void Update()
     {
@@ -136,7 +141,7 @@ public class JumpIntoBox : MonoBehaviour
 
         // aaand we're back!
 
-        sr.sortingOrder = 2;
+        sr.sortingOrder = 20;
         isJumping = false;
         inBox = false;
         boxRb.isKinematic = false;
