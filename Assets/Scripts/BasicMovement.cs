@@ -7,6 +7,7 @@ public class BasicMovement : MonoBehaviour
 {
     Rigidbody rb;
     HasSuperStates hss;
+    ConstantForce cf;
 
     float movementSpeed;
     float jumpSpeed;
@@ -37,6 +38,7 @@ public class BasicMovement : MonoBehaviour
         jumping = false;
         rb = GetComponent<Rigidbody>();
         hss = GetComponent<HasSuperStates>();
+        cf = GetComponent<ConstantForce>();
 
         movementSpeed = aliveMovementSpeed;
         jumpSpeed = aliveJumpSpeed;
@@ -73,6 +75,9 @@ public class BasicMovement : MonoBehaviour
                 horizontalInAirDampening = deadHorizontalInAirDampening;
                 fallFactor = deadFallFactor;
                 gameObject.layer = LayerMask.NameToLayer("Ghost");
+                rb.mass = 1f;
+                cf.force = new Vector3(0, -10, 0);
+                rb.useGravity = false;
                 break;
             case HasSuperStates.SuperState.ALIVE:
             default:
@@ -82,6 +87,9 @@ public class BasicMovement : MonoBehaviour
                 horizontalInAirDampening = aliveHorizontalInAirDampening;
                 fallFactor = aliveFallFactor;
                 gameObject.layer = LayerMask.NameToLayer("Default");
+                rb.mass = 10f;
+                rb.useGravity = true;
+                cf.force = new Vector3(0, -12, 0);
                 break;
         }
     }

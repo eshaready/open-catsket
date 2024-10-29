@@ -136,7 +136,7 @@ public class JumpIntoBox : MonoBehaviour
 
         // aaand we're back!
 
-        sr.sortingOrder = 2;
+        sr.sortingOrder = 20;
         isJumping = false;
         inBox = false;
         boxRb.isKinematic = false;
