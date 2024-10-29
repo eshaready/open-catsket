@@ -76,8 +76,8 @@ public class BasicMovement : MonoBehaviour
                 fallFactor = deadFallFactor;
                 gameObject.layer = LayerMask.NameToLayer("Ghost");
                 rb.mass = 1f;
-                cf.force = new Vector3(0, -10, 0);
-                rb.useGravity = false;
+                //cf.force = new Vector3(0, -10, 0);
+                //rb.useGravity = false;
                 break;
             case HasSuperStates.SuperState.ALIVE:
             default:
@@ -88,8 +88,8 @@ public class BasicMovement : MonoBehaviour
                 fallFactor = aliveFallFactor;
                 gameObject.layer = LayerMask.NameToLayer("Default");
                 rb.mass = 10f;
-                rb.useGravity = true;
-                cf.force = new Vector3(0, -12, 0);
+                //rb.useGravity = true;
+                //cf.force = new Vector3(0, -12, 0);
                 break;
         }
     }

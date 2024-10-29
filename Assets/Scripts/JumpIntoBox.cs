@@ -27,6 +27,11 @@ public class JumpIntoBox : MonoBehaviour
         sr = transform.GetChild(0).GetComponent<SpriteRenderer>();
     }
 
+    public Vector3 getCurrentBoxPos()
+    {
+        return nearestBox.transform.position;
+    }
+
     // Update is called once per frame
     void Update()
     {
