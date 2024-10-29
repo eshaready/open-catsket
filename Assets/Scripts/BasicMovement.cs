@@ -52,13 +52,13 @@ public class BasicMovement : MonoBehaviour
     {
         UpdateHorizontal();
         CheckIfGrounded();
-        if (Input.GetKeyDown(KeyCode.Space) && on_ground)
+        if ((Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W)) && on_ground)
         {
             EventBus.Publish<JumpEvent>(new JumpEvent());
             jumping = true;
             on_ground = false;
         }
-        if (Input.GetKeyUp(KeyCode.Space) && !on_ground)
+        if ((Input.GetKeyUp(KeyCode.Space) || Input.GetKeyUp(KeyCode.UpArrow) || Input.GetKeyUp(KeyCode.W)) && !on_ground)
         {
             stopjumping = true;
         }
