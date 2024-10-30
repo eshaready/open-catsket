@@ -31,6 +31,8 @@ public class BasicMovement : MonoBehaviour
     bool jumping;
     bool stopjumping;
 
+    HasSuperStates.SuperState currentState;
+
     // Start is called before the first frame update
     void Awake()
     {
@@ -45,11 +47,14 @@ public class BasicMovement : MonoBehaviour
         maxSpeed = aliveMaxSpeed;
         horizontalInAirDampening = aliveHorizontalInAirDampening;
         fallFactor = aliveFallFactor;
+
+        currentState = hss.getSuperState();
     }
 
     // Update is called once per frame
     void Update()
     {
+        currentState = hss.getSuperState();
         UpdateHorizontal();
         CheckIfGrounded();
         if ((Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W)) && on_ground)
@@ -57,10 +62,19 @@ public class BasicMovement : MonoBehaviour
             EventBus.Publish<JumpEvent>(new JumpEvent());
             jumping = true;
             on_ground = false;
+
+            if (currentState == HasSuperStates.SuperState.GHOST)
+            {
+                cf.force = new Vector3(0, -10, 0);
+            }
         }
         if ((Input.GetKeyUp(KeyCode.Space) || Input.GetKeyUp(KeyCode.UpArrow) || Input.GetKeyUp(KeyCode.W)) && !on_ground)
         {
             stopjumping = true;
+            if (currentState == HasSuperStates.SuperState.GHOST)
+            {
+                cf.force = new Vector3(0, -5, 0);
+            }
         }
     }
 
@@ -76,8 +90,8 @@ public class BasicMovement : MonoBehaviour
                 fallFactor = deadFallFactor;
                 gameObject.layer = LayerMask.NameToLayer("Ghost");
                 rb.mass = 1f;
-                //cf.force = new Vector3(0, -10, 0);
-                //rb.useGravity = false;
+                cf.force = new Vector3(0, -10, 0);
+                rb.useGravity = false;
                 break;
             case HasSuperStates.SuperState.ALIVE:
             default:
@@ -88,8 +102,8 @@ public class BasicMovement : MonoBehaviour
                 fallFactor = aliveFallFactor;
                 gameObject.layer = LayerMask.NameToLayer("Default");
                 rb.mass = 10f;
-                //rb.useGravity = true;
-                //cf.force = new Vector3(0, -12, 0);
+                rb.useGravity = true;
+                cf.force = new Vector3(0, -12, 0);
                 break;
         }
     }

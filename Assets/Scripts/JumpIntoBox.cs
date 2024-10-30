@@ -57,7 +57,7 @@ public class JumpIntoBox : MonoBehaviour
             nearestBox = other.gameObject;
             boxRb = nearestBox.GetComponentInParent<Rigidbody>();
             boxColl = nearestBox.transform.parent.GetComponent<BoxCollider>();
-            Debug.Log("Cat is touching box");
+            Debug.Log("Cat is touching box at pos " + getCurrentBoxPos());
         }
     }
 
@@ -66,7 +66,7 @@ public class JumpIntoBox : MonoBehaviour
         if (other.CompareTag("Box"))
         {
             catNearBox = false;
-            nearestBox = null;
+            //nearestBox = null;
            
             inBox = false; // for testing rn
             Debug.Log("Cat is no longer touching box");
