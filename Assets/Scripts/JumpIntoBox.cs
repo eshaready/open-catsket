@@ -32,6 +32,17 @@ public class JumpIntoBox : MonoBehaviour
         return nearestBox.transform.position;
     }
 
+    public TetherSettings getBoxTetherSettings()
+    {
+        if (nearestBox.transform.parent.GetComponent<TetherSettings>())
+        {
+            return nearestBox.transform.parent.GetComponent<TetherSettings>();
+        } else
+        {
+            return nearestBox.GetComponent<TetherSettings>();
+        }
+    }
+
     // Update is called once per frame
     void Update()
     {
@@ -66,7 +77,6 @@ public class JumpIntoBox : MonoBehaviour
         if (other.CompareTag("Box"))
         {
             catNearBox = false;
-            //nearestBox = null;
            
             inBox = false; // for testing rn
             Debug.Log("Cat is no longer touching box");
@@ -119,8 +129,13 @@ public class JumpIntoBox : MonoBehaviour
 
 
         // change to dead
-        yield return new WaitForSeconds(0.5f);
         hss.toggleState();
+        yield return new WaitForSeconds(0.4f);
+
+        if (Mathf.Abs(priorPosition.x - boxPosition.x) < 0.5f)
+        {
+            priorPosition.y += 1.5f;
+        }
 
         elapsedTime = 0.0f;
         while (elapsedTime < jumpDuration)
@@ -131,7 +146,6 @@ public class JumpIntoBox : MonoBehaviour
         }
 
         elapsedTime = 0.0f;
-
         while (elapsedTime < jumpDuration)
         {
             transform.position = Vector2.Lerp(priorPeakPosition, priorPosition, (elapsedTime / jumpDuration));

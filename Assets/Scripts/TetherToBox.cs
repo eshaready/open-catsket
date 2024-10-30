@@ -27,6 +27,7 @@ public class TetherToBox : MonoBehaviour
         {
             // tether to nearest box
             tetherPosition = jib.getCurrentBoxPos();
+            tetherRadius = jib.getBoxTetherSettings().tetherRadius;
             float dist = Vector3.Distance(tetherPosition, transform.position);
             if (dist > tetherRadius)
             {
@@ -34,6 +35,6 @@ public class TetherToBox : MonoBehaviour
                 fromOrigintoObject *= tetherRadius / dist;
                 transform.position = tetherPosition + fromOrigintoObject;
             }
-        }
+        } 
     }
 }
