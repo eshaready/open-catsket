@@ -9,6 +9,7 @@ public class GhostTrailHandler : MonoBehaviour
     HasSuperStates.SuperState state;
     JumpIntoBox jib;
     Vector3 boxPos;
+    float tetherRadius;
 
     // Start is called before the first frame update
     void Start()
@@ -33,7 +34,13 @@ public class GhostTrailHandler : MonoBehaviour
             lr.startWidth = 0.1f;
             lr.startColor = new Color(1, 1, 1, 0.2f);
             lr.endColor = new Color(1, 1, 1, 0.5f);
-            
+
+            // turn red as you near the edge of your rope 
+            tetherRadius = jib.getBoxTetherSettings().tetherRadius;
+            float lineLength = Vector3.Distance(lr.GetPosition(0), lr.GetPosition(1));
+            float redRatio = 1 - lineLength / tetherRadius;
+            lr.endColor = new Color(1, redRatio, redRatio, 0.5f);
+
         } else
         {
             lr.enabled = false;

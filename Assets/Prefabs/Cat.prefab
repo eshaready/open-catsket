@@ -264,7 +264,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bcb2c0cc531749729cbe330e019dda3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  tetherRadius: 10
 --- !u!120 &7820530597874881907
 LineRenderer:
   serializedVersion: 2
@@ -306,7 +305,7 @@ LineRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 2012512437
   m_SortingLayer: 3
-  m_SortingOrder: 6
+  m_SortingOrder: 5
   m_Positions:
   - {x: 0, y: 0, z: 0}
   - {x: 0, y: 0, z: 1}
