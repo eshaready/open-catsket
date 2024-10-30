@@ -1197,11 +1197,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 177930105024626405, guid: 908dc511ae2d04003b8d8da28b25fd4f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.64
+      value: -2.05
       objectReference: {fileID: 0}
     - target: {fileID: 177930105024626405, guid: 908dc511ae2d04003b8d8da28b25fd4f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.48
+      value: 0.24
       objectReference: {fileID: 0}
     - target: {fileID: 177930105024626405, guid: 908dc511ae2d04003b8d8da28b25fd4f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1346,6 +1346,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7441128160033918522, guid: 05ce1634258a9469587fe86ef88f3c36, type: 3}
       propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7820530597874881907, guid: 05ce1634258a9469587fe86ef88f3c36, type: 3}
+      propertyPath: m_Parameters.colorGradient.key0.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7820530597874881907, guid: 05ce1634258a9469587fe86ef88f3c36, type: 3}
+      propertyPath: m_Parameters.colorGradient.key0.g
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []

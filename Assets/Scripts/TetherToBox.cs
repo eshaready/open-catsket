@@ -9,7 +9,7 @@ public class TetherToBox : MonoBehaviour
     JumpIntoBox jib;
 
     Vector3 tetherPosition;
-    public float tetherRadius = 5f;
+    float tetherRadius;
     // Start is called before the first frame update
     void Start()
     {
