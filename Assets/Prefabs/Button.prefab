@@ -29,8 +29,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 18.15, y: 18.15, z: 18.15}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -75,7 +75,7 @@ SpriteRenderer:
   m_SortingLayerID: 2012512437
   m_SortingLayer: 3
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 96af566640d4eef4784302130ed5dc2e, type: 3}
+  m_Sprite: {fileID: -1862460965, guid: 5d69285ab85bb4856a2c539d4d85c3c8, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -105,7 +105,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 10, y: 10, z: 0.2}
+  m_Size: {x: 0.3, y: 0.1, z: 0.2}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &1383793879683946009
 MonoBehaviour:
@@ -119,3 +119,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: abe3ab2ac21684d49b2d1d7c626218a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  buttonUp: {fileID: -1862460965, guid: 5d69285ab85bb4856a2c539d4d85c3c8, type: 3}
+  buttonDown: {fileID: -1299037994, guid: 5d69285ab85bb4856a2c539d4d85c3c8, type: 3}
