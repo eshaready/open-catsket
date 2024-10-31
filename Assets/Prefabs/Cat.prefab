@@ -258,7 +258,7 @@ MonoBehaviour:
   deadJumpSpeed: 6
   deadMaxSpeed: 3
   deadHorizontalInAirDampening: 1
-  deadFallFactor: 1
+  deadFallFactor: 3
 --- !u!114 &3059826191576693416
 MonoBehaviour:
   m_ObjectHideFlags: 0
