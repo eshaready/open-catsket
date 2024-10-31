@@ -14,6 +14,13 @@ public class IsASwitch : MonoBehaviour
         transform.Rotate(0, 0, 180);
     }
 
+    public void FlipSwitch(bool state)
+    {
+        isFlipped = state;
+
+        // TODO: Update to whatever we actually want switch to do when flipped\
+    }
+
     public bool SwitchState()
     {
         return isFlipped;

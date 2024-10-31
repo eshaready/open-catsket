@@ -46,6 +46,7 @@ public abstract class UsesButtonOrSwitch : MonoBehaviour
                 {
                     usesSwitch = true;
                     mySwitch = child.gameObject.GetComponent<IsASwitch>();
+                    mySwitch.FlipSwitch(startState);
                     break;
                 }
             }
