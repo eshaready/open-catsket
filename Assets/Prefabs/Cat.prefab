@@ -130,6 +130,8 @@ GameObject:
   - component: {fileID: 407815804731232936}
   - component: {fileID: 7820530597874881907}
   - component: {fileID: 4832316994948384916}
+  - component: {fileID: 5753875530756544941}
+  - component: {fileID: 2212753553917490674}
   m_Layer: 0
   m_Name: Cat
   m_TagString: Player
@@ -390,5 +392,29 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: eccd27a7e84c1403088326d5f75d1931, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &5753875530756544941
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7162634377994547556}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7aecdd7d8fdbf754d9be4fe3209afdd2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &2212753553917490674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7162634377994547556}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03fac652880e3b54ba0ac8d72acccf36, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
