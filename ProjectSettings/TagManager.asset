@@ -8,6 +8,8 @@ TagManager:
   - Box
   - UI
   - DisplayText
+  - Button
+  - Switch
   layers:
   - Default
   - TransparentFX
