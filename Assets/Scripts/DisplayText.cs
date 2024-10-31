@@ -26,8 +26,7 @@ public class DisplayText : MonoBehaviour
 
     void levelCompleteShowText(LevelCompleteEvent e)
     {
-        text.text = "Reached the end of this room... \nPress space to continue escaping!";
-        StartCoroutine(FadeOutText());
+        text.text = "Press SPACE to continue";
     }
 
     void tutorialShowText(TutorialTriggerEvent e)
