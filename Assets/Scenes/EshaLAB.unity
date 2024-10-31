@@ -1300,6 +1300,14 @@ PrefabInstance:
       propertyPath: m_Center.y
       value: -0.0136953
       objectReference: {fileID: 0}
+    - target: {fileID: 6659166948144728876, guid: 05ce1634258a9469587fe86ef88f3c36, type: 3}
+      propertyPath: ghostSpritesLeft.Array.data[1]
+      value: 
+      objectReference: {fileID: 21300000, guid: 24dd70a7a2cc04794960981bc4295909, type: 3}
+    - target: {fileID: 6659166948144728876, guid: 05ce1634258a9469587fe86ef88f3c36, type: 3}
+      propertyPath: ghostSpritesRight.Array.data[1]
+      value: 
+      objectReference: {fileID: 21300000, guid: e75723aa3c0f54ca1a50020ddbf89d6c, type: 3}
     - target: {fileID: 7162634377994547556, guid: 05ce1634258a9469587fe86ef88f3c36, type: 3}
       propertyPath: m_Name
       value: Cat

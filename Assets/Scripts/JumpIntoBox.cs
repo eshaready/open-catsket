@@ -7,6 +7,7 @@ public class JumpIntoBox : MonoBehaviour
     bool catNearBox;
     bool inBox;
     GameObject nearestBox;
+    GameObject parentBox;
     float jumpDuration = 0.2f;
     bool isJumping;
     Rigidbody rb;
@@ -29,17 +30,37 @@ public class JumpIntoBox : MonoBehaviour
 
     public Vector3 getCurrentBoxPos()
     {
-        return nearestBox.transform.position;
+        if (parentBox != null)
+        {
+            return parentBox.transform.position;
+        } else
+        {
+            return nearestBox.transform.position;
+        }
     }
 
     public TetherSettings getBoxTetherSettings()
     {
-        if (nearestBox.transform.parent.GetComponent<TetherSettings>())
+        if (parentBox == null)
         {
-            return nearestBox.transform.parent.GetComponent<TetherSettings>();
+            if (nearestBox.transform.parent.GetComponent<TetherSettings>())
+            {
+                return nearestBox.transform.parent.GetComponent<TetherSettings>();
+            }
+            else
+            {
+                return nearestBox.GetComponent<TetherSettings>();
+            }
         } else
         {
-            return nearestBox.GetComponent<TetherSettings>();
+            if (parentBox.transform.parent.GetComponent<TetherSettings>())
+            {
+                return parentBox.transform.parent.GetComponent<TetherSettings>();
+            }
+            else
+            {
+                return parentBox.GetComponent<TetherSettings>();
+            }
         }
     }
 
@@ -50,6 +71,10 @@ public class JumpIntoBox : MonoBehaviour
         {
             if (Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.RightShift) && !isJumping && !inBox)
             {
+                if (hss.getSuperState() == HasSuperStates.SuperState.GHOST)
+                {
+                    parentBox = null;
+                }
                 StartCoroutine(JumpingAnimation());
                 
                 // we want to actually get into the box
@@ -66,9 +91,13 @@ public class JumpIntoBox : MonoBehaviour
         {
             catNearBox = true;
             nearestBox = other.gameObject;
+            if (parentBox == null)
+            {
+                parentBox = nearestBox;
+            }
             boxRb = nearestBox.GetComponentInParent<Rigidbody>();
             boxColl = nearestBox.transform.parent.GetComponent<BoxCollider>();
-            Debug.Log("Cat is touching box at pos " + getCurrentBoxPos());
+            //Debug.Log("Cat is touching box at pos " + getCurrentBoxPos());
         }
     }
 
@@ -79,7 +108,7 @@ public class JumpIntoBox : MonoBehaviour
             catNearBox = false;
            
             inBox = false; // for testing rn
-            Debug.Log("Cat is no longer touching box");
+            //Debug.Log("Cat is no longer touching box");
         }
     }
 
