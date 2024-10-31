@@ -27,8 +27,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 2.17, y: 2.17, z: 2.17}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 177930105024626405}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -73,8 +73,8 @@ SpriteRenderer:
   m_SortingLayerID: 2012512437
   m_SortingLayer: 3
   m_SortingOrder: 6
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.5566038, g: 0.41707778, b: 0.31243324, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 150ef2e4bfb83475a862f978a79a463c, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -135,8 +135,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.8530332, y: 1.8530335, z: 1}
-  m_Center: {x: 0.006992042, y: -0.020976305, z: 0}
+  m_Size: {x: 2.0196202, y: 1.8530335, z: 1}
+  m_Center: {x: 0.0069919294, y: -0.02097631, z: 0}
 --- !u!1 &8508839105710380101
 GameObject:
   m_ObjectHideFlags: 0
@@ -192,8 +192,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1, y: 1.1362982, z: 1}
+  m_Center: {x: 0, y: -0.06814938, z: 0}
 --- !u!54 &5381810029010171920
 Rigidbody:
   m_ObjectHideFlags: 0

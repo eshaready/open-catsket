@@ -99,7 +99,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   color: {r: 1, g: 1, b: 1, a: 1}
   color_alive: {r: 0.4509804, g: 0.29411766, b: 0.21176471, a: 1}
-  color_ghost: {r: 0.8490566, g: 0.8490566, b: 0.8490566, a: 0.7294118}
+  color_ghost: {r: 1, g: 1, b: 1, a: 1}
+  ghostSpritesRight:
+  - {fileID: 21300000, guid: e75723aa3c0f54ca1a50020ddbf89d6c, type: 3}
+  ghostSpritesLeft:
+  - {fileID: 21300000, guid: 24dd70a7a2cc04794960981bc4295909, type: 3}
+  aliveSpritesRight:
+  - {fileID: -9095717837082945937, guid: bd3cb4af8406d4436a2ae8c2aafe1f8d, type: 3}
+  aliveSpritesLeft:
+  - {fileID: -9095717837082945937, guid: bd3cb4af8406d4436a2ae8c2aafe1f8d, type: 3}
+  aliveSpritesJumpingRight:
+  - {fileID: -9095717837082945937, guid: bd3cb4af8406d4436a2ae8c2aafe1f8d, type: 3}
+  aliveSpritesJumpingLeft:
+  - {fileID: -9095717837082945937, guid: bd3cb4af8406d4436a2ae8c2aafe1f8d, type: 3}
 --- !u!1 &7162634377994547556
 GameObject:
   m_ObjectHideFlags: 0
