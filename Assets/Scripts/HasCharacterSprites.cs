@@ -17,6 +17,10 @@ public class HasCharacterSprites : MonoBehaviour
     public Sprite[] aliveSpritesLeft;
     public Sprite[] aliveSpritesJumpingRight;
     public Sprite[] aliveSpritesJumpingLeft;
+    public Sprite[] aliveIdleSpritesRight;
+    public Sprite[] aliveIdleSpritesLeft;
+
+    bool lastFacingRight;
 
     Sprite[] currentSprites;
 
@@ -29,6 +33,9 @@ public class HasCharacterSprites : MonoBehaviour
         sr = GetComponent<SpriteRenderer>();
         rb = transform.parent.GetComponent<Rigidbody>();
         currentSprites = aliveSpritesRight;
+        lastFacingRight = true;
+        transform.rotation = Quaternion.Euler(0, 0, 0);
+        transform.localScale = new Vector3(2, 2, 2);
         StartCoroutine(Animate());
     }
 
@@ -37,35 +44,27 @@ public class HasCharacterSprites : MonoBehaviour
     {
         if (state == HasSuperStates.SuperState.ALIVE)
         {
-            // the quaternion rotation lines & this transform setting are just bc rn our alive cat capsule is rotated 90 degrees lol
-            transform.localScale = new Vector3(0.57f, 0.57f, 0.57f);
-            transform.rotation = Quaternion.Euler(0, 0, 90);
-            if (rb.velocity.x >= 0)
+            if (rb.velocity.x > 0)
             {
-                if (rb.velocity.y == 0)
-                {
-                    currentSprites = aliveSpritesRight;
-                } else
-                {
-                    currentSprites = aliveSpritesRight;
-                }
+                currentSprites = aliveSpritesRight;
+                lastFacingRight = true;
             }
             else if (rb.velocity.x < 0)
             {
-                if (rb.velocity.y == 0)
+                currentSprites = aliveSpritesLeft;
+                lastFacingRight = false;
+            } else
+            {
+                if (lastFacingRight)
                 {
-                    currentSprites = aliveSpritesLeft;
-                }
-                else
+                    currentSprites = aliveIdleSpritesRight;
+                } else
                 {
-                    currentSprites = aliveSpritesLeft;
+                    currentSprites = aliveIdleSpritesLeft;
                 }
             }
         } else
         {
-            // the quaternion rotation lines & this transform setting are just bc rn our alive cat capsule is rotated 90 degrees lol
-            transform.rotation = Quaternion.Euler(0, 0, 0);
-            transform.localScale = new Vector3(2, 2, 2);
             if (rb.velocity.x >= 0)
             {
                 currentSprites = ghostSpritesRight;
@@ -81,8 +80,8 @@ public class HasCharacterSprites : MonoBehaviour
         int index = 0;
         while (true)
         {
-            sr.sprite = currentSprites[index];
             index = (index + 1) % currentSprites.Length;
+            sr.sprite = currentSprites[index];
             yield return new WaitForSeconds(0.2f);
         }
     }
@@ -90,7 +89,7 @@ public class HasCharacterSprites : MonoBehaviour
     public void updateCharacterSpriteBasedOnState(HasSuperStates.SuperState _state)
     {
         state = _state;
-        updateCharacterColorBasedOnState(state);
+        //updateCharacterColorBasedOnState(state);
     }
 
     private void updateCharacterColorBasedOnState(HasSuperStates.SuperState state)
