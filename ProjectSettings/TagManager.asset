@@ -10,6 +10,8 @@ TagManager:
   - DisplayText
   - Button
   - Switch
+  - Collectible
+  - Enemy
   layers:
   - Default
   - TransparentFX
