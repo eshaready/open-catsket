@@ -96,3 +96,8 @@ crashlytics-build.properties
 .DS_Store
 
 *.zip
+p3-gold-spike/
+p3-milestone/
+p3-gold/
+p3-alpha/
+p3-beta/

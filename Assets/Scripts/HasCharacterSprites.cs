@@ -10,20 +10,86 @@ public class HasCharacterSprites : MonoBehaviour
     public Color color_alive;
     public Color color_ghost;
 
+    public Sprite[] ghostSpritesRight;
+    public Sprite[] ghostSpritesLeft;
+
+    public Sprite[] aliveSpritesRight;
+    public Sprite[] aliveSpritesLeft;
+    public Sprite[] aliveSpritesJumpingRight;
+    public Sprite[] aliveSpritesJumpingLeft;
+    public Sprite[] aliveIdleSpritesRight;
+    public Sprite[] aliveIdleSpritesLeft;
+
+    bool lastFacingRight;
+
+    Sprite[] currentSprites;
+
+    HasSuperStates.SuperState state;
+
+    Rigidbody rb;
+
     void Awake()
     {
         sr = GetComponent<SpriteRenderer>();
+        rb = transform.parent.GetComponent<Rigidbody>();
+        currentSprites = aliveSpritesRight;
+        lastFacingRight = true;
+        transform.rotation = Quaternion.Euler(0, 0, 0);
+        transform.localScale = new Vector3(2, 2, 2);
+        StartCoroutine(Animate());
     }
 
     // Update is called once per frame
     void Update()
     {
-
+        if (state == HasSuperStates.SuperState.ALIVE)
+        {
+            if (rb.velocity.x > 0)
+            {
+                currentSprites = aliveSpritesRight;
+                lastFacingRight = true;
+            }
+            else if (rb.velocity.x < 0)
+            {
+                currentSprites = aliveSpritesLeft;
+                lastFacingRight = false;
+            } else
+            {
+                if (lastFacingRight)
+                {
+                    currentSprites = aliveIdleSpritesRight;
+                } else
+                {
+                    currentSprites = aliveIdleSpritesLeft;
+                }
+            }
+        } else
+        {
+            if (rb.velocity.x >= 0)
+            {
+                currentSprites = ghostSpritesRight;
+            } else
+            {
+                currentSprites = ghostSpritesLeft;
+            }
+        }
     }
 
-    public void updateCharacterSpriteBasedOnState(HasSuperStates.SuperState state)
+    IEnumerator Animate()
     {
-        updateCharacterColorBasedOnState(state);
+        int index = 0;
+        while (true)
+        {
+            index = (index + 1) % currentSprites.Length;
+            sr.sprite = currentSprites[index];
+            yield return new WaitForSeconds(0.2f);
+        }
+    }
+
+    public void updateCharacterSpriteBasedOnState(HasSuperStates.SuperState _state)
+    {
+        state = _state;
+        //updateCharacterColorBasedOnState(state);
     }
 
     private void updateCharacterColorBasedOnState(HasSuperStates.SuperState state)

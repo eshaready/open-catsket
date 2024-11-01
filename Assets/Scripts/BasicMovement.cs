@@ -7,38 +7,101 @@ public class BasicMovement : MonoBehaviour
 {
     Rigidbody rb;
     HasSuperStates hss;
-    public float movementSpeed = 3f;
-    public float jumpSpeed = 1f;
-    public float maxSpeed = 5f;
+    ConstantForce cf;
+
+    float movementSpeed;
+    float jumpSpeed;
+    float maxSpeed;
+    float horizontalInAirDampening;
+    float fallFactor;
+
+    public float aliveMovementSpeed = 2f;
+    public float aliveJumpSpeed = 8f;
+    public float aliveMaxSpeed = 4f;
+    public float aliveHorizontalInAirDampening = 0.8f;
+    public float aliveFallFactor = 3.0f;
+
+    public float deadMovementSpeed = 1f;
+    public float deadJumpSpeed = 9.5f;
+    public float deadMaxSpeed = 3f;
+    public float deadHorizontalInAirDampening = 1.0f;
+    public float deadFallFactor = 1.0f;
+
     bool on_ground;
     bool jumping;
+    bool climbing;
     bool stopjumping;
-    public float horizontalInAirDampening = 0.9f;
-    public float fallFactor = 4.0f;
+
+    HasSuperStates.SuperState currentState;
 
     // Start is called before the first frame update
     void Awake()
     {
         on_ground = false;
         jumping = false;
+        climbing = false;
         rb = GetComponent<Rigidbody>();
         hss = GetComponent<HasSuperStates>();
+        cf = GetComponent<ConstantForce>();
+
+        movementSpeed = aliveMovementSpeed;
+        jumpSpeed = aliveJumpSpeed;
+        maxSpeed = aliveMaxSpeed;
+        horizontalInAirDampening = aliveHorizontalInAirDampening;
+        fallFactor = aliveFallFactor;
+
+        currentState = hss.getSuperState();
     }
 
     // Update is called once per frame
     void Update()
     {
+        currentState = hss.getSuperState();
         UpdateHorizontal();
         CheckIfGrounded();
-        if (Input.GetKeyDown(KeyCode.Space) && on_ground)
+        if (climbing)
         {
-            EventBus.Publish<JumpEvent>(new JumpEvent(true));
-            jumping = true;
-            on_ground = false;
+            if (Input.GetKey(KeyCode.Space) || Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W)) {
+                transform.position = transform.position + transform.up * Time.deltaTime * movementSpeed;
+            }
+            if(Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.S))
+            {
+                transform.position = transform.position - transform.up * Time.deltaTime * movementSpeed;
+            }
+            if (Input.GetKeyDown(KeyCode.Space))
+            {
+                DisableClimb();
+                EventBus.Publish<JumpEvent>(new JumpEvent());
+                jumping = true;
+                on_ground = false;
+
+                if (currentState == HasSuperStates.SuperState.GHOST)
+                {
+                    cf.force = new Vector3(0, -10, 0);
+                }
+            }
         }
-        if (Input.GetKeyUp(KeyCode.Space) && !on_ground)
+        else
         {
-            stopjumping = true;
+            if ((Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W)) && on_ground)
+            {
+                EventBus.Publish<JumpEvent>(new JumpEvent());
+                jumping = true;
+                on_ground = false;
+
+                if (currentState == HasSuperStates.SuperState.GHOST)
+                {
+                    cf.force = new Vector3(0, -10, 0);
+                }
+            }
+            if ((Input.GetKeyUp(KeyCode.Space) || Input.GetKeyUp(KeyCode.UpArrow) || Input.GetKeyUp(KeyCode.W)) && !on_ground)
+            {
+                stopjumping = true;
+                if (currentState == HasSuperStates.SuperState.GHOST)
+                {
+                    cf.force = new Vector3(0, -5, 0);
+                }
+            }
         }
     }
 
@@ -47,13 +110,27 @@ public class BasicMovement : MonoBehaviour
         switch (state)
         {
             case HasSuperStates.SuperState.GHOST:
-                maxSpeed = 3f;
-                fallFactor = 1.0f;
+                movementSpeed = deadMovementSpeed;
+                jumpSpeed = deadJumpSpeed;
+                maxSpeed = deadMaxSpeed;
+                horizontalInAirDampening = deadHorizontalInAirDampening;
+                fallFactor = deadFallFactor;
+                gameObject.layer = LayerMask.NameToLayer("Ghost");
+                rb.mass = 1f;
+                cf.force = new Vector3(0, -10, 0);
+                rb.useGravity = false;
                 break;
             case HasSuperStates.SuperState.ALIVE:
             default:
-                maxSpeed = 5f;
-                fallFactor = 4.0f;
+                movementSpeed = aliveMovementSpeed;
+                jumpSpeed = aliveJumpSpeed;
+                maxSpeed = aliveMaxSpeed;
+                horizontalInAirDampening = aliveHorizontalInAirDampening;
+                fallFactor = aliveFallFactor;
+                gameObject.layer = LayerMask.NameToLayer("Default");
+                rb.mass = 10f;
+                rb.useGravity = true;
+                cf.force = new Vector3(0, -12, 0);
                 break;
         }
     }
@@ -100,13 +177,13 @@ public class BasicMovement : MonoBehaviour
         RaycastHit hit2;
         RaycastHit hit3;
 
-        Physics.Raycast(transform.position, new Vector3(0, -0.5f, 0), out hit1, 0.5f);
-        Physics.Raycast(transform.position - new Vector3(-0.5f, 0, 0), new Vector3(0, -0.5f, 0), out hit2, 0.5f);
-        Physics.Raycast(transform.position + new Vector3(-0.5f, 0, 0), new Vector3(0, -0.5f, 0), out hit3, 0.5f);
+        Physics.Raycast(transform.position, new Vector3(0, -0.5f, 0), out hit1, 0.6f);
+        Physics.Raycast(transform.position - new Vector3(-0.5f, 0, 0), new Vector3(0, -0.5f, 0), out hit2, 0.6f);
+        Physics.Raycast(transform.position + new Vector3(-0.5f, 0, 0), new Vector3(0, -0.5f, 0), out hit3, 0.6f);
 
-        Debug.DrawRay(transform.position, new Vector3(0, -0.5f, 0), Color.blue);
-        Debug.DrawRay(transform.position - new Vector3(-0.5f, 0, 0), new Vector3(0, -0.5f, 0), Color.blue);
-        Debug.DrawRay(transform.position + new Vector3(-0.5f, 0, 0), new Vector3(0, -0.5f, 0), Color.blue);
+        Debug.DrawRay(transform.position, new Vector3(0, -0.6f, 0), Color.blue);
+        Debug.DrawRay(transform.position - new Vector3(-0.5f, 0, 0), new Vector3(0, -0.6f, 0), Color.blue);
+        Debug.DrawRay(transform.position + new Vector3(-0.5f, 0, 0), new Vector3(0, -0.6f, 0), Color.blue);
 
         if (CheckColliderGrounded(hit1) || CheckColliderGrounded(hit2) || CheckColliderGrounded(hit3))
         {
@@ -122,13 +199,13 @@ public class BasicMovement : MonoBehaviour
     {
         if (hit.collider != null)
         {
-            if (hit.collider.transform.CompareTag("Ground"))
+            if (hit.collider.transform.CompareTag("Ground") || hit.collider.transform.CompareTag("Box"))
             {
                 if (!on_ground)
                 {
                     
                     //Debug.Log("Detected the ground/box, publishing that jumping ended");
-                    EventBus.Publish<JumpEvent>(new JumpEvent(false));
+                    EventBus.Publish<GroundedEvent>(new GroundedEvent());
                 }
                 return true;
             }
@@ -141,6 +218,60 @@ public class BasicMovement : MonoBehaviour
         {
             //removing this actually allows double jumps lol
             return false;
+        }
+    }
+
+    void EnableClimb()
+    {
+        Debug.Log("CLIMB ENABLED");
+        climbing = true;
+        rb.useGravity = false;
+        cf.force = new Vector3(0,0,0);
+        rb.velocity = new Vector3(0,0,0);
+    }
+
+    void DisableClimb()
+    {
+        Debug.Log("CLIMB DISABLED");
+        climbing = false;
+        rb.useGravity = true;
+    }
+
+    private void OnTriggerStay(Collider other)
+    {
+        if (other.gameObject.GetComponent<Climbable>() != null)
+        {
+            if (Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W))
+            {
+                EnableClimb();
+            }
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.gameObject.GetComponent<Climbable>() != null)
+        {
+            DisableClimb();
+        }
+    }
+
+    private void OnCollisionStay(Collision other)
+    {
+        if (other.gameObject.GetComponent<Climbable>() != null)
+        {
+            if (Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W))
+            {
+                EnableClimb();
+            }
+        }
+    }
+
+    private void OnCollisionExit(Collision other)
+    {
+        if (other.gameObject.GetComponent<Climbable>() != null)
+        {
+            DisableClimb();
         }
     }
 }
