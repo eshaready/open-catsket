@@ -29,6 +29,7 @@ public class BasicMovement : MonoBehaviour
 
     bool on_ground;
     bool jumping;
+    bool climbing;
     bool stopjumping;
 
     HasSuperStates.SuperState currentState;
@@ -38,6 +39,7 @@ public class BasicMovement : MonoBehaviour
     {
         on_ground = false;
         jumping = false;
+        climbing = false;
         rb = GetComponent<Rigidbody>();
         hss = GetComponent<HasSuperStates>();
         cf = GetComponent<ConstantForce>();
@@ -57,23 +59,48 @@ public class BasicMovement : MonoBehaviour
         currentState = hss.getSuperState();
         UpdateHorizontal();
         CheckIfGrounded();
-        if ((Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W)) && on_ground)
+        if (climbing)
         {
-            EventBus.Publish<JumpEvent>(new JumpEvent());
-            jumping = true;
-            on_ground = false;
-
-            if (currentState == HasSuperStates.SuperState.GHOST)
+            if (Input.GetKey(KeyCode.Space) || Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W)) {
+                transform.position = transform.position + transform.up * Time.deltaTime * movementSpeed;
+            }
+            if(Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.S))
             {
-                cf.force = new Vector3(0, -10, 0);
+                transform.position = transform.position - transform.up * Time.deltaTime * movementSpeed;
+            }
+            if (Input.GetKeyDown(KeyCode.Space))
+            {
+                DisableClimb();
+                EventBus.Publish<JumpEvent>(new JumpEvent());
+                jumping = true;
+                on_ground = false;
+
+                if (currentState == HasSuperStates.SuperState.GHOST)
+                {
+                    cf.force = new Vector3(0, -10, 0);
+                }
             }
         }
-        if ((Input.GetKeyUp(KeyCode.Space) || Input.GetKeyUp(KeyCode.UpArrow) || Input.GetKeyUp(KeyCode.W)) && !on_ground)
+        else
         {
-            stopjumping = true;
-            if (currentState == HasSuperStates.SuperState.GHOST)
+            if ((Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W)) && on_ground)
             {
-                cf.force = new Vector3(0, -5, 0);
+                EventBus.Publish<JumpEvent>(new JumpEvent());
+                jumping = true;
+                on_ground = false;
+
+                if (currentState == HasSuperStates.SuperState.GHOST)
+                {
+                    cf.force = new Vector3(0, -10, 0);
+                }
+            }
+            if ((Input.GetKeyUp(KeyCode.Space) || Input.GetKeyUp(KeyCode.UpArrow) || Input.GetKeyUp(KeyCode.W)) && !on_ground)
+            {
+                stopjumping = true;
+                if (currentState == HasSuperStates.SuperState.GHOST)
+                {
+                    cf.force = new Vector3(0, -5, 0);
+                }
             }
         }
     }
@@ -191,6 +218,60 @@ public class BasicMovement : MonoBehaviour
         {
             //removing this actually allows double jumps lol
             return false;
+        }
+    }
+
+    void EnableClimb()
+    {
+        Debug.Log("CLIMB ENABLED");
+        climbing = true;
+        rb.useGravity = false;
+        cf.force = new Vector3(0,0,0);
+        rb.velocity = new Vector3(0,0,0);
+    }
+
+    void DisableClimb()
+    {
+        Debug.Log("CLIMB DISABLED");
+        climbing = false;
+        rb.useGravity = true;
+    }
+
+    private void OnTriggerStay(Collider other)
+    {
+        if (other.gameObject.GetComponent<Climbable>() != null)
+        {
+            if (Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W))
+            {
+                EnableClimb();
+            }
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.gameObject.GetComponent<Climbable>() != null)
+        {
+            DisableClimb();
+        }
+    }
+
+    private void OnCollisionStay(Collision other)
+    {
+        if (other.gameObject.GetComponent<Climbable>() != null)
+        {
+            if (Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W))
+            {
+                EnableClimb();
+            }
+        }
+    }
+
+    private void OnCollisionExit(Collision other)
+    {
+        if (other.gameObject.GetComponent<Climbable>() != null)
+        {
+            DisableClimb();
         }
     }
 }
