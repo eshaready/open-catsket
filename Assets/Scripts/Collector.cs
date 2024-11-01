@@ -21,7 +21,9 @@ public class Collector : MonoBehaviour
     {
         if (other.transform.CompareTag("Collectible"))
         {
-            // collect it 
+            // collect it
+            keyCollected = true;
+            Destroy(other.gameObject);
         }
     }
 }

@@ -11,6 +11,7 @@ TagManager:
   - Button
   - Switch
   - Collectible
+  - Enemy
   layers:
   - Default
   - TransparentFX
