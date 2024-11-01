@@ -1,0 +1,49 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class GhostTrailHandler : MonoBehaviour
+{
+    LineRenderer lr;
+    HasSuperStates hss;
+    HasSuperStates.SuperState state;
+    JumpIntoBox jib;
+    Vector3 boxPos;
+    float tetherRadius;
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        hss = GetComponent<HasSuperStates>();
+        lr = GetComponent<LineRenderer>();
+        jib = GetComponent<JumpIntoBox>();
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        state = hss.getSuperState();
+        if (state == HasSuperStates.SuperState.GHOST)
+        {
+            lr.enabled = true;
+            // then we actually render the line
+            boxPos = jib.getCurrentBoxPos();
+            lr.SetPosition(0, boxPos);
+            lr.SetPosition(1, transform.position);
+            lr.endWidth = 0.3f;
+            lr.startWidth = 0.1f;
+            lr.startColor = new Color(1, 1, 1, 0.2f);
+            lr.endColor = new Color(1, 1, 1, 0.5f);
+
+            // turn red as you near the edge of your rope 
+            tetherRadius = jib.getBoxTetherSettings().tetherRadius;
+            float lineLength = Vector3.Distance(lr.GetPosition(0), lr.GetPosition(1));
+            float redRatio = 1 - lineLength / tetherRadius;
+            lr.endColor = new Color(1, redRatio, redRatio, 0.5f);
+
+        } else
+        {
+            lr.enabled = false;
+        }
+    }
+}

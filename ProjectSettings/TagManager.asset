@@ -8,6 +8,10 @@ TagManager:
   - Box
   - UI
   - DisplayText
+  - Button
+  - Switch
+  - Collectible
+  - Enemy
   layers:
   - Default
   - TransparentFX

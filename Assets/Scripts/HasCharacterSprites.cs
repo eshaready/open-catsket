@@ -10,34 +10,105 @@ public class HasCharacterSprites : MonoBehaviour
     public Color color_alive;
     public Color color_ghost;
 
+    public Sprite[] ghostSpritesRight;
+    public Sprite[] ghostSpritesLeft;
+
+    public Sprite[] aliveSpritesRight;
+    public Sprite[] aliveSpritesLeft;
+    public Sprite[] aliveSpritesJumpingRight;
+    public Sprite[] aliveSpritesJumpingLeft;
+    public Sprite[] aliveIdleSpritesRight;
+    public Sprite[] aliveIdleSpritesLeft;
+
+    bool lastFacingRight;
+
+    Sprite[] currentSprites;
+
+    HasSuperStates.SuperState state;
+
+    Rigidbody rb;
+
     void Awake()
     {
         sr = GetComponent<SpriteRenderer>();
+        rb = transform.parent.GetComponent<Rigidbody>();
+        currentSprites = aliveSpritesRight;
+        lastFacingRight = true;
+        StartCoroutine(Animate());
     }
 
     // Update is called once per frame
     void Update()
     {
-
-    }
-
-    public void updateCharacterSpriteBasedOnState(HasSuperStates.SuperState state)
-    {
-        updateCharacterColorBasedOnState(state);
-    }
-
-    private void updateCharacterColorBasedOnState(HasSuperStates.SuperState state)
-    {
-        switch (state)
+        if (state == HasSuperStates.SuperState.ALIVE)
         {
-            case HasSuperStates.SuperState.GHOST:
-                color = color_ghost;
-                break;
-            case HasSuperStates.SuperState.ALIVE:
-            default:
-                color = color_alive;
-                break;
+            if (rb.velocity.x > 0.1)
+            {
+                currentSprites = aliveSpritesRight;
+                lastFacingRight = true;
+            }
+            else if (rb.velocity.x < -0.1)
+            {
+                currentSprites = aliveSpritesLeft;
+                lastFacingRight = false;
+            } else
+            {
+                if (lastFacingRight)
+                {
+                    currentSprites = aliveIdleSpritesRight;
+                } else
+                {
+                    currentSprites = aliveIdleSpritesLeft;
+                }
+            }
+        } else
+        {
+            if (rb.velocity.x >= 0)
+            {
+                currentSprites = ghostSpritesRight;
+            } else
+            {
+                currentSprites = ghostSpritesLeft;
+            }
         }
-        sr.color = color;
     }
+
+    IEnumerator Animate()
+    {
+        int index = 0;
+        while (true)
+        {
+            index = (index + 1) % currentSprites.Length;
+            sr.sprite = currentSprites[index];
+            yield return new WaitForSeconds(0.2f);
+        }
+    }
+
+    public void updateCharacterSpriteBasedOnState(HasSuperStates.SuperState _state)
+    {
+        state = _state;
+        float ghostFloat = 0.08f;
+        if (state == HasSuperStates.SuperState.GHOST)
+        {
+            transform.localPosition = new Vector3(0, ghostFloat, 0);
+        } else
+        {
+            transform.localPosition = new Vector3(0, 0, 0);
+        }
+    }
+
+    //private void updateCharacterColorBasedOnState(HasSuperStates.SuperState state)
+    //{
+    //    switch (state)
+    //    {
+    //        case HasSuperStates.SuperState.GHOST:
+    //            color = color_ghost;
+    //            break;
+    //        case HasSuperStates.SuperState.ALIVE:
+    //        default:
+    //            color = color_alive;
+    //            break;
+    //    }
+    //    sr.color = color;
+    //}
 }

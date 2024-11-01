@@ -1,0 +1,49 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class IsAButton : MonoBehaviour
+{
+    private bool isPressed = false;
+    public Sprite buttonUp;
+    public Sprite buttonDown;
+
+    SpriteRenderer sr;
+
+    private void Start()
+    {
+        sr = GetComponent<SpriteRenderer>();
+    }
+
+    private void Update()
+    {
+        if (isPressed)
+        {
+            sr.sprite = buttonDown;
+        } else
+        {
+            sr.sprite = buttonUp;
+        }
+    }
+
+    void OnTriggerStay(Collider other)
+    {
+        if (other.gameObject.GetComponent<PressesButton>() != null)
+        {
+            isPressed = true;
+        }
+    }
+
+    void OnTriggerExit(Collider other)
+    {
+        if (other.gameObject.GetComponent<PressesButton>() != null)
+        {
+            isPressed = false;
+        }
+    }
+
+    public bool ButtonState()
+    {
+        return isPressed;
+    }
+}
