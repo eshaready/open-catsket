@@ -10,6 +10,7 @@ TagManager:
   - DisplayText
   - Button
   - Switch
+  - Collectible
   layers:
   - Default
   - TransparentFX
