@@ -81,3 +81,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d72ec44d77514f4c9fd3e7f8a9cc3f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  climbable: 1
+  grabable: 0

@@ -97,6 +97,11 @@ public class HasCharacterSprites : MonoBehaviour
         }
     }
 
+    public bool FacingRight()
+    {
+        return lastFacingRight;
+    }
+
     //private void updateCharacterColorBasedOnState(HasSuperStates.SuperState state)
     //{
     //    switch (state)
