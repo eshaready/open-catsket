@@ -6,13 +6,12 @@ public class TurnZapOff : UsesButtonOrSwitch
 {
     protected override void OnButtonOrSwitchUsed(bool newState)
     {
-        if (newState)
+        foreach (Transform child in transform)
         {
-            gameObject.SetActive(false);
-        }
-        else
-        {
-            gameObject.SetActive(true);
+            if (child.tag == "Enemy")
+            {
+                child.gameObject.SetActive(!newState);
+            }
         }
     }
 }
