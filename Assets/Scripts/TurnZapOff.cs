@@ -10,7 +10,7 @@ public class TurnZapOff : UsesButtonOrSwitch
         {
             if (child.tag == "Enemy")
             {
-                child.gameObject.SetActive(!newState);
+                child.gameObject.SetActive(newState);
             }
         }
     }
