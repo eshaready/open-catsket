@@ -144,7 +144,7 @@ public class JumpIntoBox : MonoBehaviour
         }
         //transform.position = boxPeakPosition; // i've had issues and problems if i don't assure position is good
         elapsedTime = 0.0f; // reset so we can lerp again
-
+        EventBus.Publish<EnterBoxEvent>(new EnterBoxEvent());
 
         sr.sortingOrder = 0;
         while (elapsedTime < jumpDuration)
