@@ -168,6 +168,12 @@ public class BasicMovement : MonoBehaviour
         {
             horizontal_velocity *= horizontalInAirDampening;
         }
+        if (on_ground && (horizontal_velocity < -0.1 || horizontal_velocity > 0.1))
+        {
+
+            EventBus.Publish<RunEvent>(new RunEvent());
+        }
+
         rb.velocity = new Vector2(horizontal_velocity, rb.velocity.y);
     }
 
