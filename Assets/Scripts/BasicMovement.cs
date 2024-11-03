@@ -182,16 +182,22 @@ public class BasicMovement : MonoBehaviour
         RaycastHit hit1;
         RaycastHit hit2;
         RaycastHit hit3;
+        RaycastHit hit4;
+        RaycastHit hit5;
 
         Physics.Raycast(transform.position, new Vector3(0, -0.5f, 0), out hit1, 0.6f);
-        Physics.Raycast(transform.position - new Vector3(-0.5f, 0, 0), new Vector3(0, -0.5f, 0), out hit2, 0.6f);
-        Physics.Raycast(transform.position + new Vector3(-0.5f, 0, 0), new Vector3(0, -0.5f, 0), out hit3, 0.6f);
+        Physics.Raycast(transform.position - new Vector3(-0.25f, 0, 0), new Vector3(0, -0.5f, 0), out hit2, 0.6f);
+        Physics.Raycast(transform.position - new Vector3(-0.5f, 0, 0), new Vector3(0, -0.5f, 0), out hit3, 0.6f);
+        Physics.Raycast(transform.position + new Vector3(-0.5f, 0, 0), new Vector3(0, -0.5f, 0), out hit4, 0.6f);
+        Physics.Raycast(transform.position + new Vector3(-0.25f, 0, 0), new Vector3(0, -0.5f, 0), out hit5, 0.6f);
 
         Debug.DrawRay(transform.position, new Vector3(0, -0.6f, 0), Color.blue);
         Debug.DrawRay(transform.position - new Vector3(-0.5f, 0, 0), new Vector3(0, -0.6f, 0), Color.blue);
+        Debug.DrawRay(transform.position - new Vector3(-0.25f, 0, 0), new Vector3(0, -0.6f, 0), Color.blue);
         Debug.DrawRay(transform.position + new Vector3(-0.5f, 0, 0), new Vector3(0, -0.6f, 0), Color.blue);
+        Debug.DrawRay(transform.position + new Vector3(-0.25f, 0, 0), new Vector3(0, -0.6f, 0), Color.blue);
 
-        if (CheckColliderGrounded(hit1) || CheckColliderGrounded(hit2) || CheckColliderGrounded(hit3))
+        if (CheckColliderGrounded(hit1) || CheckColliderGrounded(hit2) || CheckColliderGrounded(hit3) || CheckColliderGrounded(hit4) || CheckColliderGrounded(hit5))
         {
             on_ground = true;
         }
