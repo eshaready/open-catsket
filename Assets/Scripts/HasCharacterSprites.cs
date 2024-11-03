@@ -34,8 +34,6 @@ public class HasCharacterSprites : MonoBehaviour
         rb = transform.parent.GetComponent<Rigidbody>();
         currentSprites = aliveSpritesRight;
         lastFacingRight = true;
-        transform.rotation = Quaternion.Euler(0, 0, 0);
-        transform.localScale = new Vector3(2, 2, 2);
         StartCoroutine(Animate());
     }
 
@@ -44,12 +42,12 @@ public class HasCharacterSprites : MonoBehaviour
     {
         if (state == HasSuperStates.SuperState.ALIVE)
         {
-            if (rb.velocity.x > 0)
+            if (rb.velocity.x > 0.1)
             {
                 currentSprites = aliveSpritesRight;
                 lastFacingRight = true;
             }
-            else if (rb.velocity.x < 0)
+            else if (rb.velocity.x < -0.1)
             {
                 currentSprites = aliveSpritesLeft;
                 lastFacingRight = false;
@@ -89,21 +87,33 @@ public class HasCharacterSprites : MonoBehaviour
     public void updateCharacterSpriteBasedOnState(HasSuperStates.SuperState _state)
     {
         state = _state;
-        //updateCharacterColorBasedOnState(state);
+        float ghostFloat = 0.08f;
+        if (state == HasSuperStates.SuperState.GHOST)
+        {
+            transform.localPosition = new Vector3(0, ghostFloat, 0);
+        } else
+        {
+            transform.localPosition = new Vector3(0, 0, 0);
+        }
     }
 
-    private void updateCharacterColorBasedOnState(HasSuperStates.SuperState state)
+    public bool FacingRight()
     {
-        switch (state)
-        {
-            case HasSuperStates.SuperState.GHOST:
-                color = color_ghost;
-                break;
-            case HasSuperStates.SuperState.ALIVE:
-            default:
-                color = color_alive;
-                break;
-        }
-        sr.color = color;
+        return lastFacingRight;
     }
+
+    //private void updateCharacterColorBasedOnState(HasSuperStates.SuperState state)
+    //{
+    //    switch (state)
+    //    {
+    //        case HasSuperStates.SuperState.GHOST:
+    //            color = color_ghost;
+    //            break;
+    //        case HasSuperStates.SuperState.ALIVE:
+    //        default:
+    //            color = color_alive;
+    //            break;
+    //    }
+    //    sr.color = color;
+    //}
 }

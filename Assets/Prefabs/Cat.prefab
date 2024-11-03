@@ -28,7 +28,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 7441128160033918522}
@@ -101,9 +101,9 @@ MonoBehaviour:
   color_alive: {r: 0.4509804, g: 0.29411766, b: 0.21176471, a: 1}
   color_ghost: {r: 1, g: 1, b: 1, a: 1}
   ghostSpritesRight:
-  - {fileID: 21300000, guid: e75723aa3c0f54ca1a50020ddbf89d6c, type: 3}
+  - {fileID: 1516047077, guid: e75723aa3c0f54ca1a50020ddbf89d6c, type: 3}
   ghostSpritesLeft:
-  - {fileID: 21300000, guid: 24dd70a7a2cc04794960981bc4295909, type: 3}
+  - {fileID: -1738740599, guid: 24dd70a7a2cc04794960981bc4295909, type: 3}
   aliveSpritesRight:
   - {fileID: -263710436, guid: fda0ab0e1cb39453a82812f761b881d1, type: 3}
   - {fileID: -535108503, guid: fda0ab0e1cb39453a82812f761b881d1, type: 3}
@@ -153,7 +153,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7441128160033918522}
-  - component: {fileID: 2580031465135112386}
+  - component: {fileID: 8259509057351678406}
   - component: {fileID: 20614603118623090}
   - component: {fileID: 5441742745281919099}
   - component: {fileID: 3059826191576693416}
@@ -164,6 +164,9 @@ GameObject:
   - component: {fileID: 4832316994948384916}
   - component: {fileID: 5753875530756544941}
   - component: {fileID: 2212753553917490674}
+  - component: {fileID: 2759676351927651262}
+  - component: {fileID: 961200832024426750}
+  - component: {fileID: 6158386606415400791}
   m_Layer: 0
   m_Name: Cat
   m_TagString: Player
@@ -181,14 +184,14 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 2243141878339652504}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!136 &2580031465135112386
-CapsuleCollider:
+--- !u!65 &8259509057351678406
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -205,11 +208,9 @@ CapsuleCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.5111313
-  m_Height: 1.1809063
-  m_Direction: 0
-  m_Center: {x: 0.005414009, y: -0.002928257, z: 0}
+  serializedVersion: 3
+  m_Size: {x: 0.61770546, y: 0.42239714, z: 2}
+  m_Center: {x: 0, y: -0.0028195977, z: 0.5}
 --- !u!54 &20614603118623090
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -258,7 +259,7 @@ MonoBehaviour:
   deadJumpSpeed: 6
   deadMaxSpeed: 3
   deadHorizontalInAirDampening: 1
-  deadFallFactor: 3
+  deadFallFactor: 1
 --- !u!114 &3059826191576693416
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -451,3 +452,40 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   catNearSwitch: 0
+--- !u!114 &2759676351927651262
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7162634377994547556}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7ecdeffbf85248d59755ec7bcffb050, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  keyCollected: 0
+--- !u!114 &961200832024426750
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7162634377994547556}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44325df60a2c74b149736e6d2283818e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &6158386606415400791
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7162634377994547556}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04c48fd6a9fc33943b1e842efcdd9089, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

@@ -21,12 +21,11 @@ public class TetherToBox : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        //https://discussions.unity.com/t/tethered-movement/812431/7
         state = hss.getSuperState();
         if (state == HasSuperStates.SuperState.GHOST)
         {
             // tether to nearest box
-            tetherPosition = jib.getCurrentBoxPos();
+            tetherPosition = jib.getBoxTetherSettings().pos;
             tetherRadius = jib.getBoxTetherSettings().tetherRadius;
             float dist = Vector3.Distance(tetherPosition, transform.position);
             if (dist > tetherRadius)
