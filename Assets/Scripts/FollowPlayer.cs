@@ -17,7 +17,7 @@ public class FollowPlayer : MonoBehaviour
     {
         float horizontal_pos = player.transform.position.x + 5f;
         float vertical_pos;
-        if (System.Math.Abs(player.transform.position.y - transform.position.y) < 3f)
+        if (System.Math.Abs(player.transform.position.y - transform.position.y) < 4f)
         {
             vertical_pos = transform.position.y;
             transform.position = new Vector3(horizontal_pos, vertical_pos, -10);
