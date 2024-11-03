@@ -118,6 +118,7 @@ public class JumpIntoBox : MonoBehaviour
         
         isJumping = true;
         inBox = true;
+        EventBus.Publish<BeginBoxJumpEvent>(new BeginBoxJumpEvent());
         Vector2 priorPosition = transform.position;
         Vector2 priorPeakPosition = priorPosition;
         priorPeakPosition.y += 1;
