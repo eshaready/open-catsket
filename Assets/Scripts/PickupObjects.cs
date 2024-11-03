@@ -29,6 +29,7 @@ public class PickupObjects : MonoBehaviour
             if (toGrab.GetComponent<Rigidbody>() != null)
             {
                 toGrab.GetComponent<Rigidbody>().useGravity = false;
+                toGrab.GetComponent<Rigidbody>().mass = 1f;
             }
         }
     }
@@ -41,6 +42,7 @@ public class PickupObjects : MonoBehaviour
         {
             if (toGrab.GetComponent<Rigidbody>() != null)
             {
+                toGrab.GetComponent<Rigidbody>().mass = toGrab.GetComponent<Grabbable>().originalMass / 2;
                 if (!shifting)
                 {
                     HasCharacterSprites facing = GetComponentInChildren<HasCharacterSprites>();
@@ -50,6 +52,7 @@ public class PickupObjects : MonoBehaviour
                     }
                     toGrab.GetComponent<Rigidbody>().AddForce(horizontal + (transform.up * 25), ForceMode.Impulse);
                 }
+                toGrab.GetComponent<Rigidbody>().mass = toGrab.GetComponent<Grabbable>().originalMass / 2;
                 toGrab.GetComponent<Rigidbody>().useGravity = true;
             }
             toGrab = null;
