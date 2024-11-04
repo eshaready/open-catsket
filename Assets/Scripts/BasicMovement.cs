@@ -182,16 +182,35 @@ public class BasicMovement : MonoBehaviour
         RaycastHit hit1;
         RaycastHit hit2;
         RaycastHit hit3;
+        RaycastHit hit4;
+        RaycastHit hit5;
+        RaycastHit hit6;
+        RaycastHit hit7;
+        RaycastHit hit8;
+        RaycastHit hit9;
 
         Physics.Raycast(transform.position, new Vector3(0, -0.5f, 0), out hit1, 0.6f);
-        Physics.Raycast(transform.position - new Vector3(-0.5f, 0, 0), new Vector3(0, -0.5f, 0), out hit2, 0.6f);
-        Physics.Raycast(transform.position + new Vector3(-0.5f, 0, 0), new Vector3(0, -0.5f, 0), out hit3, 0.6f);
+        Physics.Raycast(transform.position - new Vector3(-0.4f, 0, 0), new Vector3(0, -0.5f, 0), out hit2, 0.6f);
+        Physics.Raycast(transform.position - new Vector3(-0.25f, 0, 0), new Vector3(0, -0.5f, 0), out hit3, 0.6f);
+        Physics.Raycast(transform.position - new Vector3(-0.1f, 0, 0), new Vector3(0, -0.5f, 0), out hit4, 0.6f);
+        Physics.Raycast(transform.position - new Vector3(-0.5f, 0, 0), new Vector3(0, -0.5f, 0), out hit5, 0.6f);
+        Physics.Raycast(transform.position + new Vector3(-0.5f, 0, 0), new Vector3(0, -0.5f, 0), out hit6, 0.6f);
+        Physics.Raycast(transform.position + new Vector3(-0.4f, 0, 0), new Vector3(0, -0.5f, 0), out hit7, 0.6f);
+        Physics.Raycast(transform.position + new Vector3(-0.25f, 0, 0), new Vector3(0, -0.5f, 0), out hit8, 0.6f);
+        Physics.Raycast(transform.position + new Vector3(-0.1f, 0, 0), new Vector3(0, -0.5f, 0), out hit9, 0.6f);
 
         Debug.DrawRay(transform.position, new Vector3(0, -0.6f, 0), Color.blue);
         Debug.DrawRay(transform.position - new Vector3(-0.5f, 0, 0), new Vector3(0, -0.6f, 0), Color.blue);
+        Debug.DrawRay(transform.position - new Vector3(-0.4f, 0, 0), new Vector3(0, -0.6f, 0), Color.blue);
+        Debug.DrawRay(transform.position - new Vector3(-0.25f, 0, 0), new Vector3(0, -0.6f, 0), Color.blue);
+        Debug.DrawRay(transform.position - new Vector3(-0.1f, 0, 0), new Vector3(0, -0.6f, 0), Color.blue);
         Debug.DrawRay(transform.position + new Vector3(-0.5f, 0, 0), new Vector3(0, -0.6f, 0), Color.blue);
+        Debug.DrawRay(transform.position + new Vector3(-0.4f, 0, 0), new Vector3(0, -0.6f, 0), Color.blue);
+        Debug.DrawRay(transform.position + new Vector3(-0.25f, 0, 0), new Vector3(0, -0.6f, 0), Color.blue);
+        Debug.DrawRay(transform.position + new Vector3(-0.1f, 0, 0), new Vector3(0, -0.6f, 0), Color.blue);
 
-        if (CheckColliderGrounded(hit1) || CheckColliderGrounded(hit2) || CheckColliderGrounded(hit3))
+        if (CheckColliderGrounded(hit1) || CheckColliderGrounded(hit2) || CheckColliderGrounded(hit3) || CheckColliderGrounded(hit4) || CheckColliderGrounded(hit5)
+            || CheckColliderGrounded(hit6) || CheckColliderGrounded(hit7) || CheckColliderGrounded(hit8) || CheckColliderGrounded(hit9))
         {
             on_ground = true;
         }
@@ -201,11 +220,15 @@ public class BasicMovement : MonoBehaviour
         }
     }
 
+    
     bool CheckColliderGrounded(RaycastHit hit)
     {
         if (hit.collider != null)
         {
-            if (hit.collider.transform.CompareTag("Ground") || hit.collider.transform.CompareTag("Box"))
+            // alive cat can jump if on ghost-passable ground. it treats it the same as standard ground while alive, essentially.
+
+            if (hit.collider.transform.CompareTag("Ground") || hit.collider.transform.CompareTag("Box") ||
+                (hit.collider.transform.CompareTag("GhostGround") && currentState == HasSuperStates.SuperState.ALIVE))
             {
                 if (!on_ground)
                 {

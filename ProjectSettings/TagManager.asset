@@ -12,6 +12,7 @@ TagManager:
   - Switch
   - Collectible
   - Enemy
+  - GhostGround
   layers:
   - Default
   - TransparentFX

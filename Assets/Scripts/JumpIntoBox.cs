@@ -43,6 +43,7 @@ public class JumpIntoBox : MonoBehaviour
     {
         if (parentBox == null)
         {
+            Debug.Log("Parent box is null, returning nearest box tether settings");
             if (nearestBox.transform.parent.GetComponent<TetherSettings>())
             {
                 return nearestBox.transform.parent.GetComponent<TetherSettings>();
@@ -53,6 +54,7 @@ public class JumpIntoBox : MonoBehaviour
             }
         } else
         {
+            Debug.Log("Parent box isn't null, returning parent box tether settings");
             if (parentBox.transform.parent.GetComponent<TetherSettings>())
             {
                 return parentBox.transform.parent.GetComponent<TetherSettings>();
@@ -74,6 +76,10 @@ public class JumpIntoBox : MonoBehaviour
                 if (hss.getSuperState() == HasSuperStates.SuperState.GHOST)
                 {
                     parentBox = null;
+                    Debug.Log("Set parent box to null");
+                } else
+                {
+                    parentBox = nearestBox;
                 }
                 StartCoroutine(JumpingAnimation());
                 
@@ -91,10 +97,10 @@ public class JumpIntoBox : MonoBehaviour
         {
             catNearBox = true;
             nearestBox = other.gameObject;
-            if (parentBox == null)
-            {
-                parentBox = nearestBox;
-            }
+            //if (parentBox == null)
+            //{
+            //    parentBox = nearestBox;
+            //}
             boxRb = nearestBox.GetComponentInParent<Rigidbody>();
             boxColl = nearestBox.transform.parent.GetComponent<BoxCollider>();
             //Debug.Log("Cat is touching box at pos " + getCurrentBoxPos());
@@ -162,9 +168,12 @@ public class JumpIntoBox : MonoBehaviour
         hss.toggleState();
         yield return new WaitForSeconds(0.4f);
 
-        if (Mathf.Abs(priorPosition.x - boxPosition.x) < 0.5f)
+        if (Mathf.Abs(priorPosition.x - boxPosition.x) < 0.5f && boxPosition.y - priorPosition.y < 0.5f)
         {
             priorPosition.y += 1.5f;
+        } else if (priorPosition.y < boxPosition.y - 0.5f)
+        {
+            priorPosition.y += 2.0f;
         }
 
         elapsedTime = 0.0f;
