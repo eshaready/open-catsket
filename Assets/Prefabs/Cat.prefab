@@ -116,16 +116,16 @@ MonoBehaviour:
   - {fileID: 445590092, guid: fda0ab0e1cb39453a82812f761b881d1, type: 3}
   - {fileID: -1313683302, guid: fda0ab0e1cb39453a82812f761b881d1, type: 3}
   aliveSpritesLeft:
-  - {fileID: -1625036871, guid: 6431a31c438bf42558a5ae494dd45766, type: 3}
-  - {fileID: 1931308687, guid: 6431a31c438bf42558a5ae494dd45766, type: 3}
-  - {fileID: -218470934, guid: 6431a31c438bf42558a5ae494dd45766, type: 3}
-  - {fileID: 1282440318, guid: 6431a31c438bf42558a5ae494dd45766, type: 3}
-  - {fileID: 1018168934, guid: 6431a31c438bf42558a5ae494dd45766, type: 3}
-  - {fileID: 1631431563, guid: 6431a31c438bf42558a5ae494dd45766, type: 3}
-  - {fileID: -1690625661, guid: 6431a31c438bf42558a5ae494dd45766, type: 3}
-  - {fileID: -625435664, guid: 6431a31c438bf42558a5ae494dd45766, type: 3}
-  - {fileID: 1348441063, guid: 6431a31c438bf42558a5ae494dd45766, type: 3}
   - {fileID: 2145639379, guid: 6431a31c438bf42558a5ae494dd45766, type: 3}
+  - {fileID: 1348441063, guid: 6431a31c438bf42558a5ae494dd45766, type: 3}
+  - {fileID: -625435664, guid: 6431a31c438bf42558a5ae494dd45766, type: 3}
+  - {fileID: -1690625661, guid: 6431a31c438bf42558a5ae494dd45766, type: 3}
+  - {fileID: 1631431563, guid: 6431a31c438bf42558a5ae494dd45766, type: 3}
+  - {fileID: 1018168934, guid: 6431a31c438bf42558a5ae494dd45766, type: 3}
+  - {fileID: 1282440318, guid: 6431a31c438bf42558a5ae494dd45766, type: 3}
+  - {fileID: -218470934, guid: 6431a31c438bf42558a5ae494dd45766, type: 3}
+  - {fileID: 1931308687, guid: 6431a31c438bf42558a5ae494dd45766, type: 3}
+  - {fileID: -1625036871, guid: 6431a31c438bf42558a5ae494dd45766, type: 3}
   aliveSpritesJumpingRight:
   - {fileID: -9095717837082945937, guid: bd3cb4af8406d4436a2ae8c2aafe1f8d, type: 3}
   aliveSpritesJumpingLeft:
