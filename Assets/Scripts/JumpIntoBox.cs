@@ -138,7 +138,6 @@ public class JumpIntoBox : MonoBehaviour
         float elapsedTime = 0.0f;
 
         boxRb.isKinematic = true;
-        boxColl.enabled = false;
 
         
 
@@ -198,7 +197,6 @@ public class JumpIntoBox : MonoBehaviour
         isJumping = false;
         inBox = false;
         boxRb.isKinematic = false;
-        boxColl.enabled = true;
 
     }
 }
