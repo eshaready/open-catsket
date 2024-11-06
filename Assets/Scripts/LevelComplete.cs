@@ -6,7 +6,9 @@ using UnityEngine.SceneManagement;
 public class GoalReached : MonoBehaviour
 {
     public string nextScene;
+    public bool lockedDoor = false;
     bool reached;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -18,19 +20,36 @@ public class GoalReached : MonoBehaviour
     {
         if (reached)
         {
+            EventBus.Publish<LevelCompleteEvent>(new LevelCompleteEvent(SceneManager.GetActiveScene().name, nextScene));
             if (Input.GetKeyDown(KeyCode.Space))
             {
-                SceneManager.LoadScene(nextScene);
+                StartCoroutine(OpenDoor());
             }
         }
+    }
+
+    IEnumerator OpenDoor()
+    {
+        EventBus.Publish<OpenDoorEvent>(new OpenDoorEvent());
+        yield return new WaitForSeconds(0.3f); // tbh edit this time to wait based on how long the door open animation takes
+        SceneManager.LoadScene(nextScene);
     }
 
     private void OnTriggerEnter(Collider other)
     {
         if (other.transform.CompareTag("Player"))
         {
-            EventBus.Publish<LevelCompleteEvent>(new LevelCompleteEvent(SceneManager.GetActiveScene().name, nextScene));
-            reached = true;
+            if (other.transform.GetComponent<HasSuperStates>().state == HasSuperStates.SuperState.ALIVE)
+            {
+                if (lockedDoor && other.transform.GetComponent<Collector>().keyCollected)
+                {
+                    EventBus.Publish<UnlockDoorEvent>(new UnlockDoorEvent());
+                    reached = true;
+                } else if (!lockedDoor)
+                {
+                    reached = true;
+                }
+            }
         }
     }
 }
