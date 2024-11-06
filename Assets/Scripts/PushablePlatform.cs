@@ -10,6 +10,9 @@ public class PushablePlatform : MonoBehaviour
 
     Coroutine returnRoutine;
     bool currentlyReturning;
+    bool pushedDown;
+
+    public float downForce = -20f;
 
     // Start is called before the first frame update
     void Start()
@@ -18,15 +21,16 @@ public class PushablePlatform : MonoBehaviour
         basePosition = transform.position;
         playerTouching = false;
         currentlyReturning = false;
+        pushedDown = false;
     }
 
-    // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
         if (playerTouching)
         {
-            rb.useGravity = true;
-            rb.isKinematic = false;
+            //rb.useGravity = true;
+            //rb.isKinematic = false;
+            rb.AddForce(Physics.gravity * downForce, ForceMode.Acceleration);
             if (returnRoutine != null)
             {
                 StopCoroutine(returnRoutine);
@@ -35,8 +39,9 @@ public class PushablePlatform : MonoBehaviour
         }
         else
         {
-            rb.useGravity = false;
-            rb.isKinematic = true;
+            //rb.useGravity = false;
+            //rb.isKinematic = true;
+            rb.velocity = Vector3.zero;
             if (transform.position != basePosition && !currentlyReturning)
             {
                 returnRoutine = StartCoroutine(ReturnToBase());
@@ -46,7 +51,6 @@ public class PushablePlatform : MonoBehaviour
 
     IEnumerator ReturnToBase()
     {
-        //yield return new WaitForSeconds(0.5f);
         if (transform.position != basePosition)
         {
             currentlyReturning = true;
@@ -68,7 +72,10 @@ public class PushablePlatform : MonoBehaviour
         if (collision.transform.CompareTag("Player"))
         {
             if (collision.transform.GetComponent<HasSuperStates>().getSuperState() == HasSuperStates.SuperState.ALIVE)
-            playerTouching = true;
+            {
+                playerTouching = true;
+                pushedDown = true;
+            }
         }
     }
 
@@ -76,7 +83,17 @@ public class PushablePlatform : MonoBehaviour
     {
         if (collision.transform.CompareTag("Player"))
         {
-            playerTouching = false;
+            pushedDown = false;
+            StartCoroutine(WaitToCheck(false));
+        }
+    }
+
+    IEnumerator WaitToCheck(bool var)
+    {
+        yield return new WaitForSeconds(0.1f);
+        if (!pushedDown)
+        {
+            playerTouching = var;
         }
     }
 }
