@@ -26,19 +26,19 @@ public class IsAButton : MonoBehaviour
         }
     }
 
-    void OnTriggerStay(Collider other)
-    {
-        if (other.gameObject.GetComponent<PressesButton>() != null)
-        {
-            isPressed = true;
-        }
-    }
-
     void OnTriggerExit(Collider other)
     {
         if (other.gameObject.GetComponent<PressesButton>() != null)
         {
             isPressed = false;
+        }
+    }
+
+    void OnTriggerStay(Collider other)
+    {
+        if (other.gameObject.GetComponent<PressesButton>() != null)
+        {
+            isPressed = true;
         }
     }
 
