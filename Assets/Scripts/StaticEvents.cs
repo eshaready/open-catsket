@@ -19,6 +19,8 @@ public class GroundedEvent { }
 public class RunEvent { }
 public class EnterBoxEvent { }
 public class BeginBoxJumpEvent { }
+public class UnlockDoorEvent { }
+public class OpenDoorEvent { }
 
 public class TutorialTriggerEvent
 {

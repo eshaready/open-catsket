@@ -28,8 +28,8 @@ public class PushablePlatform : MonoBehaviour
     {
         if (playerTouching)
         {
-            //rb.useGravity = true;
-            //rb.isKinematic = false;
+            rb.useGravity = true;
+            rb.isKinematic = false;
             rb.AddForce(Physics.gravity * downForce, ForceMode.Acceleration);
             if (returnRoutine != null)
             {
@@ -39,9 +39,9 @@ public class PushablePlatform : MonoBehaviour
         }
         else
         {
-            //rb.useGravity = false;
-            //rb.isKinematic = true;
-            rb.velocity = Vector3.zero;
+            rb.useGravity = false;
+            rb.isKinematic = true;
+            //rb.velocity = Vector3.zero;
             if (transform.position != basePosition && !currentlyReturning)
             {
                 returnRoutine = StartCoroutine(ReturnToBase());
