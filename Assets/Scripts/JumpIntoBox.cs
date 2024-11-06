@@ -23,6 +23,8 @@ public class JumpIntoBox : MonoBehaviour
         catNearBox = false;
         inBox = false;
         isJumping = false;
+        nearestBox = null;
+        parentBox = null;
         rb = GetComponent<Rigidbody>();
         hss = GetComponent<HasSuperStates>();
         sr = transform.GetChild(0).GetComponent<SpriteRenderer>();
@@ -68,71 +70,72 @@ public class JumpIntoBox : MonoBehaviour
 
     // Update is called once per frame
     void Update()
-    {      
-                RaycastHit up_unit1;
-                RaycastHit left;
-                RaycastHit right;
-                RaycastHit up_unit2;
+    {
+        int direction = 0; // 1 is up 2 is left 3 is right 4 is up 2 units
 
+        if (nearestBox != null)
+        {
+            RaycastHit up_unit1;
+            RaycastHit left;
+            RaycastHit right;
+            RaycastHit up_unit2;
 
-                int direction = 0; // 1 is up 2 is left 3 is right 4 is up 2 units
+            LayerMask layerMask = LayerMask.GetMask("Ground", "OnlyGhostPassThrough", "Box");
 
-        LayerMask layerMask = LayerMask.GetMask("Ground","OnlyGhostPassThrough","Box");
+            RaycastHit hit1;
+            RaycastHit hit2;
+            RaycastHit hit3;  // For the upward raycast
 
-        RaycastHit hit1;
-        RaycastHit hit2;
-        RaycastHit hit3;  // For the upward raycast
+            // Raycast to the right
+            if (Physics.Raycast(nearestBox.transform.position, Vector3.right, out hit1, 1.5f, layerMask))
+            {
+                // Debug.Log("Hit right");
+                Debug.DrawRay(nearestBox.transform.position, Vector3.right * hit1.distance, Color.red);
+            }
+            // Raycast to the left
+            else if (Physics.Raycast(nearestBox.transform.position, Vector3.left, out hit2, 1.5f, layerMask))
+            {
+                //Debug.Log("Hit left");
+                Debug.DrawRay(nearestBox.transform.position, Vector3.left * hit2.distance, Color.red);
+            }
+            // Raycast upwards
+            else if (Physics.Raycast(nearestBox.transform.position, Vector3.up, out hit3, 1.5f, layerMask))
+            {
+                // Debug.Log("Hit up");
+                Debug.DrawRay(nearestBox.transform.position, Vector3.up * hit3.distance, Color.red);
+            }
+            else
+            {
+                // Draw rays to show the directions we checked but did not hit anything
+                Debug.DrawRay(nearestBox.transform.position, Vector3.right * 1.5f, Color.white);
+                Debug.DrawRay(nearestBox.transform.position, Vector3.left * 1.5f, Color.white);
+                Debug.DrawRay(nearestBox.transform.position, Vector3.up * 1.5f, Color.white);
+                //Debug.Log("Did not Hit");
+            }
 
-        // Raycast to the right
-        if (Physics.Raycast(nearestBox.transform.position, Vector3.right, out hit1, 1.5f, layerMask))
-        {
-           // Debug.Log("Hit right");
-            Debug.DrawRay(nearestBox.transform.position, Vector3.right * hit1.distance, Color.red);
-        }
-        // Raycast to the left
-        else if (Physics.Raycast(nearestBox.transform.position, Vector3.left, out hit2, 1.5f, layerMask))
-        {
-            //Debug.Log("Hit left");
-            Debug.DrawRay(nearestBox.transform.position, Vector3.left * hit2.distance, Color.red);
-        }
-        // Raycast upwards
-        else if (Physics.Raycast(nearestBox.transform.position, Vector3.up, out hit3, 1.5f, layerMask))
-        {
-           // Debug.Log("Hit up");
-            Debug.DrawRay(nearestBox.transform.position, Vector3.up * hit3.distance, Color.red);
-        }
-        else
-        {
-            // Draw rays to show the directions we checked but did not hit anything
-            Debug.DrawRay(nearestBox.transform.position, Vector3.right * 1.5f, Color.white);
-            Debug.DrawRay(nearestBox.transform.position, Vector3.left * 1.5f, Color.white);
-            Debug.DrawRay(nearestBox.transform.position, Vector3.up * 1.5f, Color.white);
-            //Debug.Log("Did not Hit");
-        }
+            if (!Physics.Raycast(nearestBox.transform.position, Vector3.up, out up_unit1, 1.5f, layerMask))
+            {
 
-        if (!Physics.Raycast(nearestBox.transform.position, Vector3.up, out up_unit1, 1.5f, layerMask))
-        {
+                //Debug.DrawRay(nearestBox.transform.position, Vector3.up * up_unit1.distance, Color.red, layerMask);
+                direction = 1;
+            }
+            else if (!Physics.Raycast(nearestBox.transform.position, Vector3.left, out left, 1.5f, layerMask))
+            {
+                //Debug.DrawRay(nearestBox.transform.position, Vector3.left * left.distance, Color.red, layerMask);
+                direction = 2;
+            }
+            else if (!Physics.Raycast(nearestBox.transform.position, Vector3.right, out right, 1.5f, layerMask))
+            {
 
-            //Debug.DrawRay(nearestBox.transform.position, Vector3.up * up_unit1.distance, Color.red, layerMask);
-            direction = 1;
-        }
-        else if (!Physics.Raycast(nearestBox.transform.position, Vector3.left, out left, 1.5f, layerMask))
-        {
-            //Debug.DrawRay(nearestBox.transform.position, Vector3.left * left.distance, Color.red, layerMask);
-            direction = 2;
-        }
-        else if (!Physics.Raycast(nearestBox.transform.position, Vector3.right, out right, 1.5f,layerMask))
-        {
-            
-            //Debug.DrawRay(nearestBox.transform.position, Vector3.right * up_unit1.distance, Color.red, layerMask);
-            direction = 3;
-        }
-        else 
-        {
-            GameObject object_up = up_unit1.transform.gameObject;
-            
-            int origlayer = object_up.layer;
-            object_up.layer = 2;
+                //Debug.DrawRay(nearestBox.transform.position, Vector3.right * up_unit1.distance, Color.red, layerMask);
+                direction = 3;
+            }
+            else
+            {
+                GameObject object_up = up_unit1.transform.gameObject;
+
+                int origlayer = object_up.layer;
+                object_up.layer = 2;
 
 
                 if (!Physics.Raycast(nearestBox.transform.position, Vector3.up, out up_unit2, 2.5f, layerMask))
@@ -141,8 +144,9 @@ public class JumpIntoBox : MonoBehaviour
                     direction = 4;
                 }
 
-            object_up.layer = origlayer;
+                object_up.layer = origlayer;
 
+            }
         }
                 
                 
@@ -152,8 +156,6 @@ public class JumpIntoBox : MonoBehaviour
         {
             if (Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.RightShift) && !isJumping && !inBox)
             {
-                
-                
                 
                 if (direction > 0) { 
                 
@@ -282,7 +284,6 @@ public class JumpIntoBox : MonoBehaviour
             }
         }*/
 
-        Debug.LogError(priorPeakPosition);
         elapsedTime = 0.0f;
         while (elapsedTime < jumpDuration)
         {
