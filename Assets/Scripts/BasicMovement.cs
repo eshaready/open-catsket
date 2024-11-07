@@ -23,7 +23,6 @@ public class BasicMovement : MonoBehaviour
     public float deadHorizontalInAirDampening = .1f;
 
     bool on_ground;
-    bool jumping;
     bool climbing;
     bool stopjumping;
 
@@ -33,7 +32,6 @@ public class BasicMovement : MonoBehaviour
     void Awake()
     {
         on_ground = false;
-        jumping = false;
         climbing = false;
         rb = GetComponent<Rigidbody>();
         hss = GetComponent<HasSuperStates>();
@@ -67,7 +65,6 @@ public class BasicMovement : MonoBehaviour
             {
                 DisableClimb();
                 EventBus.Publish<JumpEvent>(new JumpEvent());
-                jumping = true;
                 on_ground = false;
             }
         }
@@ -76,12 +73,10 @@ public class BasicMovement : MonoBehaviour
             if ((Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W)) && on_ground && rb.useGravity == true)
             {
                 EventBus.Publish<JumpEvent>(new JumpEvent());
-                jumping = true;
                 on_ground = false;
             }
             if (!(Input.GetKey(KeyCode.Space) || Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W)) && !on_ground)
             {
-                jumping = false;
                 stopjumping = true;
             }
         }
