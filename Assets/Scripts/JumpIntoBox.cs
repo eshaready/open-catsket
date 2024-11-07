@@ -181,6 +181,7 @@ public class JumpIntoBox : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        Debug.Log("Collision");
         if (other.CompareTag("Box"))
         {
             catNearBox = true;
@@ -191,7 +192,7 @@ public class JumpIntoBox : MonoBehaviour
             //}
             boxRb = nearestBox.GetComponentInParent<Rigidbody>();
             boxColl = nearestBox.transform.parent.GetComponent<BoxCollider>();
-            //Debug.Log("Cat is touching box at pos " + getCurrentBoxPos());
+            Debug.Log("Cat is touching box at pos " + getCurrentBoxPos());
         }
     }
 
@@ -202,7 +203,7 @@ public class JumpIntoBox : MonoBehaviour
             catNearBox = false;
            
             inBox = false; // for testing rn
-            //Debug.Log("Cat is no longer touching box");
+            Debug.Log("Cat is no longer touching box");
         }
     }
 
