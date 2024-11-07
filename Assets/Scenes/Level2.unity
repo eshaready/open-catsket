@@ -2127,10 +2127,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 139076339683195981, guid: 908dc511ae2d04003b8d8da28b25fd4f, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 21300000, guid: 150ef2e4bfb83475a862f978a79a463c, type: 3}
     - target: {fileID: 177930105024626405, guid: 908dc511ae2d04003b8d8da28b25fd4f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 24.462902
@@ -2170,10 +2166,6 @@ PrefabInstance:
     - target: {fileID: 177930105024626405, guid: 908dc511ae2d04003b8d8da28b25fd4f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6110154424176748244, guid: 908dc511ae2d04003b8d8da28b25fd4f, type: 3}
-      propertyPath: tetherRadius
-      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 8508839105710380101, guid: 908dc511ae2d04003b8d8da28b25fd4f, type: 3}
       propertyPath: m_Name
