@@ -92,7 +92,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1207588957883086936}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: b046c56f7fd594df8b03dab2cb22e3b6, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -104,8 +104,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.25, y: 0.25, z: 1}
-  m_Center: {x: 0.125, y: 0, z: 0}
+  m_Size: {x: 1.15, y: 0.25, z: 1}
+  m_Center: {x: 0.075, y: 0, z: 0}
 --- !u!1 &3478072703216402224
 GameObject:
   m_ObjectHideFlags: 0
@@ -198,7 +198,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3478072703216402224}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: b046c56f7fd594df8b03dab2cb22e3b6, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -304,7 +304,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4708618718667753373}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: b046c56f7fd594df8b03dab2cb22e3b6, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -316,8 +316,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.25, y: 0.25, z: 1}
-  m_Center: {x: -0.125, y: 0, z: 0}
+  m_Size: {x: 1.15, y: 0.25, z: 1}
+  m_Center: {x: -0.075, y: 0, z: 0}
 --- !u!1 &5990207153540363591
 GameObject:
   m_ObjectHideFlags: 0
@@ -364,7 +364,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2605751304489493623}
   - component: {fileID: 4196756808286556102}
-  - component: {fileID: 122131972276290300}
+  - component: {fileID: 3842273437276865544}
   m_Layer: 0
   m_Name: LeftEdge
   m_TagString: Untagged
@@ -439,16 +439,14 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!58 &122131972276290300
-CircleCollider2D:
+--- !u!135 &3842273437276865544
+SphereCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6246554500363224651}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 31fba3abd0a24431bb0fd7a56f114997, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -456,24 +454,12 @@ CircleCollider2D:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0.35, y: -0.05}
-  serializedVersion: 2
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
   m_Radius: 0.125
+  m_Center: {x: 0.35, y: 0, z: 0}
 --- !u!1 &7122277125715065772
 GameObject:
   m_ObjectHideFlags: 0
@@ -484,7 +470,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8660028353971571964}
   - component: {fileID: 7930230136741543869}
-  - component: {fileID: 287946742923357222}
+  - component: {fileID: 3406532827102373324}
   m_Layer: 0
   m_Name: RightEdge
   m_TagString: Untagged
@@ -559,16 +545,14 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!58 &287946742923357222
-CircleCollider2D:
+--- !u!135 &3406532827102373324
+SphereCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7122277125715065772}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 31fba3abd0a24431bb0fd7a56f114997, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -576,21 +560,9 @@ CircleCollider2D:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: -0.35, y: -0.05}
-  serializedVersion: 2
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
   m_Radius: 0.125
+  m_Center: {x: -0.35, y: 0, z: 0}

@@ -45,7 +45,6 @@ public class JumpIntoBox : MonoBehaviour
     {
         if (parentBox == null)
         {
-            Debug.Log("Parent box is null, returning nearest box tether settings");
             if (nearestBox.transform.parent.GetComponent<TetherSettings>())
             {
                 return nearestBox.transform.parent.GetComponent<TetherSettings>();
@@ -56,7 +55,6 @@ public class JumpIntoBox : MonoBehaviour
             }
         } else
         {
-            Debug.Log("Parent box isn't null, returning parent box tether settings");
             if (parentBox.transform.parent.GetComponent<TetherSettings>())
             {
                 return parentBox.transform.parent.GetComponent<TetherSettings>();
@@ -182,7 +180,7 @@ public class JumpIntoBox : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         Debug.Log("Collision");
-        if (other.CompareTag("Box"))
+        if (other.CompareTag("Box ENTER"))
         {
             catNearBox = true;
             nearestBox = other.gameObject;
@@ -198,7 +196,7 @@ public class JumpIntoBox : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("Box"))
+        if (other.CompareTag("Box ENTER"))
         {
             catNearBox = false;
            
@@ -234,9 +232,6 @@ public class JumpIntoBox : MonoBehaviour
                 break;
         }
 
-      
-        
-
         // needs two vectors so we can jump up and then in
         
         boxPeakPosition.y += 1;
@@ -244,12 +239,12 @@ public class JumpIntoBox : MonoBehaviour
         Vector2 startPosition = transform.position;
         float elapsedTime = 0.0f;
 
-        boxRb.isKinematic = true;
-        boxColl.enabled = false;
-       
+        boxRb.isKinematic = true;       
 
 
         // first we jump UP above the box
+        GetComponent<BasicMovement>().enabled = false;
+        GetComponent<Collider>().enabled = false;
         while (elapsedTime < jumpDuration)
         {
             transform.position = Vector2.Lerp(startPosition, boxPeakPosition, (elapsedTime/jumpDuration));
@@ -264,6 +259,10 @@ public class JumpIntoBox : MonoBehaviour
         while (elapsedTime < jumpDuration)
         {
             transform.position = Vector2.Lerp(boxPeakPosition, boxPosition, (elapsedTime / jumpDuration));
+            Debug.Log(transform.position);
+            Debug.Log(boxPosition);
+            Debug.Log(elapsedTime / jumpDuration);
+            transform.localScale = Vector2.Lerp(new Vector2(1,1), Vector2.zero, (elapsedTime / jumpDuration));
             elapsedTime += Time.deltaTime;
             yield return null;
         }
@@ -273,7 +272,13 @@ public class JumpIntoBox : MonoBehaviour
 
         // change to dead
         hss.toggleState();
-        yield return new WaitForSeconds(0.4f);
+        elapsedTime = 0.0f;
+        while (elapsedTime < 0.4f)
+        {
+            transform.position = boxPosition;
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
         /*
         if (direction == 1 || direction == 4) { 
             if (Mathf.Abs(priorPosition.x - boxPosition.x) < 0.5f && boxPosition.y - priorPosition.y < 0.5f)
@@ -289,9 +294,12 @@ public class JumpIntoBox : MonoBehaviour
         while (elapsedTime < jumpDuration)
         {
             transform.position = Vector2.Lerp(boxPosition, priorPeakPosition, (elapsedTime / jumpDuration));
+            transform.localScale = Vector2.Lerp(Vector2.zero, new Vector2(1, 1), (elapsedTime / jumpDuration));
             elapsedTime += Time.deltaTime;
             yield return null;
         }
+        GetComponent<BasicMovement>().enabled = true;
+        GetComponent<Collider>().enabled = true;
         /*
         elapsedTime = 0.0f;
         while (elapsedTime < jumpDuration)
@@ -307,8 +315,5 @@ public class JumpIntoBox : MonoBehaviour
         isJumping = false;
         inBox = false;
         boxRb.isKinematic = false;
-        boxColl.enabled = true;
-        
-
     }
 }

@@ -10,22 +10,17 @@ public class BasicMovement : MonoBehaviour
     ConstantForce cf;
 
     float movementSpeed;
-    float jumpSpeed;
     float maxSpeed;
     float horizontalInAirDampening;
     float fallFactor;
 
     public float aliveMovementSpeed = 2f;
-    public float aliveJumpSpeed = 8f;
     public float aliveMaxSpeed = 4f;
-    public float aliveHorizontalInAirDampening = 0.8f;
-    public float aliveFallFactor = 3.0f;
+    public float aliveHorizontalInAirDampening = 0.75f;
 
     public float deadMovementSpeed = 1f;
-    public float deadJumpSpeed = 9.5f;
     public float deadMaxSpeed = 3f;
-    public float deadHorizontalInAirDampening = 1.0f;
-    public float deadFallFactor = 1.0f;
+    public float deadHorizontalInAirDampening = .1f;
 
     bool on_ground;
     bool jumping;
@@ -45,12 +40,12 @@ public class BasicMovement : MonoBehaviour
         cf = GetComponent<ConstantForce>();
 
         movementSpeed = aliveMovementSpeed;
-        jumpSpeed = aliveJumpSpeed;
         maxSpeed = aliveMaxSpeed;
         horizontalInAirDampening = aliveHorizontalInAirDampening;
-        fallFactor = aliveFallFactor;
 
         currentState = hss.getSuperState();
+
+        EventBus.Subscribe<JumpEvent>(JumpCalcs);
     }
 
     // Update is called once per frame
@@ -74,33 +69,20 @@ public class BasicMovement : MonoBehaviour
                 EventBus.Publish<JumpEvent>(new JumpEvent());
                 jumping = true;
                 on_ground = false;
-
-                if (currentState == HasSuperStates.SuperState.GHOST)
-                {
-                    cf.force = new Vector3(0, -10, 0);
-                }
             }
         }
         else
         {
-            if ((Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W)) && on_ground)
+            if ((Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W)) && on_ground && rb.useGravity == true)
             {
                 EventBus.Publish<JumpEvent>(new JumpEvent());
                 jumping = true;
                 on_ground = false;
-
-                if (currentState == HasSuperStates.SuperState.GHOST)
-                {
-                    cf.force = new Vector3(0, -10, 0);
-                }
             }
-            if ((Input.GetKeyUp(KeyCode.Space) || Input.GetKeyUp(KeyCode.UpArrow) || Input.GetKeyUp(KeyCode.W)) && !on_ground)
+            if (!(Input.GetKey(KeyCode.Space) || Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W)) && !on_ground)
             {
+                jumping = false;
                 stopjumping = true;
-                if (currentState == HasSuperStates.SuperState.GHOST)
-                {
-                    cf.force = new Vector3(0, -5, 0);
-                }
             }
         }
     }
@@ -111,44 +93,66 @@ public class BasicMovement : MonoBehaviour
         {
             case HasSuperStates.SuperState.GHOST:
                 movementSpeed = deadMovementSpeed;
-                jumpSpeed = deadJumpSpeed;
                 maxSpeed = deadMaxSpeed;
                 horizontalInAirDampening = deadHorizontalInAirDampening;
-                fallFactor = deadFallFactor;
                 gameObject.layer = LayerMask.NameToLayer("Ghost");
-                rb.mass = 1f;
-                cf.force = new Vector3(0, -10, 0);
-                rb.useGravity = false;
+                rb.mass = 2f;
+                cf.force = new Vector3(0, -rb.mass, 0);
+                rb.useGravity = true;
                 break;
             case HasSuperStates.SuperState.ALIVE:
             default:
                 movementSpeed = aliveMovementSpeed;
-                jumpSpeed = aliveJumpSpeed;
                 maxSpeed = aliveMaxSpeed;
                 horizontalInAirDampening = aliveHorizontalInAirDampening;
-                fallFactor = aliveFallFactor;
                 gameObject.layer = LayerMask.NameToLayer("Default");
                 rb.mass = 10f;
+                cf.force = new Vector3(0, -rb.mass, 0);
                 rb.useGravity = true;
-                cf.force = new Vector3(0, -12, 0);
                 break;
         }
     }
 
+    void JumpCalcs(JumpEvent e)
+    {
+        rb.velocity = new Vector3(rb.velocity.x, 7.25f, 0);
+        cf.enabled = false;
+    }
+
     private void FixedUpdate()
     {
-        if (jumping)
+        if (currentState == HasSuperStates.SuperState.GHOST)
         {
-            rb.velocity = new Vector2(rb.velocity.x, jumpSpeed);
-            jumping = false;
-        }
-        else if (stopjumping)
-        {
-            if (rb.velocity.y > jumpSpeed / fallFactor)
+            if (Input.GetKey(KeyCode.Space) || Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W))
             {
-                rb.velocity = new Vector2(rb.velocity.x, rb.velocity.y / fallFactor);
+                if (rb.velocity.y <= 0f)
+                {
+                    cf.enabled = false;
+                    rb.velocity = new Vector3(rb.velocity.x, -.25f, 0);
+                    rb.useGravity = false;
+                }
             }
-            stopjumping = false;
+            else
+            {
+                rb.useGravity = true;
+            }
+        }
+        if (stopjumping) 
+        {
+            rb.useGravity = true;
+            cf.enabled = true;
+            if (rb.velocity.y > 0)
+            {
+                rb.velocity = new Vector2(rb.velocity.x, rb.velocity.y * .75f);
+            }
+            else
+            {
+                stopjumping = false;
+            }
+        }
+        if (on_ground)
+        {
+            rb.useGravity = true;
         }
     }
 
@@ -180,37 +184,25 @@ public class BasicMovement : MonoBehaviour
     void CheckIfGrounded()
     {
         RaycastHit hit1;
-        RaycastHit hit2;
         RaycastHit hit3;
         RaycastHit hit4;
-        RaycastHit hit5;
-        RaycastHit hit6;
-        RaycastHit hit7;
         RaycastHit hit8;
         RaycastHit hit9;
 
-        Physics.Raycast(transform.position, new Vector3(0, -0.5f, 0), out hit1, 0.6f);
-        Physics.Raycast(transform.position - new Vector3(-0.4f, 0, 0), new Vector3(0, -0.5f, 0), out hit2, 0.6f);
-        Physics.Raycast(transform.position - new Vector3(-0.25f, 0, 0), new Vector3(0, -0.5f, 0), out hit3, 0.6f);
-        Physics.Raycast(transform.position - new Vector3(-0.1f, 0, 0), new Vector3(0, -0.5f, 0), out hit4, 0.6f);
-        Physics.Raycast(transform.position - new Vector3(-0.5f, 0, 0), new Vector3(0, -0.5f, 0), out hit5, 0.6f);
-        Physics.Raycast(transform.position + new Vector3(-0.5f, 0, 0), new Vector3(0, -0.5f, 0), out hit6, 0.6f);
-        Physics.Raycast(transform.position + new Vector3(-0.4f, 0, 0), new Vector3(0, -0.5f, 0), out hit7, 0.6f);
-        Physics.Raycast(transform.position + new Vector3(-0.25f, 0, 0), new Vector3(0, -0.5f, 0), out hit8, 0.6f);
-        Physics.Raycast(transform.position + new Vector3(-0.1f, 0, 0), new Vector3(0, -0.5f, 0), out hit9, 0.6f);
+        Physics.Raycast(transform.position + new Vector3(-0.03f, 0, 0), new Vector3(0, -0.5f, 0), out hit1, 0.45f);
+        Physics.Raycast(transform.position + new Vector3(-0.28f, 0, 0), new Vector3(0, -0.5f, 0), out hit3, 0.35f);
+        Physics.Raycast(transform.position + new Vector3(-0.13f, 0, 0), new Vector3(0, -0.5f, 0), out hit4, 0.45f);
+        Physics.Raycast(transform.position - new Vector3(-0.22f, 0, 0), new Vector3(0, -0.5f, 0), out hit8, 0.35f);
+        Physics.Raycast(transform.position - new Vector3(-0.07f, 0, 0), new Vector3(0, -0.5f, 0), out hit9, 0.45f);
 
-        Debug.DrawRay(transform.position, new Vector3(0, -0.6f, 0), Color.blue);
-        Debug.DrawRay(transform.position - new Vector3(-0.5f, 0, 0), new Vector3(0, -0.6f, 0), Color.blue);
-        Debug.DrawRay(transform.position - new Vector3(-0.4f, 0, 0), new Vector3(0, -0.6f, 0), Color.blue);
-        Debug.DrawRay(transform.position - new Vector3(-0.25f, 0, 0), new Vector3(0, -0.6f, 0), Color.blue);
-        Debug.DrawRay(transform.position - new Vector3(-0.1f, 0, 0), new Vector3(0, -0.6f, 0), Color.blue);
-        Debug.DrawRay(transform.position + new Vector3(-0.5f, 0, 0), new Vector3(0, -0.6f, 0), Color.blue);
-        Debug.DrawRay(transform.position + new Vector3(-0.4f, 0, 0), new Vector3(0, -0.6f, 0), Color.blue);
-        Debug.DrawRay(transform.position + new Vector3(-0.25f, 0, 0), new Vector3(0, -0.6f, 0), Color.blue);
-        Debug.DrawRay(transform.position + new Vector3(-0.1f, 0, 0), new Vector3(0, -0.6f, 0), Color.blue);
+        Debug.DrawRay(transform.position + new Vector3(-0.03f, 0, 0), new Vector3(0, -0.45f, 0), Color.blue);
+        Debug.DrawRay(transform.position + new Vector3(-0.28f, 0, 0), new Vector3(0, -0.35f, 0), Color.blue);
+        Debug.DrawRay(transform.position + new Vector3(-0.13f, 0, 0), new Vector3(0, -0.45f, 0), Color.blue);
+        Debug.DrawRay(transform.position - new Vector3(-0.22f, 0, 0), new Vector3(0, -0.35f, 0), Color.blue);
+        Debug.DrawRay(transform.position - new Vector3(-0.07f, 0, 0), new Vector3(0, -0.45f, 0), Color.blue);
 
-        if (CheckColliderGrounded(hit1) || CheckColliderGrounded(hit2) || CheckColliderGrounded(hit3) || CheckColliderGrounded(hit4) || CheckColliderGrounded(hit5)
-            || CheckColliderGrounded(hit6) || CheckColliderGrounded(hit7) || CheckColliderGrounded(hit8) || CheckColliderGrounded(hit9))
+        if (CheckColliderGrounded(hit1) || CheckColliderGrounded(hit3) || CheckColliderGrounded(hit4)
+            || CheckColliderGrounded(hit8) || CheckColliderGrounded(hit9))
         {
             on_ground = true;
         }
