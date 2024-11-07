@@ -46,11 +46,11 @@ public class PickupObjects : MonoBehaviour
                 if (!shifting)
                 {
                     HasCharacterSprites facing = GetComponentInChildren<HasCharacterSprites>();
-                    Vector3 horizontal = transform.right * 30;
+                    Vector3 horizontal = transform.right * 35;
                     if (!facing.FacingRight()){
-                        horizontal = transform.right * -30;
+                        horizontal = transform.right * -35;
                     }
-                    toGrab.GetComponent<Rigidbody>().AddForce(horizontal + (transform.up * 20), ForceMode.Impulse);
+                    toGrab.GetComponent<Rigidbody>().AddForce(horizontal + (transform.up * 25), ForceMode.Impulse);
                 }
                 toGrab.GetComponent<Rigidbody>().mass = toGrab.GetComponent<Grabbable>().originalMass / 2;
                 toGrab.GetComponent<Rigidbody>().useGravity = true;
