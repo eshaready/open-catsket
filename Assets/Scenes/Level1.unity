@@ -14142,18 +14142,6 @@ PrefabInstance:
       propertyPath: m_LocalPosition.x
       value: 13.2166
       objectReference: {fileID: 0}
-    - target: {fileID: 3462188721344824650, guid: 2d2fed74b324b4087b4a47fecbbb2cdc, type: 3}
-      propertyPath: m_Color.b
-      value: 0.8881841
-      objectReference: {fileID: 0}
-    - target: {fileID: 3462188721344824650, guid: 2d2fed74b324b4087b4a47fecbbb2cdc, type: 3}
-      propertyPath: m_Color.g
-      value: 0.9056604
-      objectReference: {fileID: 0}
-    - target: {fileID: 3462188721344824650, guid: 2d2fed74b324b4087b4a47fecbbb2cdc, type: 3}
-      propertyPath: m_Color.r
-      value: 0.86721253
-      objectReference: {fileID: 0}
     - target: {fileID: 3689839030247044158, guid: 2d2fed74b324b4087b4a47fecbbb2cdc, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
