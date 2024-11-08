@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 2728320523134126607}
   m_Layer: 0
   m_Name: Key
-  m_TagString: Collectible
+  m_TagString: Key
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

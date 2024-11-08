@@ -14,6 +14,7 @@ TagManager:
   - Enemy
   - GhostGround
   - Box ENTER
+  - Key
   layers:
   - Default
   - TransparentFX
