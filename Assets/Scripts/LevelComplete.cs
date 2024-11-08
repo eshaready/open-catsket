@@ -6,13 +6,22 @@ using UnityEngine.SceneManagement;
 public class GoalReached : MonoBehaviour
 {
     public string nextScene;
-    public bool lockedDoor = false;
+    public bool lockedDoor;
     bool reached;
 
     // Start is called before the first frame update
     void Start()
     {
         reached = false;
+        if (GameObject.FindWithTag("Key") != null)
+        {
+            lockedDoor = true;
+            Debug.Log("Key present in level; door locked");
+        } else
+        {
+            lockedDoor = false;
+            Debug.Log("No key present in level; door unlocked");
+        }
     }
 
     // Update is called once per frame

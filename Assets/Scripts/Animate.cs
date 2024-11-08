@@ -6,8 +6,8 @@ public class Animate : MonoBehaviour
 {
     public Sprite[] sprites;
     SpriteRenderer sr;
-    // Start is called before the first frame update
-    void Start()
+
+    void OnEnable()
     {
         sr = GetComponent<SpriteRenderer>();
         StartCoroutine(AnimateSprite());
