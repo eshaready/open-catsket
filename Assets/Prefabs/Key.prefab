@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 2728320523134126607}
   m_Layer: 0
   m_Name: Key
-  m_TagString: Collectible
+  m_TagString: Key
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -28,8 +28,8 @@ Transform:
   m_GameObject: {fileID: 8015959937114468836}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.3664732, y: 0.25959128, z: 0}
-  m_LocalScale: {x: 2.25, y: 2.25, z: 2.25}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 2.25}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
@@ -93,7 +93,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8015959937114468836}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: f24d515c9eaca9a45a1af0ea9c7cf4a7, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
