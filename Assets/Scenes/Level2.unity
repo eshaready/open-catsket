@@ -2243,6 +2243,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af8b291137863456fbd5760a084ba460, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  leewayX: 0.25
+  leewayY: 0.5
+  smoothSpeed: 0.033
+  offsetY: 0
+  introTime: 1
 --- !u!1001 &533760144
 PrefabInstance:
   m_ObjectHideFlags: 0
