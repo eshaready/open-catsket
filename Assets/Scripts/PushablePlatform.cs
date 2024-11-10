@@ -18,6 +18,14 @@ public class PushablePlatform : MonoBehaviour
     public float downForce = -20f;
 
     // Start is called before the first frame update
+
+    // if cat is colliding on top of platform, start coroutine
+    // invis gameobject that is where platform should be-- lerp down
+    // when cat stops colliding, move the platform back up
+    // platform childed to this gameobject
+    // unity animation curves to give it the.. u know. the animation. 
+    // lerp takes in anim curve
+
     void Start()
     {
         rb = GetComponent<Rigidbody>();
