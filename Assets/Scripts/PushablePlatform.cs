@@ -141,7 +141,11 @@ public class PushablePlatform : MonoBehaviour
         if (collision.transform.CompareTag("Player"))
         {
             pushedDown = false;
-            player.transform.parent = null;
+            if (player != null && player.transform.parent == transform)
+            {
+                player.transform.parent = null;
+                player = null;  
+            }
             StartCoroutine(WaitToCheck(false));
         }
     }
