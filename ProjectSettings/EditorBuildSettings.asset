@@ -6,18 +6,30 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 0
-    path: Assets/Scenes/MovementLAB.unity
+    path: Assets/Scenes/LABs/MovementLAB.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   - enabled: 0
-    path: Assets/Scenes/LevelTest.unity
+    path: Assets/Scenes/Old Levels/LevelTest.unity
     guid: 7d5ec5b4b87314d04ae7afc826a0da30
   - enabled: 1
     path: Assets/Scenes/Level1.unity
-    guid: 9268e9cab7cfe4176969af7c96db187c
-  - enabled: 1
-    path: Assets/Scenes/Level2.unity
+    guid: 189d7e6f8c48f6e44976e18be64fa219
+  - enabled: 0
+    path: Assets/Scenes/Old Levels/Level2Old.unity
     guid: ac5f9bec105a68e4bbebdb0e40785296
+  - enabled: 0
+    path: Assets/Scenes/Old Levels/Level3Old.unity
+    guid: f20063c7a32544fb593bddc3199d37e5
+  - enabled: 1
+    path: Assets/Scenes/Level5.unity
+    guid: 284d327b42334954188f4391f4427172
+  - enabled: 1
+    path: Assets/Scenes/Level4.unity
+    guid: 90ad58e7d392e1348a612ed6e821903f
   - enabled: 1
     path: Assets/Scenes/Level3.unity
-    guid: f20063c7a32544fb593bddc3199d37e5
+    guid: 0d3d12f6d72b74c92aae06289ff1d97a
+  - enabled: 1
+    path: Assets/Scenes/Level2.unity
+    guid: 77f102e37570148ed89f2cc6dc3ca12d
   m_configObjects: {}

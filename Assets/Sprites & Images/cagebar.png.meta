@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: a4f0dbe00ad2a4dc5a39b06d82798a2f
+guid: 66c73090cbae17049b27c1afbb49742a
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 64
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -93,54 +93,15 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 3
-    buildTarget: iPhone
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 3
-    buildTarget: WebGL
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 3
-    buildTarget: Android
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: lab table white outline_0
+      name: cagebar_0
       rect:
         serializedVersion: 2
-        x: 10
-        y: 10
+        x: 0
+        y: 0
         width: 64
         height: 64
       alignment: 0
@@ -150,18 +111,18 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bfebe30a34e49408eb9eb086f419a6ab
-      internalID: 1497484805
+      spriteID: aae677d6d8724d24182f6f1ccabaca96
+      internalID: 1145082966
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: lab table white outline_1
+      name: cagebar_1
       rect:
         serializedVersion: 2
-        x: 94
-        y: 10
+        x: 64
+        y: 0
         width: 64
         height: 64
       alignment: 0
@@ -171,18 +132,18 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bb489462a04f44af7b329a6918c880a6
-      internalID: 1154381583
+      spriteID: ba00c61ffeb59a449979254da7b5b185
+      internalID: -464181889
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: lab table white outline_2
+      name: cagebar_2
       rect:
         serializedVersion: 2
-        x: 178
-        y: 10
+        x: 128
+        y: 0
         width: 64
         height: 64
       alignment: 0
@@ -192,8 +153,134 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ba9f9b70bf74f4deb8ece50fdc60fee4
-      internalID: -604260530
+      spriteID: 77ae43193baefa3458544b07ea342102
+      internalID: -779602793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cagebar_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1eac9acc808a8b4fb0e9a038835d4f9
+      internalID: -1087827365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cagebar_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: adf231bcaef50d94e88135e55f9359ef
+      internalID: 1203105259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cagebar_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59d69491c029f29499a612ab1b84aea8
+      internalID: 1638938705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cagebar_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74fabaea9228f334db0f3d8fe071ce8e
+      internalID: -1109414331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cagebar_7
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7866e2a0836c8f541bf3a98ca5a256f1
+      internalID: 1185188580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cagebar_8
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 792b18ef378a27041987645afdea9ce7
+      internalID: 1941891978
       vertices: []
       indices: 
       edges: []
@@ -209,9 +296,15 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      lab table white outline_0: 1497484805
-      lab table white outline_1: 1154381583
-      lab table white outline_2: -604260530
+      cagebar_0: 1145082966
+      cagebar_1: -464181889
+      cagebar_2: -779602793
+      cagebar_3: -1087827365
+      cagebar_4: 1203105259
+      cagebar_5: 1638938705
+      cagebar_6: -1109414331
+      cagebar_7: 1185188580
+      cagebar_8: 1941891978
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

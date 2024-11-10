@@ -19,7 +19,7 @@ public class Collector : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.transform.CompareTag("Collectible"))
+        if (other.transform.CompareTag("Key"))
         {
             // collect it
             keyCollected = true;

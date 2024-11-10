@@ -13,6 +13,8 @@ TagManager:
   - Collectible
   - Enemy
   - GhostGround
+  - Box ENTER
+  - Key
   layers:
   - Default
   - TransparentFX
@@ -58,4 +60,7 @@ TagManager:
     locked: 0
   - name: Foreground
     uniqueID: 2012512437
+    locked: 0
+  - name: Forestground
+    uniqueID: 829238911
     locked: 0

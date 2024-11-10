@@ -80,7 +80,7 @@ public class MusicManager : MonoBehaviour
         musicDictionary = new Dictionary<MusicTrack, AudioClip>();
         audioSource = gameObject.AddComponent<AudioSource>();
         audioSource.loop = true;
-        audioSource.volume = 0.45f;
+        audioSource.volume = 0.5f;
 
         chorusFilter = gameObject.AddComponent<AudioChorusFilter>();
         chorusFilter.depth = 0.1f;

@@ -15,6 +15,7 @@ public class JumpIntoBox : MonoBehaviour
     BoxCollider boxColl;
     HasSuperStates hss;
     SpriteRenderer sr;
+    CapsuleCollider catColl;
 
 
     // Start is called before the first frame update
@@ -28,6 +29,7 @@ public class JumpIntoBox : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         hss = GetComponent<HasSuperStates>();
         sr = transform.GetChild(0).GetComponent<SpriteRenderer>();
+        catColl = GetComponent<CapsuleCollider>();
     }
 
     public Vector3 getCurrentBoxPos()
@@ -45,7 +47,6 @@ public class JumpIntoBox : MonoBehaviour
     {
         if (parentBox == null)
         {
-            Debug.Log("Parent box is null, returning nearest box tether settings");
             if (nearestBox.transform.parent.GetComponent<TetherSettings>())
             {
                 return nearestBox.transform.parent.GetComponent<TetherSettings>();
@@ -56,7 +57,6 @@ public class JumpIntoBox : MonoBehaviour
             }
         } else
         {
-            Debug.Log("Parent box isn't null, returning parent box tether settings");
             if (parentBox.transform.parent.GetComponent<TetherSettings>())
             {
                 return parentBox.transform.parent.GetComponent<TetherSettings>();
@@ -168,7 +168,7 @@ public class JumpIntoBox : MonoBehaviour
                         parentBox = nearestBox;
                     }
                     
-                    StartCoroutine(JumpingAnimation(direction));
+                    StartCoroutine(JumpingAnimation(direction, false));
                 
                     // we want to actually get into the box
                     // lerp the cat into the box
@@ -177,11 +177,24 @@ public class JumpIntoBox : MonoBehaviour
                 }
             }
         }
+
+        if(!catNearBox && !inBox && hss.getSuperState() == HasSuperStates.SuperState.GHOST)
+        {
+            // if we're not near an existing box, we're not mid-anim, and we are a ghost
+            // we can press shift to quickly lerp back to our parent box and become alive
+            if (Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.RightShift) && !isJumping && !inBox)
+            {
+                StartCoroutine(TravelToParent());
+            }
+
+
+            }
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Box"))
+        Debug.Log("Collision");
+        if (other.CompareTag("Box ENTER"))
         {
             catNearBox = true;
             nearestBox = other.gameObject;
@@ -191,31 +204,71 @@ public class JumpIntoBox : MonoBehaviour
             //}
             boxRb = nearestBox.GetComponentInParent<Rigidbody>();
             boxColl = nearestBox.transform.parent.GetComponent<BoxCollider>();
-            //Debug.Log("Cat is touching box at pos " + getCurrentBoxPos());
+            Debug.Log("Cat is touching box at pos " + getCurrentBoxPos());
         }
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("Box"))
+        if (other.CompareTag("Box ENTER"))
         {
             catNearBox = false;
            
             inBox = false; // for testing rn
-            //Debug.Log("Cat is no longer touching box");
+            Debug.Log("Cat is no longer touching box");
         }
     }
 
+    IEnumerator TravelToParent()
+    {
+        float returnDuration = 1f;
+        Vector2 targetLocation = parentBox.transform.position;
+        Vector2 startLocation = transform.position;
+        Vector2 aboveBoxPos = targetLocation + Vector2.up * 2.0f;
 
-    IEnumerator JumpingAnimation(int direction)
+        float elapsedTime = 0.0f;
+        //boxRb.isKinematic = true;
+        catColl.enabled = false;
+        GetComponent<BasicMovement>().enabled = false; // no moving 4 you
+
+        // cat lerps to the box
+        while (elapsedTime < returnDuration)
+        {
+            transform.position = Vector2.Lerp(startLocation, aboveBoxPos, (elapsedTime / returnDuration));
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+
+        returnDuration = 0.2f;
+        // cat "enters" box
+        elapsedTime = 0.0f;
+        while (elapsedTime < returnDuration)
+        {
+            transform.position = Vector2.Lerp(aboveBoxPos, targetLocation, elapsedTime / returnDuration);
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+
+        yield return StartCoroutine(JumpingAnimation(1, true));
+        GetComponent<BasicMovement>().enabled = true;
+        catColl.enabled = true;
+
+
+    }
+
+
+    IEnumerator JumpingAnimation(int direction, bool fromParent)
     {
         
         isJumping = true;
         inBox = true;
         EventBus.Publish<BeginBoxJumpEvent>(new BeginBoxJumpEvent());
         Vector2 priorPosition = transform.position;
-        
         Vector2 boxPosition = nearestBox.transform.position;
+        if (fromParent == true)
+        {
+            boxPosition = parentBox.transform.position;
+        }
         Vector2 boxPeakPosition = boxPosition;
         Vector2 priorPeakPosition = boxPosition;
         switch (direction) {
@@ -233,9 +286,6 @@ public class JumpIntoBox : MonoBehaviour
                 break;
         }
 
-      
-        
-
         // needs two vectors so we can jump up and then in
         
         boxPeakPosition.y += 1;
@@ -243,12 +293,12 @@ public class JumpIntoBox : MonoBehaviour
         Vector2 startPosition = transform.position;
         float elapsedTime = 0.0f;
 
-        boxRb.isKinematic = true;
-        boxColl.enabled = false;
-       
+        boxRb.isKinematic = true;       
 
 
         // first we jump UP above the box
+        GetComponent<BasicMovement>().enabled = false;
+        GetComponent<Collider>().enabled = false;
         while (elapsedTime < jumpDuration)
         {
             transform.position = Vector2.Lerp(startPosition, boxPeakPosition, (elapsedTime/jumpDuration));
@@ -263,6 +313,10 @@ public class JumpIntoBox : MonoBehaviour
         while (elapsedTime < jumpDuration)
         {
             transform.position = Vector2.Lerp(boxPeakPosition, boxPosition, (elapsedTime / jumpDuration));
+            Debug.Log(transform.position);
+            Debug.Log(boxPosition);
+            Debug.Log(elapsedTime / jumpDuration);
+            transform.localScale = Vector2.Lerp(new Vector2(1,1), Vector2.zero, (elapsedTime / jumpDuration));
             elapsedTime += Time.deltaTime;
             yield return null;
         }
@@ -272,7 +326,13 @@ public class JumpIntoBox : MonoBehaviour
 
         // change to dead
         hss.toggleState();
-        yield return new WaitForSeconds(0.4f);
+        elapsedTime = 0.0f;
+        while (elapsedTime < 0.4f)
+        {
+            transform.position = boxPosition;
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
         /*
         if (direction == 1 || direction == 4) { 
             if (Mathf.Abs(priorPosition.x - boxPosition.x) < 0.5f && boxPosition.y - priorPosition.y < 0.5f)
@@ -288,9 +348,12 @@ public class JumpIntoBox : MonoBehaviour
         while (elapsedTime < jumpDuration)
         {
             transform.position = Vector2.Lerp(boxPosition, priorPeakPosition, (elapsedTime / jumpDuration));
+            transform.localScale = Vector2.Lerp(Vector2.zero, new Vector2(1, 1), (elapsedTime / jumpDuration));
             elapsedTime += Time.deltaTime;
             yield return null;
         }
+        GetComponent<BasicMovement>().enabled = true;
+        GetComponent<Collider>().enabled = true;
         /*
         elapsedTime = 0.0f;
         while (elapsedTime < jumpDuration)
@@ -306,8 +369,5 @@ public class JumpIntoBox : MonoBehaviour
         isJumping = false;
         inBox = false;
         boxRb.isKinematic = false;
-        boxColl.enabled = true;
-        
-
     }
 }
