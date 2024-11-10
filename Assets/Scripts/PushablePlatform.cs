@@ -142,7 +142,7 @@ public class PushablePlatform : MonoBehaviour
         {
             pushedDown = false;
             player.transform.parent = null;
-            //StartCoroutine(WaitToCheck(false));
+            StartCoroutine(WaitToCheck(false));
         }
     }
 

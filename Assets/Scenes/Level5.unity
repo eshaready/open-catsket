@@ -594,7 +594,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8957641091833897419, guid: ca13f6727ee4e44678f91145eb186e3e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 10.16
+      value: 9.86
       objectReference: {fileID: 0}
     - target: {fileID: 8957641091833897419, guid: ca13f6727ee4e44678f91145eb186e3e, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1568,26 +1568,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!1 &1316590109 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7122464552894375980, guid: 09701594edb6f6146b2c8e80100dcb8b, type: 3}
-  m_PrefabInstance: {fileID: 2088087289}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1316590113
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1316590109}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 89ce064c5c953b041b7c36fb1cea0c4c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  goal: {fileID: 41965214}
-  downSpeed: 3
-  downForce: -20
 --- !u!4 &1455811095 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8957641091833897419, guid: ca13f6727ee4e44678f91145eb186e3e, type: 3}
@@ -2858,18 +2838,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 910498721122536329, guid: 09701594edb6f6146b2c8e80100dcb8b, type: 3}
-      propertyPath: m_UseGravity
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 910498721122536329, guid: 09701594edb6f6146b2c8e80100dcb8b, type: 3}
-      propertyPath: m_Interpolate
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 910498721122536329, guid: 09701594edb6f6146b2c8e80100dcb8b, type: 3}
-      propertyPath: m_CollisionDetection
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 1187780374935903650, guid: 09701594edb6f6146b2c8e80100dcb8b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 19
@@ -2914,14 +2882,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: LongestPushablePlatform
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 5908666105857118540, guid: 09701594edb6f6146b2c8e80100dcb8b, type: 3}
+    - target: {fileID: 7122464552894375980, guid: 09701594edb6f6146b2c8e80100dcb8b, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 7122464552894375980, guid: 09701594edb6f6146b2c8e80100dcb8b, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1316590113}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 09701594edb6f6146b2c8e80100dcb8b, type: 3}
 --- !u!1001 &2092648195
 PrefabInstance:
