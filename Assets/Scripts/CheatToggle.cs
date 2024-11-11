@@ -35,6 +35,9 @@ public class CheatToggle : MonoBehaviour
         else if (Input.GetKeyDown(KeyCode.RightBracket))
         {
             LoadNext();
+        } else if (Input.GetKeyDown(KeyCode.R))
+        {
+            ReloadCurrent();
         }
     }
 
@@ -55,6 +58,11 @@ public class CheatToggle : MonoBehaviour
         {
             currentLevelIndex = 0;
         }
+        SceneManager.LoadScene(levels[currentLevelIndex]);
+    }
+
+    void ReloadCurrent()
+    {
         SceneManager.LoadScene(levels[currentLevelIndex]);
     }
 }
