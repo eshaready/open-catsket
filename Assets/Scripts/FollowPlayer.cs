@@ -63,6 +63,19 @@ public class FollowPlayer : MonoBehaviour
         if (Time.timeSinceLevelLoad < introTime)
             return;
 
+        if (Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W))
+        {
+            offsetY = 4f;
+        }
+        else if (Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.S))
+        {
+            offsetY = -4f;
+        }
+        else
+        {
+            offsetY = 0f;
+        }
+
         float targetX = transform.position.x;
         float targetY = transform.position.y;
         float playerX = player.transform.position.x;
