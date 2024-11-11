@@ -54,7 +54,7 @@ public class BasicMovement : MonoBehaviour
         CheckIfGrounded();
         if (climbing)
         {
-            if (Input.GetKey(KeyCode.Space) || Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W)) {
+            if (Input.GetKey(KeyCode.Space)) {
                 transform.position = transform.position + transform.up * Time.deltaTime * movementSpeed;
             }
             if(Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.S))
@@ -70,12 +70,12 @@ public class BasicMovement : MonoBehaviour
         }
         else
         {
-            if ((Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W)) && on_ground && rb.useGravity == true)
+            if ((Input.GetKeyDown(KeyCode.Space)) && on_ground && rb.useGravity == true)
             {
                 EventBus.Publish<JumpEvent>(new JumpEvent());
                 on_ground = false;
             }
-            if (!(Input.GetKey(KeyCode.Space) || Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W)) && !on_ground)
+            if (!(Input.GetKey(KeyCode.Space)) && !on_ground)
             {
                 stopjumping = true;
             }
@@ -118,7 +118,7 @@ public class BasicMovement : MonoBehaviour
     {
         if (currentState == HasSuperStates.SuperState.GHOST)
         {
-            if (Input.GetKey(KeyCode.Space) || Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W))
+            if (Input.GetKey(KeyCode.Space))
             {
                 if (rb.velocity.y <= 0f)
                 {
@@ -163,14 +163,21 @@ public class BasicMovement : MonoBehaviour
         {
             horizontal_velocity = -maxSpeed;
         }
+
         if (!on_ground)
         {
             horizontal_velocity *= horizontalInAirDampening;
         }
-        if (on_ground && (horizontal_velocity < -0.1 || horizontal_velocity > 0.1))
+        else 
         {
-
-            EventBus.Publish<RunEvent>(new RunEvent());
+            if (horizontal_input < 0.03 && horizontal_input > -0.03)
+            {
+                horizontal_velocity = 0f;
+            }
+            if ((horizontal_velocity < -0.1 || horizontal_velocity > 0.1))
+            {
+                EventBus.Publish<RunEvent>(new RunEvent());
+            }
         }
 
         rb.velocity = new Vector2(horizontal_velocity, rb.velocity.y);
@@ -185,15 +192,15 @@ public class BasicMovement : MonoBehaviour
         RaycastHit hit9;
 
         Physics.Raycast(transform.position + new Vector3(-0.03f, 0, 0), new Vector3(0, -0.5f, 0), out hit1, 0.45f);
-        Physics.Raycast(transform.position + new Vector3(-0.28f, 0, 0), new Vector3(0, -0.5f, 0), out hit3, 0.35f);
+        Physics.Raycast(transform.position + new Vector3(-0.25f, 0, 0), new Vector3(0, -0.5f, 0), out hit3, 0.35f);
         Physics.Raycast(transform.position + new Vector3(-0.13f, 0, 0), new Vector3(0, -0.5f, 0), out hit4, 0.45f);
-        Physics.Raycast(transform.position - new Vector3(-0.22f, 0, 0), new Vector3(0, -0.5f, 0), out hit8, 0.35f);
+        Physics.Raycast(transform.position - new Vector3(-0.19f, 0, 0), new Vector3(0, -0.5f, 0), out hit8, 0.35f);
         Physics.Raycast(transform.position - new Vector3(-0.07f, 0, 0), new Vector3(0, -0.5f, 0), out hit9, 0.45f);
 
         Debug.DrawRay(transform.position + new Vector3(-0.03f, 0, 0), new Vector3(0, -0.45f, 0), Color.blue);
-        Debug.DrawRay(transform.position + new Vector3(-0.28f, 0, 0), new Vector3(0, -0.35f, 0), Color.blue);
+        Debug.DrawRay(transform.position + new Vector3(-0.25f, 0, 0), new Vector3(0, -0.35f, 0), Color.blue);
         Debug.DrawRay(transform.position + new Vector3(-0.13f, 0, 0), new Vector3(0, -0.45f, 0), Color.blue);
-        Debug.DrawRay(transform.position - new Vector3(-0.22f, 0, 0), new Vector3(0, -0.35f, 0), Color.blue);
+        Debug.DrawRay(transform.position - new Vector3(-0.19f, 0, 0), new Vector3(0, -0.35f, 0), Color.blue);
         Debug.DrawRay(transform.position - new Vector3(-0.07f, 0, 0), new Vector3(0, -0.45f, 0), Color.blue);
 
         if (CheckColliderGrounded(hit1) || CheckColliderGrounded(hit3) || CheckColliderGrounded(hit4)
@@ -291,3 +298,4 @@ public class BasicMovement : MonoBehaviour
         }
     }
 }
+
