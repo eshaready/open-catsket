@@ -146,86 +146,7 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
-
-    - target: {fileID: 6316820185434208636, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 6316820185434208636, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6316820185434208636, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6316820185434208636, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 6316820185434208636, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6316820185434208636, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6316820185434208636, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: -90
-      objectReference: {fileID: 0}
-    - target: {fileID: 7144643210815492628, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7144643210815492628, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7277501018964536356, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
-      propertyPath: m_TagString
-      value: Ground
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 8478436873387017454, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
---- !u!1001 &43289505
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 1798575279677531856, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
-      propertyPath: m_Name
-      value: Platform (2)
-      objectReference: {fileID: 0}
-    - target: {fileID: 6316820185434208636, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 2.85
-      objectReference: {fileID: 0}
-    - target: {fileID: 6316820185434208636, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.34
-      objectReference: {fileID: 0}
-    - target: {fileID: 6316820185434208636, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 13.64
-      objectReference: {fileID: 0}
-    - target: {fileID: 6316820185434208636, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 2.85
-      objectReference: {fileID: 0}
-    - target: {fileID: 6316820185434208636, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6316820185434208636, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
+    - target: {fileID: 6318457669964901992, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
@@ -1346,27 +1267,7 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 272314275}
     m_Modifications:
-<<<<<<< HEAD
     - target: {fileID: 4634423112038670968, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
-=======
-    - target: {fileID: 3108710097213436663, guid: 943360e822c494bea8a8d70dbad47dfe, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 1.6083
-      objectReference: {fileID: 0}
-    - target: {fileID: 3108710097213436663, guid: 943360e822c494bea8a8d70dbad47dfe, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -14.25
-      objectReference: {fileID: 0}
-    - target: {fileID: 3108710097213436663, guid: 943360e822c494bea8a8d70dbad47dfe, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 1.851
-      objectReference: {fileID: 0}
-    - target: {fileID: 3670043242462683178, guid: 943360e822c494bea8a8d70dbad47dfe, type: 3}
-      propertyPath: m_TagString
-      value: Ground
-      objectReference: {fileID: 0}
-    - target: {fileID: 5822279643630114954, guid: 943360e822c494bea8a8d70dbad47dfe, type: 3}
->>>>>>> bfe4869 (Level 6, Cat Physics, Camera Up/Down, Level 2/4 Improvements)
       propertyPath: m_Name
       value: tile_WALL (17)
       objectReference: {fileID: 0}
@@ -6934,17 +6835,9 @@ MonoBehaviour:
   leewayX: 0.25
   leewayY: 0.5
   smoothSpeed: 0.033
-<<<<<<< HEAD
   offsetY: 0
   introTime: 1
 --- !u!1001 &836901806
-=======
-  minX: 0
-  maxX: 0
-  minY: 0
-  maxY: 0
---- !u!1001 &908535651
->>>>>>> bfe4869 (Level 6, Cat Physics, Camera Up/Down, Level 2/4 Improvements)
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -7026,89 +6919,7 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
-<<<<<<< HEAD
     - target: {fileID: 988910064351387009, guid: 5b7a896ccc284e140a6ca21285573401, type: 3}
-=======
-    - target: {fileID: 6316820185434208636, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 6316820185434208636, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6316820185434208636, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6316820185434208636, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 6316820185434208636, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6316820185434208636, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6316820185434208636, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: -90
-      objectReference: {fileID: 0}
-    - target: {fileID: 7144643210815492628, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7144643210815492628, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7277501018964536356, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
-      propertyPath: m_TagString
-      value: Ground
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 8478436873387017454, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
---- !u!1001 &1094833903
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 1798575279677531856, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
-      propertyPath: m_Name
-      value: Platform (3)
-      objectReference: {fileID: 0}
-    - target: {fileID: 6316820185434208636, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 2.85
-      objectReference: {fileID: 0}
-    - target: {fileID: 6316820185434208636, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.34
-      objectReference: {fileID: 0}
-    - target: {fileID: 6316820185434208636, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 6.95
-      objectReference: {fileID: 0}
-    - target: {fileID: 6316820185434208636, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 12.79
-      objectReference: {fileID: 0}
-    - target: {fileID: 6316820185434208636, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6316820185434208636, guid: 6a0b032e1300a47cba5f08d091c09d23, type: 3}
->>>>>>> bfe4869 (Level 6, Cat Physics, Camera Up/Down, Level 2/4 Improvements)
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
@@ -10984,7 +10795,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7758952940050132921, guid: f2ebede1c47c34902a571948cd6d73f0, type: 3}
       propertyPath: nextScene
-      value: Level1
+      value: Level6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -14716,23 +14527,7 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-<<<<<<< HEAD
     - target: {fileID: 988910064351387009, guid: 5b7a896ccc284e140a6ca21285573401, type: 3}
-=======
-    - target: {fileID: 5822279643630114954, guid: 943360e822c494bea8a8d70dbad47dfe, type: 3}
-      propertyPath: m_Name
-      value: Wall (2)
-      objectReference: {fileID: 0}
-    - target: {fileID: 5822279643630114954, guid: 943360e822c494bea8a8d70dbad47dfe, type: 3}
-      propertyPath: m_TagString
-      value: Ground
-      objectReference: {fileID: 0}
-    - target: {fileID: 6268110386578218508, guid: 943360e822c494bea8a8d70dbad47dfe, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 18.98964
-      objectReference: {fileID: 0}
-    - target: {fileID: 6268110386578218508, guid: 943360e822c494bea8a8d70dbad47dfe, type: 3}
->>>>>>> bfe4869 (Level 6, Cat Physics, Camera Up/Down, Level 2/4 Improvements)
       propertyPath: m_LocalPosition.x
       value: 10
       objectReference: {fileID: 0}
