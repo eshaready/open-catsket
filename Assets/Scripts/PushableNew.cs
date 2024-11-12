@@ -13,6 +13,7 @@ public class PushableNew : MonoBehaviour
     Coroutine downRoutine;
     bool currentlyReturning;
     bool pushedDown;
+    bool onTopOfObject;
 
     public float downForce = -3.5f; // how far we want the platform to move
     public float fallDuration = 0.2f; // how long to fall  for
@@ -28,11 +29,15 @@ public class PushableNew : MonoBehaviour
         playerTouching = false;
         currentlyReturning = false;
         pushedDown = false;
+        onTopOfObject = false;
     }
 
     void FixedUpdate()
     {
-       
+        if (transform.position == basePosition)
+        {
+            currentlyReturning = false;
+        }
     }
 
     IEnumerator LerpPosition(Vector3 targetPosition, float duration)
@@ -86,11 +91,25 @@ public class PushableNew : MonoBehaviour
                         currentlyReturning = false;
                     }
 
-                    if (!pushedDown)
+                    if (!pushedDown && !onTopOfObject)
                     {
                         pushedDown = true;
+                        Debug.Log("Coroutine push down starting");
                         StartCoroutine(LerpPosition(targetPosition, fallDuration));
                     }
+                }
+            }
+        } else
+        {
+            if (collision.transform.position.y <= transform.position.y)
+            {
+                onTopOfObject = true;
+                Debug.Log("ontopofobject is " + onTopOfObject);
+                if (playerTouching)
+                {
+                    StopAllCoroutines();
+                    returnRoutine = null;
+                    currentlyReturning = false;
                 }
             }
         }
@@ -111,17 +130,19 @@ public class PushableNew : MonoBehaviour
             }
 
             StartCoroutine(WaitToCheck());
-
-            //if (transform.position != basePosition && !currentlyReturning)
-            //{
-            //    returnRoutine = StartCoroutine(ReturnToBase());
-            //}
+        }
+        else
+        {
+            onTopOfObject = false;
+            Debug.Log("ontopofobject is " + onTopOfObject);
+            StartCoroutine(WaitToCheck());
         }
     }
 
     IEnumerator WaitToCheck()
     {
         yield return new WaitForSeconds(delayBeforeReturn);
+        //Debug.Log("Waiting to check to return. is it currently returning? " + currentlyReturning + " and is the player touching " + playerTouching);
         if (transform.position != basePosition && !currentlyReturning && !playerTouching)
         {
             returnRoutine = StartCoroutine(ReturnToBase());
