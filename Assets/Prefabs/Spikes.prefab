@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1499783778089417688}
   - component: {fileID: 468779397299617199}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -94,7 +94,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8947625404988550665}
   - component: {fileID: 290363836402384057}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Sprite (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -178,7 +178,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2622852466000445655}
   - component: {fileID: 6056455775019431321}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Spikes
   m_TagString: Enemy
   m_Icon: {fileID: 0}

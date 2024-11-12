@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2882764173252655914}
   - component: {fileID: 9140356848263525776}
   - component: {fileID: 1170704758553587648}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: AcidVat_Left
   m_TagString: Enemy
   m_Icon: {fileID: 0}

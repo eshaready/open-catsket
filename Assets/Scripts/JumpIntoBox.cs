@@ -193,7 +193,7 @@ public class JumpIntoBox : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log("Collision");
+        //Debug.Log("Collision");
         if (other.CompareTag("Box ENTER"))
         {
             catNearBox = true;
