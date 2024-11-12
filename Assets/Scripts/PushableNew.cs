@@ -10,6 +10,7 @@ public class PushableNew : MonoBehaviour
     GameObject player;
 
     Coroutine returnRoutine;
+    Coroutine downRoutine;
     bool currentlyReturning;
     bool pushedDown;
 
@@ -35,6 +36,11 @@ public class PushableNew : MonoBehaviour
 
     IEnumerator LerpPosition(Vector3 targetPosition, float duration)
     {
+        if(targetPosition != basePosition)
+        {
+            Debug.Log("Entering downward movement");
+        }
+        
         Vector3 startPosition = transform.position;
         float elapsedTime = 0.0f;
         while (elapsedTime < duration)
@@ -48,7 +54,7 @@ public class PushableNew : MonoBehaviour
 
     IEnumerator ReturnToBase()
     {
-        Debug.Log("Why are you doign this?");
+        Debug.Log("Entering upward movement. Playertouching is " + playerTouching); // STOP RETURNING!!!!!
         currentlyReturning = true;
         yield return StartCoroutine(LerpPosition(basePosition, returnDuration));
         currentlyReturning = false;
@@ -61,6 +67,9 @@ public class PushableNew : MonoBehaviour
             if (collision.transform.GetComponent<HasSuperStates>().getSuperState() == HasSuperStates.SuperState.ALIVE)
             {
                 Debug.Log("Player is touching the platform");
+                Debug.Log("Target Position (OnCollisionEnter): " + targetPosition);
+                Debug.Log("Base Position (OnCollisionEnter): " + basePosition);
+
                 playerTouching = true;
                 player = collision.gameObject;
 
@@ -88,7 +97,7 @@ public class PushableNew : MonoBehaviour
         {
             Debug.Log("Player is no longer touching the platform");
             playerTouching = false;
-            pushedDown = false; // Reset pushedDown to allow falling again in future
+            pushedDown = false; 
 
             if (player != null && player.transform.parent == transform)
             {
