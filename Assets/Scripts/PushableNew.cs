@@ -75,10 +75,12 @@ public class PushableNew : MonoBehaviour
 
                 player.transform.parent = transform;
 
-
+                Debug.Log("return routine is " + returnRoutine);
                 if (returnRoutine != null)
                 {
-                    StopCoroutine(returnRoutine);
+                    StopAllCoroutines();
+                    //StopCoroutine(returnRoutine);
+                    returnRoutine = null;
                     currentlyReturning = false;
                 }
 
