@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+guid: b25c3b537de634ddabb504fdee87ef87
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - boxToSpawnPrefab: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
