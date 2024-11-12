@@ -14,9 +14,10 @@ public class PushableNew : MonoBehaviour
     bool currentlyReturning;
     bool pushedDown;
 
-    public float downForce = -1f; // how far we want the platform to move
-    public float fallDuration = 0.1f; // how long to fall  for
-    public float returnDuration = 3f; // how long to return
+    public float downForce = -3.5f; // how far we want the platform to move
+    public float fallDuration = 0.2f; // how long to fall  for
+    public float returnDuration = 1f; // how long to return
+    public float delayBeforeReturn = 0.2f;
 
     void Start()
     {
@@ -107,16 +108,21 @@ public class PushableNew : MonoBehaviour
                 player = null;
             }
 
-            if (transform.position != basePosition && !currentlyReturning)
-            {
-                returnRoutine = StartCoroutine(ReturnToBase());
-            }
+            StartCoroutine(WaitToCheck());
+
+            //if (transform.position != basePosition && !currentlyReturning)
+            //{
+            //    returnRoutine = StartCoroutine(ReturnToBase());
+            //}
         }
     }
 
-    IEnumerator WaitToCheck(bool var)
+    IEnumerator WaitToCheck()
     {
-        yield return new WaitForSeconds(0.3f);
-        playerTouching = var;
+        yield return new WaitForSeconds(delayBeforeReturn);
+        if (transform.position != basePosition && !currentlyReturning && !playerTouching)
+        {
+            returnRoutine = StartCoroutine(ReturnToBase());
+        }
     }
 }
