@@ -65,30 +65,32 @@ public class PushableNew : MonoBehaviour
     {
         if (collision.transform.CompareTag("Player"))
         {
-            if (collision.transform.GetComponent<HasSuperStates>().getSuperState() == HasSuperStates.SuperState.ALIVE)
+            if (collision.transform.position.y > transform.position.y)
             {
-                Debug.Log("Player is touching the platform");
-                Debug.Log("Target Position (OnCollisionEnter): " + targetPosition);
-                Debug.Log("Base Position (OnCollisionEnter): " + basePosition);
-
-                playerTouching = true;
-                player = collision.gameObject;
-
-                player.transform.parent = transform;
-
-                Debug.Log("return routine is " + returnRoutine);
-                if (returnRoutine != null)
+                if (collision.transform.GetComponent<HasSuperStates>().getSuperState() == HasSuperStates.SuperState.ALIVE)
                 {
-                    StopAllCoroutines();
-                    //StopCoroutine(returnRoutine);
-                    returnRoutine = null;
-                    currentlyReturning = false;
-                }
+                    Debug.Log("Player is touching the platform");
+                    Debug.Log("Target Position (OnCollisionEnter): " + targetPosition);
+                    Debug.Log("Base Position (OnCollisionEnter): " + basePosition);
 
-                if (!pushedDown)
-                {
-                    pushedDown = true;
-                    StartCoroutine(LerpPosition(targetPosition, fallDuration));
+                    playerTouching = true;
+                    player = collision.gameObject;
+
+                    player.transform.parent = transform;
+
+                    if (returnRoutine != null)
+                    {
+                        StopAllCoroutines();
+                        //StopCoroutine(returnRoutine);
+                        returnRoutine = null;
+                        currentlyReturning = false;
+                    }
+
+                    if (!pushedDown)
+                    {
+                        pushedDown = true;
+                        StartCoroutine(LerpPosition(targetPosition, fallDuration));
+                    }
                 }
             }
         }

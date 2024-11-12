@@ -1608,7 +1608,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2263846476084421081, guid: 6ce80bc5edc49f04da67ca9a05b4c0fe, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.7
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2263846476084421081, guid: 6ce80bc5edc49f04da67ca9a05b4c0fe, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2209,9 +2209,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89ce064c5c953b041b7c36fb1cea0c4c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  downForce: -3.5
+  downForce: -3
   fallDuration: 0.2
   returnDuration: 1
+  delayBeforeReturn: 0.2
 --- !u!1001 &1674332474
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2283,7 +2284,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2123769414668932336, guid: d90d1c547d65fb343971eefa1004cdef, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.53
+      value: -4
       objectReference: {fileID: 0}
     - target: {fileID: 2123769414668932336, guid: d90d1c547d65fb343971eefa1004cdef, type: 3}
       propertyPath: m_LocalPosition.y
