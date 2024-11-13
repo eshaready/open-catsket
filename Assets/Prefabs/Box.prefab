@@ -809,3 +809,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0f6542aaea9f43e084a93f6f411660f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  destroyed: 0
+  startPos: {x: 0, y: 0, z: 0}

@@ -204,7 +204,6 @@ public class JumpIntoBox : MonoBehaviour
             //}
             boxRb = nearestBox.GetComponentInParent<Rigidbody>();
             boxColl = nearestBox.transform.parent.GetComponent<BoxCollider>();
-            Debug.Log("Cat is touching box at pos " + getCurrentBoxPos());
         }
     }
 
@@ -215,7 +214,6 @@ public class JumpIntoBox : MonoBehaviour
             catNearBox = false;
            
             inBox = false; // for testing rn
-            Debug.Log("Cat is no longer touching box");
         }
     }
 
@@ -310,12 +308,12 @@ public class JumpIntoBox : MonoBehaviour
         EventBus.Publish<EnterBoxEvent>(new EnterBoxEvent());
 
         sr.sortingOrder = 0;
+        sr.sortingLayerName = "Foreground";
         while (elapsedTime < jumpDuration)
         {
             transform.position = Vector2.Lerp(boxPeakPosition, boxPosition, (elapsedTime / jumpDuration));
-            Debug.Log(transform.position);
-            Debug.Log(boxPosition);
-            Debug.Log(elapsedTime / jumpDuration);
+            // Debug.Log(transform.position);
+            // Debug.Log(boxPosition);
             transform.localScale = Vector2.Lerp(new Vector2(1,1), Vector2.zero, (elapsedTime / jumpDuration));
             elapsedTime += Time.deltaTime;
             yield return null;
@@ -344,6 +342,15 @@ public class JumpIntoBox : MonoBehaviour
             }
         }*/
 
+        // Send out state
+        if (hss.state == HasSuperStates.SuperState.ALIVE)
+        {
+            EventBus.Publish<AliveEvent>(new AliveEvent());
+        }
+        else
+        {
+            EventBus.Publish<DeadEvent>(new DeadEvent());
+        }
         elapsedTime = 0.0f;
         while (elapsedTime < jumpDuration)
         {
