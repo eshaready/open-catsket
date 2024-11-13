@@ -28,8 +28,7 @@ public class GhostTrailHandler : MonoBehaviour
             lr.enabled = true;
             // then we actually render the line
             boxPos = jib.getCurrentBoxPos();
-            lr.SetPosition(0, boxPos);
-            lr.SetPosition(1, transform.position);
+            
             lr.endWidth = 0.3f;
             lr.startWidth = 0.1f;
             lr.startColor = new Color(1, 1, 1, 0.2f);
@@ -40,8 +39,11 @@ public class GhostTrailHandler : MonoBehaviour
             float lineLength = Vector3.Distance(lr.GetPosition(0), lr.GetPosition(1));
             float redRatio = 1 - lineLength / tetherRadius;
             lr.endColor = new Color(1, redRatio, redRatio, 0.5f);
+            lr.SetPosition(0, boxPos);
+            lr.SetPosition(1, transform.position);
 
-        } else
+        }
+        else
         {
             lr.enabled = false;
         }
