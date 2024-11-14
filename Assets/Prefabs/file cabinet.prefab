@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1970009058408882123}
   - component: {fileID: -2566698698473767831}
   - component: {fileID: 4587739914768886043}
+  - component: {fileID: -3672231267865508596}
   m_Layer: 9
   m_Name: file cabinet
   m_TagString: GhostGround
@@ -128,3 +129,15 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.9, y: 0.1, z: 0.2}
   m_Center: {x: 0, y: 0.45, z: 0}
+--- !u!114 &-3672231267865508596
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6044571590306185292}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80b0a596127bd25429f8a18bb0acdad2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

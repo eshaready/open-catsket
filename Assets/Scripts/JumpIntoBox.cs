@@ -347,6 +347,7 @@ public class JumpIntoBox : MonoBehaviour
         EventBus.Publish<EnterBoxEvent>(new EnterBoxEvent());
 
         sr.sortingOrder = 0;
+        sr.sortingLayerName = "Foreground";
         while (elapsedTime < jumpDuration)
         {
             transform.position = Vector2.Lerp(boxPeakPosition, boxPosition, (elapsedTime / jumpDuration));
@@ -381,6 +382,15 @@ public class JumpIntoBox : MonoBehaviour
             }
         }*/
 
+        // Send out state
+        if (hss.state == HasSuperStates.SuperState.ALIVE)
+        {
+            EventBus.Publish<AliveEvent>(new AliveEvent());
+        }
+        else
+        {
+            EventBus.Publish<DeadEvent>(new DeadEvent());
+        }
         elapsedTime = 0.0f;
         while (elapsedTime < jumpDuration)
         {
