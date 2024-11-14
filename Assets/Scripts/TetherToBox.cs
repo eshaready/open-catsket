@@ -19,7 +19,7 @@ public class TetherToBox : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
         state = hss.getSuperState();
         if (state == HasSuperStates.SuperState.GHOST)
@@ -27,13 +27,11 @@ public class TetherToBox : MonoBehaviour
             // tether to nearest box
             tetherPosition = jib.getBoxTetherSettings().pos;
             tetherRadius = jib.getBoxTetherSettings().tetherRadius;
-            float dist = Vector3.Distance(tetherPosition, transform.position);
-            if (dist > tetherRadius)
-            {
-                Vector3 fromOrigintoObject = transform.position - tetherPosition;
-                fromOrigintoObject *= tetherRadius / dist;
-                transform.position = tetherPosition + fromOrigintoObject;
-            }
-        } 
+            Vector3 offset = transform.position - tetherPosition;
+            transform.position = tetherPosition + Vector3.ClampMagnitude(offset, tetherRadius);
+            Debug.Log("tether length: " + Vector3.Distance(transform.position, tetherPosition) + " how long it should be: " + tetherRadius + " boxpos: " + tetherPosition + " catpos: " + transform.position);
+        }
+
     }
 }
+

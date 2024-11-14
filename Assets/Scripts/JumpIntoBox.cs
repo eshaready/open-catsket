@@ -176,7 +176,9 @@ public class JumpIntoBox : MonoBehaviour
                     {
                         parentBox = nearestBox;
                     }
-                    
+
+                    rb.velocity = Vector3.zero;
+                    boxRb.velocity = Vector3.zero;
                     StartCoroutine(JumpingAnimation(direction, false));
                 
                     // we want to actually get into the box
@@ -193,11 +195,14 @@ public class JumpIntoBox : MonoBehaviour
             // we can press shift to quickly lerp back to our parent box and become alive
             if (Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.RightShift) && !isJumping && !inBox)
             {
-                StartCoroutine(TravelToParent());
+                if (direction > 0)
+                {
+                    StartCoroutine(TravelToParent(direction));
+                }
+
             }
 
-
-            }
+        }
     }
 
     private GameObject GetNearestBox()
@@ -256,7 +261,7 @@ public class JumpIntoBox : MonoBehaviour
         }
     }
 
-    IEnumerator TravelToParent()
+    IEnumerator TravelToParent(int direction)
     {
         float returnDuration = 1f;
         Vector2 targetLocation = parentBox.transform.position;
@@ -286,7 +291,7 @@ public class JumpIntoBox : MonoBehaviour
             yield return null;
         }
 
-        yield return StartCoroutine(JumpingAnimation(1, true));
+        yield return StartCoroutine(JumpingAnimation(direction, true));
         GetComponent<BasicMovement>().enabled = true;
         catColl.enabled = true;
 
@@ -296,7 +301,6 @@ public class JumpIntoBox : MonoBehaviour
 
     IEnumerator JumpingAnimation(int direction, bool fromParent)
     {
-        
         isJumping = true;
         inBox = true;
         EventBus.Publish<BeginBoxJumpEvent>(new BeginBoxJumpEvent());
