@@ -222,7 +222,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3235444600853447516}
   - component: {fileID: 1467332558288382880}
-  - component: {fileID: 3797511996772690074}
+  - component: {fileID: 7360794662236781691}
   m_Layer: 0
   m_Name: LongPushablePlatform
   m_TagString: Ground
@@ -276,7 +276,7 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 122
   m_CollisionDetection: 1
---- !u!114 &3797511996772690074
+--- !u!114 &7360794662236781691
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -285,10 +285,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 5728384473080067604}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fcbe93d04f7574e5085d45c347b5d03b, type: 3}
+  m_Script: {fileID: 11500000, guid: 89ce064c5c953b041b7c36fb1cea0c4c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  downForce: 1
+  downForce: -3
+  fallDuration: 0.2
+  returnDuration: 1
+  delayBeforeReturn: 0.2
 --- !u!1 &6441146177102462268
 GameObject:
   m_ObjectHideFlags: 0

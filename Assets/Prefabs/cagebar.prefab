@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 3986411595454962371}
   - component: {fileID: 1966234920812359437}
   - component: {fileID: 913533185528534915}
+  - component: {fileID: -282723391412443330}
   m_Layer: 9
   m_Name: cagebar
   m_TagString: GhostGround
@@ -106,3 +107,15 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 0.2}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &-282723391412443330
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1847646138595849246}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80b0a596127bd25429f8a18bb0acdad2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

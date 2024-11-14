@@ -1,98 +1,116 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class PushableNew : MonoBehaviour
 {
     Rigidbody rb;
     Vector3 basePosition;
+    Vector3 targetPosition;
     bool playerTouching;
-    public GameObject goal;
-    public float downSpeed = 1f;
-    
+    GameObject player;
 
     Coroutine returnRoutine;
     Coroutine downRoutine;
     bool currentlyReturning;
     bool pushedDown;
+    bool onTopOfObject;
 
-    public float downForce = -20f;
+    public float downForce = -3.5f; // how far we want the platform to move
+    public float fallDuration = 0.2f; // how long to fall  for
+    public float returnDuration = 1f; // how long to return
+    public float delayBeforeReturn = 0.2f;
 
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+        rb.isKinematic = true;
         basePosition = transform.position;
+        targetPosition = basePosition + new Vector3(0f, downForce, 0f);
         playerTouching = false;
         currentlyReturning = false;
         pushedDown = false;
-        
+        onTopOfObject = false;
     }
 
-
-    IEnumerator LowerPlatform()
+    void FixedUpdate()
     {
-        Debug.Log("Lowering Platform");
-        rb.isKinematic = true;
-        float elapsedTime = 0.0f;
-        Vector3 startPosition = basePosition;
-        Vector3 currentPosition = transform.position;
-        Vector3 endPosition = goal.transform.position;
-
-        float firstHalf = (currentPosition.y - startPosition.y);
-        float secondHalf = (endPosition.y - startPosition.y);
-        float percentDown = firstHalf / secondHalf;
-
-        elapsedTime = percentDown * downSpeed;
-
-        while (elapsedTime < downSpeed)
+        if (transform.position == basePosition)
         {
-            transform.position = Vector3.Lerp(currentPosition, endPosition, (elapsedTime / downSpeed));
+            currentlyReturning = false;
+        }
+    }
+
+    IEnumerator LerpPosition(Vector3 targetPosition, float duration)
+    {
+        if(targetPosition != basePosition)
+        {
+            Debug.Log("Entering downward movement");
+        }
+        
+        Vector3 startPosition = transform.position;
+        float elapsedTime = 0.0f;
+        while (elapsedTime < duration)
+        {
+            transform.position = Vector3.Lerp(startPosition, targetPosition, (elapsedTime / duration));
             elapsedTime += Time.deltaTime;
             yield return null;
         }
-
-        //transform.position = endPosition; // Ensure it reaches the exact end position
-        downRoutine = null;
-        pushedDown = true;
+        transform.position = targetPosition;
     }
 
     IEnumerator ReturnToBase()
     {
-        Debug.Log("Returning Platform");
+        Debug.Log("Entering upward movement. Playertouching is " + playerTouching); // STOP RETURNING!!!!!
         currentlyReturning = true;
-        Vector3 startPosition = transform.position;
-        float elapsedTime = 0.0f;
-        float duration = 1.0f;
-
-        while (elapsedTime < duration)
-        {
-            transform.position = Vector3.Lerp(startPosition, basePosition, (elapsedTime / duration));
-            elapsedTime += Time.deltaTime;
-            yield return null;
-        }
-
-        //transform.position = basePosition; // Ensure it returns to the exact base position
+        yield return StartCoroutine(LerpPosition(basePosition, returnDuration));
         currentlyReturning = false;
-        rb.isKinematic = false;
-        returnRoutine = null;
     }
 
     private void OnCollisionEnter(Collision collision)
     {
         if (collision.transform.CompareTag("Player"))
         {
-            var playerSuperState = collision.transform.GetComponent<HasSuperStates>().getSuperState();
-            if (playerSuperState == HasSuperStates.SuperState.ALIVE)
+            if (collision.transform.position.y > transform.position.y)
             {
-                if(returnRoutine != null)
+                if (collision.transform.GetComponent<HasSuperStates>().getSuperState() == HasSuperStates.SuperState.ALIVE)
                 {
-                    StopCoroutine(returnRoutine);
+                    Debug.Log("Player is touching the platform");
+                    Debug.Log("Target Position (OnCollisionEnter): " + targetPosition);
+                    Debug.Log("Base Position (OnCollisionEnter): " + basePosition);
+
+                    playerTouching = true;
+                    player = collision.gameObject;
+
+                    player.transform.parent = transform;
+
+                    if (returnRoutine != null)
+                    {
+                        StopAllCoroutines();
+                        //StopCoroutine(returnRoutine);
+                        returnRoutine = null;
+                        currentlyReturning = false;
+                    }
+
+                    if (!pushedDown && !onTopOfObject)
+                    {
+                        pushedDown = true;
+                        Debug.Log("Coroutine push down starting");
+                        StartCoroutine(LerpPosition(targetPosition, fallDuration));
+                    }
                 }
-                
-                playerTouching = true;
-                
-                downRoutine = StartCoroutine(LowerPlatform());
-                // lerp from startposition to end position
+            }
+        } else
+        {
+            if (collision.transform.position.y <= transform.position.y)
+            {
+                onTopOfObject = true;
+                Debug.Log("ontopofobject is " + onTopOfObject);
+                if (playerTouching)
+                {
+                    StopAllCoroutines();
+                    returnRoutine = null;
+                    currentlyReturning = false;
+                }
             }
         }
     }
@@ -101,21 +119,33 @@ public class PushableNew : MonoBehaviour
     {
         if (collision.transform.CompareTag("Player"))
         {
-            if(downRoutine != null)
-            {
-                StopCoroutine(downRoutine);
-            }
-            
+            Debug.Log("Player is no longer touching the platform");
             playerTouching = false;
-            returnRoutine = StartCoroutine(ReturnToBase());
-            //StartCoroutine(WaitToCheck(false));
-            // lerp from endposition (or wherever we are) to startposition
+            pushedDown = false; 
+
+            if (player != null && player.transform.parent == transform)
+            {
+                player.transform.parent = null;
+                player = null;
+            }
+
+            StartCoroutine(WaitToCheck());
+        }
+        else
+        {
+            onTopOfObject = false;
+            Debug.Log("ontopofobject is " + onTopOfObject);
+            StartCoroutine(WaitToCheck());
         }
     }
 
-    IEnumerator WaitToCheck(bool var)
+    IEnumerator WaitToCheck()
     {
-        yield return new WaitForSeconds(0.3f);
-        playerTouching = var;
+        yield return new WaitForSeconds(delayBeforeReturn);
+        //Debug.Log("Waiting to check to return. is it currently returning? " + currentlyReturning + " and is the player touching " + playerTouching);
+        if (transform.position != basePosition && !currentlyReturning && !playerTouching)
+        {
+            returnRoutine = StartCoroutine(ReturnToBase());
+        }
     }
 }

@@ -21,6 +21,9 @@ public class EnterBoxEvent { }
 public class BeginBoxJumpEvent { }
 public class UnlockDoorEvent { }
 public class OpenDoorEvent { }
+public class AliveEvent { }
+
+public class DeadEvent { }
 
 public class TutorialTriggerEvent
 {

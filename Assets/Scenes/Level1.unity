@@ -460,14 +460,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6871178232434380787, guid: 5b7a896ccc284e140a6ca21285573401, type: 3}
-      propertyPath: m_SortingLayer
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6871178232434380787, guid: 5b7a896ccc284e140a6ca21285573401, type: 3}
-      propertyPath: m_SortingLayerID
-      value: -1557079673
-      objectReference: {fileID: 0}
     - target: {fileID: 7781949528349429151, guid: 5b7a896ccc284e140a6ca21285573401, type: 3}
       propertyPath: m_Name
       value: GhostTile_WALL (14)
@@ -648,14 +640,6 @@ PrefabInstance:
     - target: {fileID: 988910064351387009, guid: 5b7a896ccc284e140a6ca21285573401, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6871178232434380787, guid: 5b7a896ccc284e140a6ca21285573401, type: 3}
-      propertyPath: m_SortingLayer
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6871178232434380787, guid: 5b7a896ccc284e140a6ca21285573401, type: 3}
-      propertyPath: m_SortingLayerID
-      value: -1557079673
       objectReference: {fileID: 0}
     - target: {fileID: 7781949528349429151, guid: 5b7a896ccc284e140a6ca21285573401, type: 3}
       propertyPath: m_Name
@@ -1219,14 +1203,6 @@ PrefabInstance:
     - target: {fileID: 988910064351387009, guid: 5b7a896ccc284e140a6ca21285573401, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6871178232434380787, guid: 5b7a896ccc284e140a6ca21285573401, type: 3}
-      propertyPath: m_SortingLayer
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6871178232434380787, guid: 5b7a896ccc284e140a6ca21285573401, type: 3}
-      propertyPath: m_SortingLayerID
-      value: -1557079673
       objectReference: {fileID: 0}
     - target: {fileID: 7781949528349429151, guid: 5b7a896ccc284e140a6ca21285573401, type: 3}
       propertyPath: m_Name
@@ -2737,14 +2713,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6871178232434380787, guid: 5b7a896ccc284e140a6ca21285573401, type: 3}
-      propertyPath: m_SortingLayer
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6871178232434380787, guid: 5b7a896ccc284e140a6ca21285573401, type: 3}
-      propertyPath: m_SortingLayerID
-      value: -1557079673
-      objectReference: {fileID: 0}
     - target: {fileID: 7781949528349429151, guid: 5b7a896ccc284e140a6ca21285573401, type: 3}
       propertyPath: m_Name
       value: GhostTile_WALL (26)
@@ -4243,14 +4211,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6871178232434380787, guid: 5b7a896ccc284e140a6ca21285573401, type: 3}
-      propertyPath: m_SortingLayer
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6871178232434380787, guid: 5b7a896ccc284e140a6ca21285573401, type: 3}
-      propertyPath: m_SortingLayerID
-      value: -1557079673
-      objectReference: {fileID: 0}
     - target: {fileID: 7781949528349429151, guid: 5b7a896ccc284e140a6ca21285573401, type: 3}
       propertyPath: m_Name
       value: GhostTile_WALL (20)
@@ -5159,14 +5119,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6871178232434380787, guid: 5b7a896ccc284e140a6ca21285573401, type: 3}
-      propertyPath: m_SortingLayer
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6871178232434380787, guid: 5b7a896ccc284e140a6ca21285573401, type: 3}
-      propertyPath: m_SortingLayerID
-      value: -1557079673
-      objectReference: {fileID: 0}
     - target: {fileID: 7781949528349429151, guid: 5b7a896ccc284e140a6ca21285573401, type: 3}
       propertyPath: m_Name
       value: GhostTile_WALL (8)
@@ -5963,14 +5915,6 @@ PrefabInstance:
     - target: {fileID: 988910064351387009, guid: 5b7a896ccc284e140a6ca21285573401, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6871178232434380787, guid: 5b7a896ccc284e140a6ca21285573401, type: 3}
-      propertyPath: m_SortingLayer
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6871178232434380787, guid: 5b7a896ccc284e140a6ca21285573401, type: 3}
-      propertyPath: m_SortingLayerID
-      value: -1557079673
       objectReference: {fileID: 0}
     - target: {fileID: 7781949528349429151, guid: 5b7a896ccc284e140a6ca21285573401, type: 3}
       propertyPath: m_Name
@@ -9968,6 +9912,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6110154424176748244, guid: 908dc511ae2d04003b8d8da28b25fd4f, type: 3}
+      propertyPath: tetherRadius
+      value: 8.45
+      objectReference: {fileID: 0}
     - target: {fileID: 8508839105710380101, guid: 908dc511ae2d04003b8d8da28b25fd4f, type: 3}
       propertyPath: m_Name
       value: Box (2)
@@ -10082,14 +10030,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6871178232434380787, guid: 5b7a896ccc284e140a6ca21285573401, type: 3}
-      propertyPath: m_SortingLayer
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6871178232434380787, guid: 5b7a896ccc284e140a6ca21285573401, type: 3}
-      propertyPath: m_SortingLayerID
-      value: -1557079673
-      objectReference: {fileID: 0}
     - target: {fileID: 7781949528349429151, guid: 5b7a896ccc284e140a6ca21285573401, type: 3}
       propertyPath: m_Name
       value: GhostTile_WALL (18)
@@ -10151,14 +10091,6 @@ PrefabInstance:
     - target: {fileID: 988910064351387009, guid: 5b7a896ccc284e140a6ca21285573401, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6871178232434380787, guid: 5b7a896ccc284e140a6ca21285573401, type: 3}
-      propertyPath: m_SortingLayer
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6871178232434380787, guid: 5b7a896ccc284e140a6ca21285573401, type: 3}
-      propertyPath: m_SortingLayerID
-      value: -1557079673
       objectReference: {fileID: 0}
     - target: {fileID: 7781949528349429151, guid: 5b7a896ccc284e140a6ca21285573401, type: 3}
       propertyPath: m_Name
@@ -11284,14 +11216,6 @@ PrefabInstance:
     - target: {fileID: 988910064351387009, guid: 5b7a896ccc284e140a6ca21285573401, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6871178232434380787, guid: 5b7a896ccc284e140a6ca21285573401, type: 3}
-      propertyPath: m_SortingLayer
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6871178232434380787, guid: 5b7a896ccc284e140a6ca21285573401, type: 3}
-      propertyPath: m_SortingLayerID
-      value: -1557079673
       objectReference: {fileID: 0}
     - target: {fileID: 7781949528349429151, guid: 5b7a896ccc284e140a6ca21285573401, type: 3}
       propertyPath: m_Name

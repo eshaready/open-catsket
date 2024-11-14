@@ -116,7 +116,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2263846476084421081}
   - component: {fileID: 765153808146290234}
-  - component: {fileID: 3202381247796762232}
+  - component: {fileID: 8230722152063554238}
   m_Layer: 0
   m_Name: PushablePlatform
   m_TagString: Untagged
@@ -169,7 +169,7 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 122
   m_CollisionDetection: 1
---- !u!114 &3202381247796762232
+--- !u!114 &8230722152063554238
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -178,10 +178,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 3994928760624785263}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fcbe93d04f7574e5085d45c347b5d03b, type: 3}
+  m_Script: {fileID: 11500000, guid: 89ce064c5c953b041b7c36fb1cea0c4c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  downForce: 1
+  downForce: -3
+  fallDuration: 0.2
+  returnDuration: 1
+  delayBeforeReturn: 0.2
 --- !u!1 &5039644593036364475
 GameObject:
   m_ObjectHideFlags: 0
