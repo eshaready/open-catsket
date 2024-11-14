@@ -101,9 +101,15 @@ MonoBehaviour:
   color_alive: {r: 0.4509804, g: 0.29411766, b: 0.21176471, a: 1}
   color_ghost: {r: 1, g: 1, b: 1, a: 1}
   ghostSpritesRight:
-  - {fileID: 1516047077, guid: e75723aa3c0f54ca1a50020ddbf89d6c, type: 3}
+  - {fileID: -614558017, guid: 7944105b53384486a969b2ef6623a5bb, type: 3}
+  - {fileID: 1195391577, guid: 7944105b53384486a969b2ef6623a5bb, type: 3}
+  - {fileID: 1376738496, guid: 7944105b53384486a969b2ef6623a5bb, type: 3}
+  - {fileID: 1555015885, guid: 7944105b53384486a969b2ef6623a5bb, type: 3}
   ghostSpritesLeft:
-  - {fileID: -1738740599, guid: 24dd70a7a2cc04794960981bc4295909, type: 3}
+  - {fileID: 1025219812, guid: 7944105b53384486a969b2ef6623a5bb, type: 3}
+  - {fileID: 678259330, guid: 7944105b53384486a969b2ef6623a5bb, type: 3}
+  - {fileID: -527675122, guid: 7944105b53384486a969b2ef6623a5bb, type: 3}
+  - {fileID: -1152222333, guid: 7944105b53384486a969b2ef6623a5bb, type: 3}
   aliveSpritesRight:
   - {fileID: -263710436, guid: fda0ab0e1cb39453a82812f761b881d1, type: 3}
   - {fileID: -535108503, guid: fda0ab0e1cb39453a82812f761b881d1, type: 3}
