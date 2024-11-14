@@ -6,24 +6,16 @@ using UnityEngine.SceneManagement;
 public class CheatToggle : MonoBehaviour
 {
 
-    
+
     private int currentLevelIndex;
     // Start is called before the first frame update
 
-    private void Awake()
-    {
-        DontDestroyOnLoad(this);
-        if(FindObjectsOfType<CheatToggle>().Length > 1)
-        {
-            Destroy(gameObject);
-            return;
-        }
-    }
+
     void Start()
     {
-        
-       currentLevelIndex = SceneManager.GetActiveScene().buildIndex;
-       
+
+        currentLevelIndex = SceneManager.GetActiveScene().buildIndex;
+
     }
 
     // Update is called once per frame
@@ -37,7 +29,8 @@ public class CheatToggle : MonoBehaviour
         else if (Input.GetKeyDown(KeyCode.RightBracket))
         {
             LoadNext();
-        } else if (Input.GetKeyDown(KeyCode.R))
+        }
+        else if (Input.GetKeyDown(KeyCode.R))
         {
             ReloadCurrent();
         }

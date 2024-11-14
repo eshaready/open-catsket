@@ -4860,6 +4860,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: LongPushablePlatform
       objectReference: {fileID: 0}
+    - target: {fileID: 7360794662236781691, guid: 397e57328ae2e1442b2496e65b834430, type: 3}
+      propertyPath: downForce
+      value: -2.5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8598,7 +8602,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3120178615770165822, guid: 40266c61701987e4d8f293ace05a4f2c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.0456924
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3120178615770165822, guid: 40266c61701987e4d8f293ace05a4f2c, type: 3}
       propertyPath: m_LocalPosition.y
@@ -9731,7 +9735,7 @@ Transform:
   m_GameObject: {fileID: 1533288109}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 25.454308, y: -3.9788792, z: 0.07553543}
+  m_LocalPosition: {x: 25.454308, y: -4, z: 0.07553543}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -9927,6 +9931,10 @@ PrefabInstance:
     - target: {fileID: 3994928760624785263, guid: 6ce80bc5edc49f04da67ca9a05b4c0fe, type: 3}
       propertyPath: m_Name
       value: PushablePlatform (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8230722152063554238, guid: 6ce80bc5edc49f04da67ca9a05b4c0fe, type: 3}
+      propertyPath: downForce
+      value: -3.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -10987,6 +10995,10 @@ PrefabInstance:
     - target: {fileID: 5728384473080067604, guid: 397e57328ae2e1442b2496e65b834430, type: 3}
       propertyPath: m_Name
       value: LongPushablePlatform (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7360794662236781691, guid: 397e57328ae2e1442b2496e65b834430, type: 3}
+      propertyPath: downForce
+      value: -2.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -12154,6 +12166,10 @@ PrefabInstance:
     - target: {fileID: 3994928760624785263, guid: 6ce80bc5edc49f04da67ca9a05b4c0fe, type: 3}
       propertyPath: m_Name
       value: PushablePlatform
+      objectReference: {fileID: 0}
+    - target: {fileID: 8230722152063554238, guid: 6ce80bc5edc49f04da67ca9a05b4c0fe, type: 3}
+      propertyPath: downForce
+      value: -3.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
