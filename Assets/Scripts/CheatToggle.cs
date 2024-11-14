@@ -6,8 +6,8 @@ using UnityEngine.SceneManagement;
 public class CheatToggle : MonoBehaviour
 {
 
-    public string[] levels;
-    private int currentLevelIndex = 0;
+    
+    private int currentLevelIndex;
     // Start is called before the first frame update
 
     private void Awake()
@@ -22,6 +22,8 @@ public class CheatToggle : MonoBehaviour
     void Start()
     {
         
+       currentLevelIndex = SceneManager.GetActiveScene().buildIndex;
+       
     }
 
     // Update is called once per frame
@@ -46,23 +48,23 @@ public class CheatToggle : MonoBehaviour
         currentLevelIndex--;
         if (currentLevelIndex < 0)
         {
-            currentLevelIndex = levels.Length - 1;
+            currentLevelIndex = SceneManager.sceneCountInBuildSettings - 1;
         }
-        SceneManager.LoadScene(levels[currentLevelIndex]);
+        SceneManager.LoadScene(currentLevelIndex);
     }
 
     void LoadNext()
     {
         currentLevelIndex++;
-        if (currentLevelIndex >= levels.Length)
+        if (currentLevelIndex >= SceneManager.sceneCountInBuildSettings)
         {
             currentLevelIndex = 0;
         }
-        SceneManager.LoadScene(levels[currentLevelIndex]);
+        SceneManager.LoadScene(currentLevelIndex);
     }
 
     void ReloadCurrent()
     {
-        SceneManager.LoadScene(levels[currentLevelIndex]);
+        SceneManager.LoadScene(currentLevelIndex);
     }
 }
