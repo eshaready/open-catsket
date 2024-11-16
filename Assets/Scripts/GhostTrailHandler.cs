@@ -28,7 +28,6 @@ public class GhostTrailHandler : MonoBehaviour
             lr.enabled = true;
             // then we actually render the line
             boxPos = jib.getCurrentBoxPos();
-            
             lr.endWidth = 0.3f;
             lr.startWidth = 0.1f;
             lr.startColor = new Color(1, 1, 1, 0.2f);

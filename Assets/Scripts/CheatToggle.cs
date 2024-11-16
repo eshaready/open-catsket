@@ -10,7 +10,7 @@ public class CheatToggle : MonoBehaviour
     private int currentLevelIndex;
     // Start is called before the first frame update
 
-   
+
     void Start()
     {
 

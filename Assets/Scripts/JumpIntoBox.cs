@@ -17,6 +17,10 @@ public class JumpIntoBox : MonoBehaviour
     SpriteRenderer sr;
     CapsuleCollider catColl;
 
+    List<GameObject> nearbyBoxes; 
+    // nearbyBoxes logs all the boxes near to avoid the issue of 2+ being so close together that ontriggerenter/exit doesn't work properly
+    // this leads to the player's parent or nearestbox not being accurate and shifting puts you in the wrong place
+
 
     // Start is called before the first frame update
     void Start()
@@ -30,6 +34,7 @@ public class JumpIntoBox : MonoBehaviour
         hss = GetComponent<HasSuperStates>();
         sr = transform.GetChild(0).GetComponent<SpriteRenderer>();
         catColl = GetComponent<CapsuleCollider>();
+        nearbyBoxes = new List<GameObject>();
     }
 
     public Vector3 getCurrentBoxPos()
@@ -37,8 +42,7 @@ public class JumpIntoBox : MonoBehaviour
         if (parentBox != null)
         {
             return parentBox.transform.position;
-        }
-        else
+        } else
         {
             return nearestBox.transform.position;
         }
@@ -56,8 +60,7 @@ public class JumpIntoBox : MonoBehaviour
             {
                 return nearestBox.GetComponent<TetherSettings>();
             }
-        }
-        else
+        } else
         {
             if (parentBox.transform.parent.GetComponent<TetherSettings>())
             {
@@ -73,6 +76,10 @@ public class JumpIntoBox : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (Input.GetKeyDown(KeyCode.KeypadEquals))
+        {
+            Debug.Log("Near box state is: " + catNearBox);
+        }
         int direction = 0; // 1 is up 2 is left 3 is right 4 is up 2 units
 
         if (nearestBox != null)
@@ -150,31 +157,30 @@ public class JumpIntoBox : MonoBehaviour
 
             }
         }
+                
+                
+          
 
-
-
-
-        if (catNearBox && !inBox)
+        if (nearbyBoxes.Count > 0 && !inBox)
         {
             if (Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.RightShift) && !isJumping && !inBox)
             {
-
-                if (direction > 0)
-                {
-
+                nearestBox = GetNearestBox();
+                if (direction > 0) { 
+                
                     if (hss.getSuperState() == HasSuperStates.SuperState.GHOST)
                     {
                         parentBox = null;
-                        Debug.Log("Set parent box to null");
-                    }
-                    else
+                        //Debug.Log("Set parent box to null");
+                    } else
                     {
                         parentBox = nearestBox;
                     }
+
                     rb.velocity = Vector3.zero;
                     boxRb.velocity = Vector3.zero;
                     StartCoroutine(JumpingAnimation(direction, false));
-
+                
                     // we want to actually get into the box
                     // lerp the cat into the box
                     // do changes to switch it into a dead cat
@@ -183,7 +189,7 @@ public class JumpIntoBox : MonoBehaviour
             }
         }
 
-        if (!catNearBox && !inBox && hss.getSuperState() == HasSuperStates.SuperState.GHOST)
+        if(!catNearBox && !inBox && hss.getSuperState() == HasSuperStates.SuperState.GHOST)
         {
             // if we're not near an existing box, we're not mid-anim, and we are a ghost
             // we can press shift to quickly lerp back to our parent box and become alive
@@ -193,26 +199,46 @@ public class JumpIntoBox : MonoBehaviour
                 {
                     StartCoroutine(TravelToParent(direction));
                 }
-            }
 
+            }
 
         }
     }
+
+    private GameObject GetNearestBox()
+    {
+        float closestDist = float.MaxValue;
+        GameObject closestBox = null;
+
+        foreach (GameObject box in nearbyBoxes)
+        {
+            float dist = Vector2.Distance(transform.position, box.transform.position);
+            if(dist < closestDist)
+            {
+                dist = closestDist;
+                closestBox = box;
+            }
+        }
+
+        return closestBox;
+    } 
 
     private void OnTriggerEnter(Collider other)
     {
         //Debug.Log("Collision");
         if (other.CompareTag("Box ENTER"))
         {
-            catNearBox = true;
-            nearestBox = other.gameObject;
-            //if (parentBox == null)
-            //{
-            //    parentBox = nearestBox;
-            //}
-            boxRb = nearestBox.GetComponentInParent<Rigidbody>();
-            boxColl = nearestBox.transform.parent.GetComponent<BoxCollider>();
-            Debug.Log("Cat is touching box at pos " + getCurrentBoxPos());
+            if (!nearbyBoxes.Contains(other.gameObject))
+            {
+                catNearBox = true;
+                nearestBox = other.gameObject;
+                nearbyBoxes.Add(nearestBox);
+                Debug.Log("Box at " + nearestBox.transform.position + " has been added to the nearby box list.");
+                Debug.Log("There are now " + nearbyBoxes.Count + " boxes in our list.");
+                boxRb = nearestBox.GetComponentInParent<Rigidbody>();
+                boxColl = nearestBox.transform.parent.GetComponent<BoxCollider>();
+                //Debug.Log("Cat is touching box at pos " + getCurrentBoxPos());
+            }
         }
     }
 
@@ -220,10 +246,18 @@ public class JumpIntoBox : MonoBehaviour
     {
         if (other.CompareTag("Box ENTER"))
         {
-            catNearBox = false;
-
+            
+            nearbyBoxes.Remove(other.gameObject);
+            Debug.Log("Box at " + other.gameObject.transform.position + " has been REMOVED. to the nearby box list.");
+            Debug.Log("There are now " + nearbyBoxes.Count + " boxes in our list.");
+            if (nearbyBoxes.Count == 0)
+            {
+                catNearBox = false;
+            }
+            
+           
             inBox = false; // for testing rn
-            Debug.Log("Cat is no longer touching box");
+           // Debug.Log("Cat is no longer touching box");
         }
     }
 
@@ -267,7 +301,6 @@ public class JumpIntoBox : MonoBehaviour
 
     IEnumerator JumpingAnimation(int direction, bool fromParent)
     {
-
         isJumping = true;
         inBox = true;
         EventBus.Publish<BeginBoxJumpEvent>(new BeginBoxJumpEvent());
@@ -279,30 +312,29 @@ public class JumpIntoBox : MonoBehaviour
         }
         Vector2 boxPeakPosition = boxPosition;
         Vector2 priorPeakPosition = boxPosition;
-        switch (direction)
-        {
+        switch (direction) {
             case 1:
-                priorPeakPosition.y = boxPosition.y + 1.5f;
+                priorPeakPosition.y = boxPosition.y+1.5f;
                 break;
             case 2:
-                priorPeakPosition.x = boxPosition.x - 1.5f;
+                priorPeakPosition.x = boxPosition.x-1.5f;
                 break;
             case 3:
-                priorPeakPosition.x = boxPosition.x + 1.5f;
+                priorPeakPosition.x = boxPosition.x+1.5f;
                 break;
             case 4:
-                priorPeakPosition.y += boxPosition.y + 1.5f;
+                priorPeakPosition.y += boxPosition.y+ 1.5f;
                 break;
         }
 
         // needs two vectors so we can jump up and then in
-
+        
         boxPeakPosition.y += 1;
 
         Vector2 startPosition = transform.position;
         float elapsedTime = 0.0f;
 
-        boxRb.isKinematic = true;
+        boxRb.isKinematic = true;       
 
 
         // first we jump UP above the box
@@ -310,7 +342,7 @@ public class JumpIntoBox : MonoBehaviour
         GetComponent<Collider>().enabled = false;
         while (elapsedTime < jumpDuration)
         {
-            transform.position = Vector2.Lerp(startPosition, boxPeakPosition, (elapsedTime / jumpDuration));
+            transform.position = Vector2.Lerp(startPosition, boxPeakPosition, (elapsedTime/jumpDuration));
             elapsedTime += Time.deltaTime;
             yield return null;
         }
@@ -319,13 +351,14 @@ public class JumpIntoBox : MonoBehaviour
         EventBus.Publish<EnterBoxEvent>(new EnterBoxEvent());
 
         sr.sortingOrder = 0;
+        sr.sortingLayerName = "Foreground";
         while (elapsedTime < jumpDuration)
         {
             transform.position = Vector2.Lerp(boxPeakPosition, boxPosition, (elapsedTime / jumpDuration));
-            Debug.Log(transform.position);
-            Debug.Log(boxPosition);
-            Debug.Log(elapsedTime / jumpDuration);
-            transform.localScale = Vector2.Lerp(new Vector2(1, 1), Vector2.zero, (elapsedTime / jumpDuration));
+            //Debug.Log(transform.position);
+            //Debug.Log(boxPosition);
+            //Debug.Log(elapsedTime / jumpDuration);
+            transform.localScale = Vector2.Lerp(new Vector2(1,1), Vector2.zero, (elapsedTime / jumpDuration));
             elapsedTime += Time.deltaTime;
             yield return null;
         }
@@ -353,6 +386,15 @@ public class JumpIntoBox : MonoBehaviour
             }
         }*/
 
+        // Send out state
+        if (hss.state == HasSuperStates.SuperState.ALIVE)
+        {
+            EventBus.Publish<AliveEvent>(new AliveEvent());
+        }
+        else
+        {
+            EventBus.Publish<DeadEvent>(new DeadEvent());
+        }
         elapsedTime = 0.0f;
         while (elapsedTime < jumpDuration)
         {

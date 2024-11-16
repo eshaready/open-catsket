@@ -29,7 +29,7 @@ public class TetherToBox : MonoBehaviour
             tetherRadius = jib.getBoxTetherSettings().tetherRadius;
             Vector3 offset = transform.position - tetherPosition;
             transform.position = tetherPosition + Vector3.ClampMagnitude(offset, tetherRadius);
-            Debug.Log("tether length: " + Vector3.Distance(transform.position, tetherPosition) + " how long it should be: " + tetherRadius + " boxpos: " + tetherPosition + " catpos: " + transform.position);
+            //Debug.Log("tether length: " + Vector3.Distance(transform.position, tetherPosition) + " how long it should be: " + tetherRadius + " boxpos: " + tetherPosition + " catpos: " + transform.position);
         }
 
     }
