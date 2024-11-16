@@ -63,12 +63,25 @@ public class HasCharacterSprites : MonoBehaviour
             }
         } else
         {
-            if (rb.velocity.x >= 0)
+            if (rb.velocity.x > 0.1)
             {
                 currentSprites = ghostSpritesRight;
-            } else
+                lastFacingRight = true;
+            } else if (rb.velocity.x < -0.1)
             {
                 currentSprites = ghostSpritesLeft;
+                lastFacingRight = false;
+            }
+            else
+            {
+                if (lastFacingRight)
+                {
+                    currentSprites = ghostSpritesRight;
+                }
+                else
+                {
+                    currentSprites = ghostSpritesLeft;
+                }
             }
         }
     }

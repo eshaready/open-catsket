@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 8311251101402991142}
   - component: {fileID: 2215053277126396136}
   - component: {fileID: 8486585227475300072}
+  - component: {fileID: 368770198225099315}
   m_Layer: 9
   m_Name: glass pane
   m_TagString: Untagged
@@ -74,7 +75,7 @@ SpriteRenderer:
   m_SortingLayerID: -1557079673
   m_SortingLayer: 2
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 280aff33a768c4e2a941b12ae90fb731, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 9e87d8bff1d634775aabd25fd1088a80, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -106,3 +107,15 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 0.2}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &368770198225099315
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7174203022170335710}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80b0a596127bd25429f8a18bb0acdad2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

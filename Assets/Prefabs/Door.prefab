@@ -74,7 +74,7 @@ SpriteRenderer:
   m_SortingLayerID: -1557079673
   m_SortingLayer: 2
   m_SortingOrder: 0
-  m_Sprite: {fileID: 1786982493, guid: 5f9eab039594c4502827b69d40b226db, type: 3}
+  m_Sprite: {fileID: 1494612271, guid: 149426c3a8af24ca98fecbb548a71e6f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -97,12 +97,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2490ef61b65b84ad09fa0524536692d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  unlockedDoorSprite: {fileID: 1786982493, guid: 5f9eab039594c4502827b69d40b226db, type: 3}
-  lockedDoorSprite: {fileID: 1132484202, guid: 5f9eab039594c4502827b69d40b226db, type: 3}
+  unlockedDoorSprite: {fileID: 1494612271, guid: 149426c3a8af24ca98fecbb548a71e6f, type: 3}
+  lockedDoorSprite: {fileID: 33722329, guid: 149426c3a8af24ca98fecbb548a71e6f, type: 3}
   openingDoorSprites:
-  - {fileID: 1888763244, guid: 5f9eab039594c4502827b69d40b226db, type: 3}
-  - {fileID: 416334223, guid: 5f9eab039594c4502827b69d40b226db, type: 3}
-  - {fileID: -516002690, guid: 5f9eab039594c4502827b69d40b226db, type: 3}
+  - {fileID: -2000203497, guid: 149426c3a8af24ca98fecbb548a71e6f, type: 3}
+  - {fileID: 566823352, guid: 149426c3a8af24ca98fecbb548a71e6f, type: 3}
+  - {fileID: -5238332, guid: 149426c3a8af24ca98fecbb548a71e6f, type: 3}
 --- !u!1 &3997253384142544370
 GameObject:
   m_ObjectHideFlags: 0
@@ -276,7 +276,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5910899983170793959, guid: de46f84f8e55d4f00bc9d2cf635fc60f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.35
+      value: 2.44
       objectReference: {fileID: 0}
     - target: {fileID: 5910899983170793959, guid: de46f84f8e55d4f00bc9d2cf635fc60f, type: 3}
       propertyPath: m_LocalPosition.z
