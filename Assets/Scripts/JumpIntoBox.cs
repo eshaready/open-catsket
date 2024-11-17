@@ -351,7 +351,7 @@ public class JumpIntoBox : MonoBehaviour
         EventBus.Publish<EnterBoxEvent>(new EnterBoxEvent());
 
         sr.sortingOrder = 0;
-        sr.sortingLayerName = "Foreground";
+        sr.sortingLayerName = "Forestground";
         while (elapsedTime < jumpDuration)
         {
             transform.position = Vector2.Lerp(boxPeakPosition, boxPosition, (elapsedTime / jumpDuration));
