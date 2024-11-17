@@ -11,6 +11,7 @@ public class LevelCompleteEvent
     {
         current_level = _curr_level;
         next_level = _next_level;
+        FollowPlayer.useDoorTransition = true;
     }
 }
 
