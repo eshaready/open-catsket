@@ -42,17 +42,20 @@ public class PickupObjects : MonoBehaviour
         {
             if (toGrab.GetComponent<Rigidbody>() != null)
             {
-                toGrab.GetComponent<Rigidbody>().mass = toGrab.GetComponent<Grabbable>().originalMass / 2;
+                toGrab.GetComponent<Rigidbody>().velocity = Vector3.zero;
+                toGrab.GetComponent<Rigidbody>().mass = toGrab.GetComponent<Grabbable>().originalMass;
                 if (!shifting)
                 {
                     HasCharacterSprites facing = GetComponentInChildren<HasCharacterSprites>();
-                    Vector3 horizontal = transform.right * 35;
+                    float horizontal = 55;
+                    float vertical = 40;
                     if (!facing.FacingRight()){
-                        horizontal = transform.right * -35;
+                        horizontal = -55;
                     }
-                    toGrab.GetComponent<Rigidbody>().AddForce(horizontal + (transform.up * 25), ForceMode.Impulse);
+                    toGrab.GetComponent<Rigidbody>().AddForce(new Vector3(horizontal, vertical, 0), ForceMode.Impulse);
+                    Debug.Log(horizontal);
                 }
-                toGrab.GetComponent<Rigidbody>().mass = toGrab.GetComponent<Grabbable>().originalMass / 2;
+                toGrab.GetComponent<Rigidbody>().mass = toGrab.GetComponent<Grabbable>().originalMass;
                 toGrab.GetComponent<Rigidbody>().useGravity = true;
             }
             toGrab = null;
@@ -70,7 +73,7 @@ public class PickupObjects : MonoBehaviour
                 Drop();
             }
         }
-        if (!grabbing && canGrab && Input.GetKey(KeyCode.Z))
+        if (!grabbing && canGrab && Input.GetKeyDown(KeyCode.Z))
         {
             Grab();
         }
@@ -78,11 +81,7 @@ public class PickupObjects : MonoBehaviour
 
     private void OnTriggerStay(Collider other)
     {
-        if (other.gameObject.GetComponent<Grabbable>() != null && !grabbing)
-        {
-            canGrab = true;
-            toGrab = other.gameObject;
-        }
+        AttemptGrabSet(other.gameObject);
     }
 
     private void OnTriggerExit(Collider other)
@@ -95,11 +94,7 @@ public class PickupObjects : MonoBehaviour
 
     private void OnCollisionStay(Collision other)
     {
-        if (other.gameObject.GetComponent<Grabbable>() != null && !grabbing)
-        {
-            canGrab = true;
-            toGrab = other.gameObject;
-        }
+        AttemptGrabSet(other.gameObject);
     }
 
     private void OnCollisionExit(Collision other)
@@ -107,6 +102,19 @@ public class PickupObjects : MonoBehaviour
         if (!grabbing && other.gameObject.GetComponent<Grabbable>() != null)
         {
             canGrab = false;
+        }
+    }
+
+    void AttemptGrabSet(GameObject grab)
+    {
+        if (grab.transform.parent != null)
+        {
+            AttemptGrabSet(grab.gameObject.transform.parent.gameObject);
+        }
+        if (grab.gameObject.GetComponent<Grabbable>() != null && !grabbing)
+        {
+            canGrab = true;
+            toGrab = grab.gameObject;
         }
     }
 }
