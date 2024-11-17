@@ -24,6 +24,12 @@ public class SoundManager : MonoBehaviour
     {
         if (instance == null)
         {
+            GameObject existingMusicManager = GameObject.Find("SoundManager");
+            if (existingMusicManager != null)
+            {
+                Destroy(existingMusicManager);
+            }
+
             GameObject soundManagerObject = new GameObject("SoundManager");
             instance = soundManagerObject.AddComponent<SoundManager>();
             DontDestroyOnLoad(soundManagerObject);
@@ -179,6 +185,11 @@ public class SoundManager : MonoBehaviour
     {
         yield return new WaitForSeconds(delay);
         currentlyPlayingSounds.Remove(st);
+    }
+
+    public static void ToggleSounds(bool turnOff)
+    {
+        toggleSFX = !turnOff;
     }
 
     private void OnJumpEvent(JumpEvent jumpEvent)

@@ -23,6 +23,12 @@ public class MusicManager : MonoBehaviour
     {
         if (instance == null)
         {
+            GameObject existingMusicManager = GameObject.Find("MusicManager");
+            if (existingMusicManager != null)
+            {
+                Destroy(existingMusicManager);
+            }
+
             GameObject musicManagerObject = new GameObject("MusicManager");
             instance = musicManagerObject.AddComponent<MusicManager>();
             DontDestroyOnLoad(musicManagerObject);
@@ -111,6 +117,18 @@ public class MusicManager : MonoBehaviour
             case MusicTrack.LEVEL_A: return "Music_Level_A";
             case MusicTrack.LEVEL_B: return "Music_Level_B";
             default: return "";
+        }
+    }
+
+    public static void ToggleMusic(bool turnOff)
+    {
+        if (turnOff)
+        {
+            PauseMusic();
+        }
+        else
+        {
+            ResumeMusic();
         }
     }
 
