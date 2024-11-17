@@ -2280,6 +2280,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 6659166948144728876, guid: 05ce1634258a9469587fe86ef88f3c36, type: 3}
+      propertyPath: aliveSpritesJumpingLeft.Array.data[0]
+      value: 
+      objectReference: {fileID: 2059840535, guid: b4291545b841b0445af0e81c591adef1, type: 3}
+    - target: {fileID: 6659166948144728876, guid: 05ce1634258a9469587fe86ef88f3c36, type: 3}
+      propertyPath: aliveSpritesJumpingRight.Array.data[0]
+      value: 
+      objectReference: {fileID: -478268810, guid: 57722e4ef250fa14f9821c35b5140567, type: 3}
     - target: {fileID: 7162634377994547556, guid: 05ce1634258a9469587fe86ef88f3c36, type: 3}
       propertyPath: m_Name
       value: Cat

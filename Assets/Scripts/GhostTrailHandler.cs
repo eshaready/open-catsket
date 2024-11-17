@@ -8,8 +8,10 @@ public class GhostTrailHandler : MonoBehaviour
     HasSuperStates hss;
     HasSuperStates.SuperState state;
     JumpIntoBox jib;
+    SpriteRenderer sr;
     Vector3 boxPos;
     float tetherRadius;
+    public float farThreshold = 0.75f;
 
     // Start is called before the first frame update
     void Start()
@@ -17,6 +19,7 @@ public class GhostTrailHandler : MonoBehaviour
         hss = GetComponent<HasSuperStates>();
         lr = GetComponent<LineRenderer>();
         jib = GetComponent<JumpIntoBox>();
+        sr = GetComponentInChildren<SpriteRenderer>();
     }
 
     // Update is called once per frame
@@ -37,14 +40,26 @@ public class GhostTrailHandler : MonoBehaviour
             tetherRadius = jib.getBoxTetherSettings().tetherRadius;
             float lineLength = Vector3.Distance(lr.GetPosition(0), lr.GetPosition(1));
             float redRatio = 1 - lineLength / tetherRadius;
+
+            // setting color
             lr.endColor = new Color(1, redRatio, redRatio, 0.5f);
             lr.SetPosition(0, boxPos);
             lr.SetPosition(1, transform.position);
 
+            if(lineLength >= tetherRadius * farThreshold)
+            {
+                float spriteRedTint = (lineLength - tetherRadius * farThreshold) / (tetherRadius * (1 - farThreshold));
+                sr.color = new Color(1, 1 - spriteRedTint, 1 - spriteRedTint, sr.color.a);
+            }
+            else
+            {
+                sr.color = Color.white;
+            }
         }
         else
         {
             lr.enabled = false;
+            sr.color = Color.white;
         }
     }
 }

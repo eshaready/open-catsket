@@ -4,19 +4,34 @@ using UnityEngine;
 
 public class FollowPlayer : MonoBehaviour
 {
+    public enum CameraState
+    {
+        FOLLOW_PLAYER,
+        FREECAM
+    }
+
     public float leewayX = 0.25f;
     public float leewayY = 0.5f;
-    public float smoothSpeed = 0.033f;
     public float offsetY = 0;
-    public float introTime = 1f;
+    private float smoothSpeed = 0.0225f;
+    private float introTime = 2f;
+
+    public static bool useDoorTransition = true;
+    public static bool dontMove = false;
 
     private GameObject player;
+    private GameObject cat;
     private float minX, maxX, minY, maxY;
+    private CameraState currentState = CameraState.FOLLOW_PLAYER;
     private float previousPlayerX;
+
+    private Vector3 freeCamStartPosition;
 
     void Start()
     {
         player = GameObject.FindWithTag("Player");
+        cat = GameObject.Find("Cat");
+
         GameObject[] groundObjects = GameObject.FindGameObjectsWithTag("Ground");
 
         minX = Mathf.Infinity;
@@ -39,11 +54,29 @@ public class FollowPlayer : MonoBehaviour
         maxY -= 4;
 
         previousPlayerX = player.transform.position.x;
-        StartCoroutine(MoveToDoorThenFollowPlayer());
+        freeCamStartPosition = transform.position;
+
+
+        Vector3 playerPosition = new Vector3(
+            Mathf.Clamp(player.transform.position.x, minX, maxX),
+            Mathf.Clamp(player.transform.position.y, minY, maxY) + offsetY,
+            -10
+        );
+
+        this.transform.position = playerPosition;
+        dontMove = false;
+
+        if (useDoorTransition)
+        {
+            useDoorTransition = false;
+            StartCoroutine(MoveToDoorThenFollowPlayer());
+        }
     }
 
     private IEnumerator MoveToDoorThenFollowPlayer()
     {
+        TogglePlayerMovement(false);
+        dontMove = true;
         GameObject door = GameObject.Find("Door");
         if (door != null)
         {
@@ -52,29 +85,124 @@ public class FollowPlayer : MonoBehaviour
                 Mathf.Clamp(door.transform.position.y, minY, maxY),
                 -10
             );
-            transform.position = doorPosition;
+            this.transform.position = doorPosition;
+            yield return new WaitForSeconds(introTime);
         }
 
-        yield return new WaitForSeconds(introTime);
+        GameObject key = GameObject.Find("Key");
+        if (key != null)
+        {
+            Vector3 keyPosition = new Vector3(
+                Mathf.Clamp(key.transform.position.x, minX, maxX),
+                Mathf.Clamp(key.transform.position.y, minY, maxY),
+                -10
+            );
+
+            yield return MoveCameraToPosition(keyPosition, introTime);
+            yield return new WaitForSeconds(introTime);
+        }
+
+        Vector3 playerPosition = new Vector3(
+            Mathf.Clamp(player.transform.position.x, minX, maxX),
+            Mathf.Clamp(player.transform.position.y, minY, maxY) + offsetY,
+            -10
+        );
+
+        yield return MoveCameraToPosition(playerPosition, introTime);
+        dontMove = false;
+        TogglePlayerMovement(true);
+    }
+
+    private IEnumerator MoveCameraToPosition(Vector3 targetPosition, float duration)
+    {
+        float elapsedTime = 0f;
+        Vector3 startingPosition = transform.position;
+
+        while (elapsedTime < duration)
+        {
+            transform.position = Vector3.Lerp(startingPosition, targetPosition, elapsedTime / duration);
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+
+        transform.position = targetPosition; // Ensure exact final position
     }
 
     void Update()
     {
-        if (Time.timeSinceLevelLoad < introTime)
+        if (Input.GetKeyDown(KeyCode.C))
+        {
+            ToggleCameraState();
+        }
+
+        if (currentState == CameraState.FREECAM)
+        {
+            HandleFreeCamMovement();
+        }
+        else if (currentState == CameraState.FOLLOW_PLAYER)
+        {
+            FollowPlayerMovement();
+        }
+    }
+
+    private void ToggleCameraState()
+    {
+        currentState = (currentState == CameraState.FREECAM) ? CameraState.FOLLOW_PLAYER : CameraState.FREECAM;
+        TogglePlayerMovement((currentState == CameraState.FREECAM) ? false : true);
+    }
+
+    private void TogglePlayerMovement(bool movable)
+    {
+        if (cat == null)
+        {
             return;
+        }
+
+        BasicMovement bm = cat.GetComponent<BasicMovement>();
+        if (bm == null)
+        {
+            return;
+        }
+
+        bm.enabled = movable;
+    }
+
+    private void HandleFreeCamMovement()
+    {
+        float moveSpeed = 8f;
+        float moveX = 0f;
+        float moveY = 0f;
 
         if (Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W))
         {
-            offsetY = 4f;
+            moveY = moveSpeed;
         }
         else if (Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.S))
         {
-            offsetY = -4f;
+            moveY = -moveSpeed;
         }
-        else
+
+        if (Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A))
         {
-            offsetY = 0f;
+            moveX = -moveSpeed;
         }
+        else if (Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D))
+        {
+            moveX = moveSpeed;
+        }
+
+        Vector3 move = new Vector3(moveX, moveY, 0f);
+        Vector3 newPosition = transform.position + move * Time.deltaTime;
+
+        newPosition.x = Mathf.Clamp(newPosition.x, minX, maxX);
+        newPosition.y = Mathf.Clamp(newPosition.y, minY, maxY);
+        transform.position = newPosition;
+    }
+
+    private void FollowPlayerMovement()
+    {
+        if (dontMove)
+            return;
 
         float targetX = transform.position.x;
         float targetY = transform.position.y;

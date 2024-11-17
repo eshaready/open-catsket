@@ -21,6 +21,7 @@ public class HasCharacterSprites : MonoBehaviour
     public Sprite[] aliveIdleSpritesLeft;
 
     bool lastFacingRight;
+    bool isJumping = false;
 
     Sprite[] currentSprites;
 
@@ -28,10 +29,14 @@ public class HasCharacterSprites : MonoBehaviour
 
     Rigidbody rb;
 
+    float animDelay = 0.2f;
+
     void Awake()
     {
         sr = GetComponent<SpriteRenderer>();
         rb = transform.parent.GetComponent<Rigidbody>();
+        //EventBus.Subscribe<JumpEvent>(JumpSprite);
+        //EventBus.Subscribe<GroundedEvent>(GroundedSprite);
         currentSprites = aliveSpritesRight;
         lastFacingRight = true;
         StartCoroutine(Animate());
@@ -40,34 +45,42 @@ public class HasCharacterSprites : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+      
+        
         if (state == HasSuperStates.SuperState.ALIVE)
         {
-            if (rb.velocity.x > 0.1)
-            {
-                currentSprites = aliveSpritesRight;
-                lastFacingRight = true;
-            }
-            else if (rb.velocity.x < -0.1)
-            {
-                currentSprites = aliveSpritesLeft;
-                lastFacingRight = false;
-            } else
-            {
-                if (lastFacingRight)
+            
+                if (rb.velocity.x > 0.1)
                 {
-                    currentSprites = aliveIdleSpritesRight;
-                } else
-                {
-                    currentSprites = aliveIdleSpritesLeft;
+                    currentSprites = aliveSpritesRight;
+                    lastFacingRight = true;
                 }
-            }
-        } else
+                else if (rb.velocity.x < -0.1)
+                {
+                    currentSprites = aliveSpritesLeft;
+                    lastFacingRight = false;
+                }
+                else
+                {
+                    if (lastFacingRight)
+                    {
+                        currentSprites = aliveIdleSpritesRight;
+                    }
+                    else
+                    {
+                        currentSprites = aliveIdleSpritesLeft;
+                    }
+                }
+            
+        }
+        else
         {
             if (rb.velocity.x > 0.1)
             {
                 currentSprites = ghostSpritesRight;
                 lastFacingRight = true;
-            } else if (rb.velocity.x < -0.1)
+            }
+            else if (rb.velocity.x < -0.1)
             {
                 currentSprites = ghostSpritesLeft;
                 lastFacingRight = false;
@@ -84,6 +97,7 @@ public class HasCharacterSprites : MonoBehaviour
                 }
             }
         }
+    
     }
 
     IEnumerator Animate()
@@ -91,10 +105,23 @@ public class HasCharacterSprites : MonoBehaviour
         int index = 0;
         while (true)
         {
-            index = (index + 1) % currentSprites.Length;
-            sr.sprite = currentSprites[index];
-            yield return new WaitForSeconds(0.2f);
-        }
+            
+                if (currentSprites == aliveSpritesLeft || currentSprites == aliveSpritesRight)
+                {
+                    // faster animation for running
+                    animDelay = 0.1f;
+                }
+                else
+                {
+                    animDelay = 0.2f;
+                }
+                index = (index + 1) % currentSprites.Length;
+                sr.sprite = currentSprites[index];
+                yield return new WaitForSeconds(animDelay);
+            }
+           
+            
+        
     }
 
     public void updateCharacterSpriteBasedOnState(HasSuperStates.SuperState _state)
@@ -113,6 +140,19 @@ public class HasCharacterSprites : MonoBehaviour
     public bool FacingRight()
     {
         return lastFacingRight;
+    }
+
+    void JumpSprite(JumpEvent e)
+    {
+        Debug.Log("Cat is now jumping");
+        isJumping = true;
+        
+    }
+    
+    void GroundedSprite(GroundedEvent e)
+    {
+        Debug.Log("Cat has landed");
+        isJumping = false;
     }
 
     //private void updateCharacterColorBasedOnState(HasSuperStates.SuperState state)
