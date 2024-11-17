@@ -70,12 +70,12 @@ public class BasicMovement : MonoBehaviour
         }
         else
         {
-            if ((Input.GetKeyDown(KeyCode.Space)) && on_ground && rb.useGravity == true)
+            if ((Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W)) && on_ground && rb.useGravity == true)
             {
                 EventBus.Publish<JumpEvent>(new JumpEvent());
                 on_ground = false;
             }
-            if (!(Input.GetKey(KeyCode.Space)) && !on_ground)
+            if (!(Input.GetKey(KeyCode.Space) || Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W)) && !on_ground)
             {
                 stopjumping = true;
             }
