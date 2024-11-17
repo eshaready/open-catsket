@@ -70,7 +70,7 @@ public class PickupObjects : MonoBehaviour
                 Drop();
             }
         }
-        if (!grabbing && canGrab && Input.GetKeyDown(KeyCode.Z))
+        if (!grabbing && canGrab && Input.GetKey(KeyCode.Z))
         {
             Grab();
         }
@@ -78,7 +78,7 @@ public class PickupObjects : MonoBehaviour
 
     private void OnTriggerStay(Collider other)
     {
-        if (other.gameObject.GetComponent<Grabbable>() != null)
+        if (other.gameObject.GetComponent<Grabbable>() != null && !grabbing)
         {
             canGrab = true;
             toGrab = other.gameObject;
@@ -95,7 +95,7 @@ public class PickupObjects : MonoBehaviour
 
     private void OnCollisionStay(Collision other)
     {
-        if (other.gameObject.GetComponent<Grabbable>() != null)
+        if (other.gameObject.GetComponent<Grabbable>() != null && !grabbing)
         {
             canGrab = true;
             toGrab = other.gameObject;
