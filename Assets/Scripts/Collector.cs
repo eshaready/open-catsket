@@ -22,6 +22,8 @@ public class Collector : MonoBehaviour
         if (other.transform.CompareTag("Key"))
         {
             // collect it
+
+            EventBus.Publish<KeyEvent>(new KeyEvent());
             keyCollected = true;
             Destroy(other.gameObject);
         }

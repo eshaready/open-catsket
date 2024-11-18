@@ -14,7 +14,7 @@ public class FollowPlayer : MonoBehaviour
     public float leewayY = 0.5f;
     public float offsetY = 0;
     private float smoothSpeed = 0.0225f;
-    private float introTime = 2f;
+    private float introTime = 1f;
 
     public static bool useDoorTransition = true;
     public static bool dontMove = false;
@@ -86,7 +86,7 @@ public class FollowPlayer : MonoBehaviour
                 -10
             );
             this.transform.position = doorPosition;
-            yield return new WaitForSeconds(introTime);
+            yield return new WaitForSeconds(introTime * 2);
         }
 
         GameObject key = GameObject.Find("Key");
@@ -98,7 +98,7 @@ public class FollowPlayer : MonoBehaviour
                 -10
             );
 
-            yield return MoveCameraToPosition(keyPosition, introTime);
+            yield return MoveCameraToPosition(keyPosition, introTime * 1.5f);
             yield return new WaitForSeconds(introTime);
         }
 
@@ -108,7 +108,7 @@ public class FollowPlayer : MonoBehaviour
             -10
         );
 
-        yield return MoveCameraToPosition(playerPosition, introTime);
+        yield return MoveCameraToPosition(playerPosition, introTime * 1.5f);
         dontMove = false;
         TogglePlayerMovement(true);
     }

@@ -36,6 +36,7 @@ public class HitByEnemy : MonoBehaviour
 
     void TakeDamage()
     {
+        EventBus.Publish<TrueDeadEvent>(new TrueDeadEvent());
         StartCoroutine(DamageAnimation());
     }
 
