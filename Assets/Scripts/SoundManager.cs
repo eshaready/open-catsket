@@ -6,7 +6,7 @@ public class SoundManager : MonoBehaviour
 {
     public enum SoundType
     {
-        WALK, WALK_GROUND, WALK_CARDBOARD, WALK_METAL, CAT_A, CAT_B, JUMP, JUMP_LAND, BOX_ENTER
+        WALK, WALK_GROUND, WALK_CARDBOARD, WALK_METAL, CAT_A, CAT_B, JUMP, JUMP_LAND, BOX_ENTER, BOX_LEAVE, KEY, BUTTON, DEAD
     }
 
     public static bool toggleSFX = true;
@@ -111,7 +111,11 @@ public class SoundManager : MonoBehaviour
         EventBus.Subscribe<GroundedEvent>(OnGroundedEvent);
         EventBus.Subscribe<EnterBoxEvent>(OnBoxEnterEvent);
         EventBus.Subscribe<LevelCompleteEvent>(OnLevelCompleteEvent);
+        EventBus.Subscribe<TrueDeadEvent>(OnTrueDeadEvent);
+        EventBus.Subscribe<ButtonEnterEvent>(OnButtonEnterEvent);
+        EventBus.Subscribe<KeyEvent>(OnKeyEvent);
     }
+
 
     private AudioClip[] LoadAudioClips(string baseName)
     {
@@ -155,6 +159,14 @@ public class SoundManager : MonoBehaviour
                 return "Land";
             case SoundType.BOX_ENTER:
                 return "Box_Enter";
+            case SoundType.BOX_LEAVE:
+                return "Box_Leave";
+            case SoundType.DEAD:
+                return "Laser";
+            case SoundType.KEY:
+                return "Key_Grab";
+            case SoundType.BUTTON:
+                return "Button";
             default: return "";
         }
     }
@@ -198,20 +210,46 @@ public class SoundManager : MonoBehaviour
     }
     private void OnRunEvent(RunEvent runEvent)
     {
-        instance.PlaySound(SoundType.WALK);
+        if (hasSuperStates.state != HasSuperStates.SuperState.GHOST)
+        {
+            instance.PlaySound(SoundType.WALK);
+        }
     }
 
     private void OnGroundedEvent(GroundedEvent groundedEvent)
     {
-        instance.PlaySound(SoundType.JUMP_LAND);
+        if (hasSuperStates.state != HasSuperStates.SuperState.GHOST)
+        {
+            instance.PlaySound(SoundType.JUMP_LAND);
+        }
     }
     private void OnBoxEnterEvent(EnterBoxEvent enterBoxEvent)
     {
-        instance.PlaySound(SoundType.BOX_ENTER);
+        if (hasSuperStates.state != HasSuperStates.SuperState.GHOST)
+        {
+            instance.PlaySound(SoundType.BOX_ENTER);
+        }
+        else
+        {
+            instance.PlaySound(SoundType.BOX_LEAVE);
+        }
     }
 
     private void OnLevelCompleteEvent(LevelCompleteEvent levelCompleteEvent)
     {
         instance.PlaySound(SoundType.CAT_A);
+    }
+
+    private void OnButtonEnterEvent(ButtonEnterEvent e)
+    {
+        instance.PlaySound(SoundType.BUTTON);
+    }
+    private void OnTrueDeadEvent(TrueDeadEvent e)
+    {
+        instance.PlaySound(SoundType.DEAD);
+    }
+    private void OnKeyEvent(KeyEvent e)
+    {
+        instance.PlaySound(SoundType.KEY);
     }
 }

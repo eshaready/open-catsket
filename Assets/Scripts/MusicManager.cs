@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class MusicManager : MonoBehaviour
 {
@@ -34,6 +35,24 @@ public class MusicManager : MonoBehaviour
             DontDestroyOnLoad(musicManagerObject);
             instance.InitializeMusic();
             PlayTrack(track);
+        }
+
+
+        if (SceneManager.GetActiveScene().name == "MainMenu" || SceneManager.GetActiveScene().name == "LevelSelect")
+        {
+            if (track != MusicTrack.THEME)
+            {
+                track = MusicTrack.THEME;
+                PlayTrack(track);
+            }
+        }
+        else
+        {
+            if (track != MusicTrack.LEVEL_B)
+            {
+                track = MusicTrack.LEVEL_B;
+                PlayTrack(track);
+            }
         }
     }
 

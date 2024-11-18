@@ -86,7 +86,7 @@ public class SettingsButton : MonoBehaviour
                 SoundManager.ToggleSounds(purchased);
                 break;
             case Setting.QUIT:
-                SceneManager.LoadScene("MainMenu");
+                SceneManager.LoadScene("LevelSelect");
                 break;
         }
     }
