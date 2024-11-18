@@ -38,6 +38,10 @@ public class IsAButton : MonoBehaviour
     {
         if (other.gameObject.GetComponent<PressesButton>() != null)
         {
+            if (!isPressed)
+            {
+                EventBus.Publish<ButtonEnterEvent>(new ButtonEnterEvent());
+            }
             isPressed = true;
         }
     }

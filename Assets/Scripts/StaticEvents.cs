@@ -25,6 +25,9 @@ public class OpenDoorEvent { }
 public class AliveEvent { }
 
 public class DeadEvent { }
+public class TrueDeadEvent { }
+public class KeyEvent { }
+public class ButtonEnterEvent { }
 
 public class TutorialTriggerEvent
 {
