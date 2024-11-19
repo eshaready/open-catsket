@@ -86,10 +86,7 @@ public class PickupObjects : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
-        if (!grabbing && other.gameObject.GetComponent<Grabbable>() != null)
-        {
-            canGrab = false;
-        }
+        AttemptGrabCancel(other.gameObject);
     }
 
     private void OnCollisionStay(Collision other)
@@ -99,10 +96,7 @@ public class PickupObjects : MonoBehaviour
 
     private void OnCollisionExit(Collision other)
     {
-        if (!grabbing && other.gameObject.GetComponent<Grabbable>() != null)
-        {
-            canGrab = false;
-        }
+        AttemptGrabCancel(other.gameObject);
     }
 
     void AttemptGrabSet(GameObject grab)
@@ -115,6 +109,18 @@ public class PickupObjects : MonoBehaviour
         {
             canGrab = true;
             toGrab = grab.gameObject;
+        }
+    }
+
+    void AttemptGrabCancel(GameObject grab)
+    {
+        if (grab.transform.parent != null)
+        {
+            AttemptGrabCancel(grab.gameObject.transform.parent.gameObject);
+        }
+        if (grab.gameObject.GetComponent<Grabbable>() != null && !grabbing)
+        {
+            canGrab = false;
         }
     }
 }
