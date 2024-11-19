@@ -82,6 +82,15 @@ public class JumpIntoBox : MonoBehaviour
         }
         int direction = 0; // 1 is up 2 is left 3 is right 4 is up 2 units
 
+        for (int i = nearbyBoxes.Count - 1; i >= 0; i--)
+        {
+            GameObject box = nearbyBoxes[i];
+            if (box == null)
+            {
+                nearbyBoxes.Remove(box);
+            }
+        }
+
         if (nearestBox != null)
         {
             RaycastHit up_unit1;
@@ -195,6 +204,7 @@ public class JumpIntoBox : MonoBehaviour
             // we can press shift to quickly lerp back to our parent box and become alive
             if (Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.RightShift) && !isJumping && !inBox)
             {
+                Debug.Log("Trying to shift back");
                 if (direction > 0)
                 {
                     StartCoroutine(TravelToParent(direction));
@@ -210,14 +220,26 @@ public class JumpIntoBox : MonoBehaviour
         float closestDist = float.MaxValue;
         GameObject closestBox = null;
 
+        for (int i = nearbyBoxes.Count - 1; i >= 0; i--)
+        {
+            GameObject box = nearbyBoxes[i];
+            if (box == null)
+            {
+                nearbyBoxes.Remove(box);
+            }
+        }
+
         foreach (GameObject box in nearbyBoxes)
         {
-            float dist = Vector2.Distance(transform.position, box.transform.position);
-            if(dist < closestDist)
+            if (box != null)
             {
-                dist = closestDist;
-                closestBox = box;
-            }
+                float dist = Vector2.Distance(transform.position, box.transform.position);
+                if (dist < closestDist)
+                {
+                    dist = closestDist;
+                    closestBox = box;
+                }
+            } 
         }
 
         return closestBox;

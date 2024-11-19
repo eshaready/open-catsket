@@ -7,6 +7,7 @@ public class DropABox : UsesButtonOrSwitch
     GameObject box;
     public bool onlySpawnOnBoxDeath = true;
     bool canSpawnBox;
+    bool boxDestroyed;
 
     public GameObject boxToSpawnPrefab;
 
@@ -29,11 +30,16 @@ public class DropABox : UsesButtonOrSwitch
         }
     }
 
+    private void Update()
+    {
+        boxDestroyed = box.GetComponent<BoxDestroyer>().destroyed;
+    }
+
     protected override void OnButtonOrSwitchUsed(bool newState)
     {
         if (onlySpawnOnBoxDeath)
         {
-            if (box.GetComponent<BoxDestroyer>().destroyed && !canSpawnBox)
+            if (boxDestroyed && !canSpawnBox)
             {
                 canSpawnBox = true;
             }
@@ -50,6 +56,7 @@ public class DropABox : UsesButtonOrSwitch
             if (onlySpawnOnBoxDeath)
             {
                 canSpawnBox = false;
+                boxDestroyed = false;
             }
         }
     }
