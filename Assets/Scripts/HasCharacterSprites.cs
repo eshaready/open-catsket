@@ -5,10 +5,6 @@ using UnityEngine;
 public class HasCharacterSprites : MonoBehaviour
 {
     SpriteRenderer sr;
-    public Color color;
-
-    public Color color_alive;
-    public Color color_ghost;
 
     public Sprite[] ghostSpritesRight;
     public Sprite[] ghostSpritesLeft;
@@ -127,13 +123,15 @@ public class HasCharacterSprites : MonoBehaviour
     public void updateCharacterSpriteBasedOnState(HasSuperStates.SuperState _state)
     {
         state = _state;
-        float ghostFloat = 0.08f;
+        float ghostFloat = 0.1f;
         if (state == HasSuperStates.SuperState.GHOST)
         {
             transform.localPosition = new Vector3(0, ghostFloat, 0);
+            sr.color = new Color(1, 1, 1, 0.5f);
         } else
         {
             transform.localPosition = new Vector3(0, 0, 0);
+            sr.color = new Color(1, 1, 1, 1.0f);
         }
     }
 
@@ -154,19 +152,4 @@ public class HasCharacterSprites : MonoBehaviour
         Debug.Log("Cat has landed");
         isJumping = false;
     }
-
-    //private void updateCharacterColorBasedOnState(HasSuperStates.SuperState state)
-    //{
-    //    switch (state)
-    //    {
-    //        case HasSuperStates.SuperState.GHOST:
-    //            color = color_ghost;
-    //            break;
-    //        case HasSuperStates.SuperState.ALIVE:
-    //        default:
-    //            color = color_alive;
-    //            break;
-    //    }
-    //    sr.color = color;
-    //}
 }

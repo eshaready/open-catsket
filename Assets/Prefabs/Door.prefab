@@ -97,12 +97,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2490ef61b65b84ad09fa0524536692d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  unlockedDoorSprite: {fileID: 1494612271, guid: 149426c3a8af24ca98fecbb548a71e6f, type: 3}
-  lockedDoorSprite: {fileID: 33722329, guid: 149426c3a8af24ca98fecbb548a71e6f, type: 3}
+  unlockedDoorSprite: {fileID: 640438830, guid: 9fedc2a7bc4564f9ea8786b8505d347a, type: 3}
+  lockedDoorSprite: {fileID: 338736393, guid: 9fedc2a7bc4564f9ea8786b8505d347a, type: 3}
   openingDoorSprites:
-  - {fileID: -2000203497, guid: 149426c3a8af24ca98fecbb548a71e6f, type: 3}
-  - {fileID: 566823352, guid: 149426c3a8af24ca98fecbb548a71e6f, type: 3}
-  - {fileID: -5238332, guid: 149426c3a8af24ca98fecbb548a71e6f, type: 3}
+  - {fileID: -1269706534, guid: 9fedc2a7bc4564f9ea8786b8505d347a, type: 3}
+  - {fileID: -182191252, guid: 9fedc2a7bc4564f9ea8786b8505d347a, type: 3}
+  - {fileID: -1389664403, guid: 9fedc2a7bc4564f9ea8786b8505d347a, type: 3}
 --- !u!1 &3997253384142544370
 GameObject:
   m_ObjectHideFlags: 0
@@ -255,7 +255,7 @@ SpriteRenderer:
   m_Size: {x: 1, y: 2}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!1001 &4599018000241117595

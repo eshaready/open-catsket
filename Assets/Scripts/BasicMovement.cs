@@ -118,7 +118,7 @@ public class BasicMovement : MonoBehaviour
     {
         if (currentState == HasSuperStates.SuperState.GHOST)
         {
-            if (Input.GetKey(KeyCode.Space))
+            if (Input.GetKey(KeyCode.Space) || Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W))
             {
                 if (rb.velocity.y <= 0f)
                 {

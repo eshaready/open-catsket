@@ -25,7 +25,9 @@ public class Collector : MonoBehaviour
 
             EventBus.Publish<KeyEvent>(new KeyEvent());
             keyCollected = true;
-            Destroy(other.gameObject);
+            other.transform.position = new Vector3(transform.position.x, transform.position.y + 0.5f, transform.position.z);
+            other.GetComponent<BoxCollider>().enabled = false;
+            other.transform.parent = transform;
         }
     }
 }

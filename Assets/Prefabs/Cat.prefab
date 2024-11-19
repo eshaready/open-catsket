@@ -97,19 +97,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1dfb765b04949456ab5975a1c583458e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  color: {r: 1, g: 1, b: 1, a: 1}
-  color_alive: {r: 0.4509804, g: 0.29411766, b: 0.21176471, a: 1}
-  color_ghost: {r: 1, g: 1, b: 1, a: 1}
   ghostSpritesRight:
-  - {fileID: -614558017, guid: 7944105b53384486a969b2ef6623a5bb, type: 3}
-  - {fileID: 1195391577, guid: 7944105b53384486a969b2ef6623a5bb, type: 3}
-  - {fileID: 1376738496, guid: 7944105b53384486a969b2ef6623a5bb, type: 3}
-  - {fileID: 1555015885, guid: 7944105b53384486a969b2ef6623a5bb, type: 3}
+  - {fileID: 1930299840, guid: 97dacc09029284d0faea17e6a114158e, type: 3}
+  - {fileID: 2090920247, guid: 97dacc09029284d0faea17e6a114158e, type: 3}
+  - {fileID: -1787820252, guid: 97dacc09029284d0faea17e6a114158e, type: 3}
+  - {fileID: 1728812472, guid: 97dacc09029284d0faea17e6a114158e, type: 3}
   ghostSpritesLeft:
-  - {fileID: 1025219812, guid: 7944105b53384486a969b2ef6623a5bb, type: 3}
-  - {fileID: 678259330, guid: 7944105b53384486a969b2ef6623a5bb, type: 3}
-  - {fileID: -527675122, guid: 7944105b53384486a969b2ef6623a5bb, type: 3}
-  - {fileID: -1152222333, guid: 7944105b53384486a969b2ef6623a5bb, type: 3}
+  - {fileID: -413695827, guid: 97dacc09029284d0faea17e6a114158e, type: 3}
+  - {fileID: 423280480, guid: 97dacc09029284d0faea17e6a114158e, type: 3}
+  - {fileID: -962515791, guid: 97dacc09029284d0faea17e6a114158e, type: 3}
+  - {fileID: -754673711, guid: 97dacc09029284d0faea17e6a114158e, type: 3}
   aliveSpritesRight:
   - {fileID: -804443084, guid: 57722e4ef250fa14f9821c35b5140567, type: 3}
   - {fileID: -1730527113, guid: 57722e4ef250fa14f9821c35b5140567, type: 3}
@@ -432,6 +429,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eccd27a7e84c1403088326d5f75d1931, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  farThreshold: 0.75
 --- !u!114 &5753875530756544941
 MonoBehaviour:
   m_ObjectHideFlags: 0
