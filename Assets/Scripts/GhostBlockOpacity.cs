@@ -41,15 +41,16 @@ public class GhostBlockOpacity : MonoBehaviour
         float opacityLevel = 1;
         bool rising = false;
         bool firstLoop = true;
-        float a = -1.5f;
-        float b = targetTime;
-        float opacityAdjust = 1.5f;
-        float opacityAdd = .333333f;
+        float opacityAdjust = 1.25f;
+        float opacityAdd = .2f;
+        float opacityPower = 2;
         float y = 0;
         while (true)
         {
             elapsedTime += Time.deltaTime;
-            
+            float a = -targetTime;
+            float b = targetTime;
+
             if (alive)
             {
                 elapsedTime = -Mathf.Abs(elapsedTime);
@@ -61,7 +62,7 @@ public class GhostBlockOpacity : MonoBehaviour
                 denominator_h = a * b - denominator_h;
                 denominator_h = Mathf.Pow(b - a, 2) * denominator_h;
                 float y_h = 4 * numerator_h / denominator_h;
-                y_h = Mathf.Pow(y_h, 2);
+                y_h = Mathf.Pow(y_h, opacityPower);
                 y_h /= opacityAdjust;
                 y_h += opacityAdd;
 
@@ -80,7 +81,7 @@ public class GhostBlockOpacity : MonoBehaviour
             denominator = a * b - denominator;
             denominator = Mathf.Pow(b - a, 2) * denominator;
             y = 4 * numerator / denominator;
-            y = Mathf.Pow(y, 2);
+            y = Mathf.Pow(y, opacityPower);
             y /= opacityAdjust;
             y += opacityAdd;
             opacityLevel = y;
@@ -88,7 +89,7 @@ public class GhostBlockOpacity : MonoBehaviour
             {
                 if (elapsedTime < .1f && rising)
                 {
-                    opacityLevel = .666666f;
+                    opacityLevel = .5f;
                 }
                 else if (rising)
                 {
@@ -98,12 +99,14 @@ public class GhostBlockOpacity : MonoBehaviour
             }
             if (elapsedTime > targetTime)
             {
-                elapsedTime = -1.5f;
                 if (firstLoop)
                 {
                     firstLoop = false;
-                    opacityAdjust = 3;
+                    opacityAdjust = 3.3333f;
+                    opacityPower = 6;
+                    targetTime = 2.5f;
                 }
+                elapsedTime = -targetTime;
                 rising = true;
             }
             myColor.a = opacityLevel;
