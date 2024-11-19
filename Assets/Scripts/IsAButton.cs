@@ -30,7 +30,10 @@ public class IsAButton : MonoBehaviour
     {
         if (other.gameObject.GetComponent<PressesButton>() != null)
         {
-            isPressed = false;
+            if (other.gameObject.GetComponent<PressesButton>().enabled)
+            {
+                isPressed = false;
+            }
         }
     }
 
@@ -38,11 +41,14 @@ public class IsAButton : MonoBehaviour
     {
         if (other.gameObject.GetComponent<PressesButton>() != null)
         {
-            if (!isPressed)
+            if (other.gameObject.GetComponent<PressesButton>().enabled)
             {
-                EventBus.Publish<ButtonEnterEvent>(new ButtonEnterEvent());
+                if (!isPressed)
+                {
+                    EventBus.Publish<ButtonEnterEvent>(new ButtonEnterEvent());
+                }
+                isPressed = true;
             }
-            isPressed = true;
         }
     }
 
