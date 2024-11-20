@@ -29,6 +29,8 @@ public class TrueDeadEvent { }
 public class KeyEvent { }
 public class ButtonEnterEvent { }
 
+public class DoneFadingEvent { }
+
 public class TutorialTriggerEvent
 {
     public string tutorial_text;

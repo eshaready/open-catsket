@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class FollowPlayer : MonoBehaviour
 {
@@ -27,8 +28,12 @@ public class FollowPlayer : MonoBehaviour
 
     private Vector3 freeCamStartPosition;
 
+    private bool isDoneFading = false;
+
     void Start()
     {
+
+        EventBus.Subscribe<DoneFadingEvent>(DoneFading);
         player = GameObject.FindWithTag("Player");
         cat = GameObject.Find("Cat");
 
@@ -66,6 +71,12 @@ public class FollowPlayer : MonoBehaviour
         this.transform.position = playerPosition;
         dontMove = false;
 
+       // move to door then follow player has been moved to make sure it only occurs AFTER the fade is done
+    }
+
+    void DoneFading(DoneFadingEvent e)
+    {
+        isDoneFading = true;
         if (useDoorTransition)
         {
             useDoorTransition = false;
