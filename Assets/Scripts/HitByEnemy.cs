@@ -43,7 +43,7 @@ public class HitByEnemy : MonoBehaviour
     IEnumerator DamageAnimation()
     {
         sr.color = Color.red;
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(0.7f);
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }

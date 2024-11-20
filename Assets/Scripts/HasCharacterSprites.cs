@@ -16,8 +16,14 @@ public class HasCharacterSprites : MonoBehaviour
     public Sprite[] aliveIdleSpritesRight;
     public Sprite[] aliveIdleSpritesLeft;
 
+    public Sprite[] aliveDeathSpritesRight;
+    public Sprite[] aliveDeathSpritesLeft;
+    public Sprite[] ghostDeathSpritesRight;
+    public Sprite[] ghostDeathSpritesLeft;
+
     bool lastFacingRight;
     bool isJumping = false;
+    bool isDead;
 
     Sprite[] currentSprites;
 
@@ -33,38 +39,64 @@ public class HasCharacterSprites : MonoBehaviour
         rb = transform.parent.GetComponent<Rigidbody>();
         //EventBus.Subscribe<JumpEvent>(JumpSprite);
         //EventBus.Subscribe<GroundedEvent>(GroundedSprite);
+        EventBus.Subscribe<TrueDeadEvent>(DeadSprite);
         currentSprites = aliveSpritesRight;
         lastFacingRight = true;
+        isDead = false;
         StartCoroutine(Animate());
     }
 
     // Update is called once per frame
     void Update()
     {
-      
-        
         if (state == HasSuperStates.SuperState.ALIVE)
         {
-            
                 if (rb.velocity.x > 0.1)
                 {
-                    currentSprites = aliveSpritesRight;
+                    if (!isDead)
+                    {
+                        currentSprites = aliveSpritesRight;
+                    } else
+                    {
+                        currentSprites = aliveDeathSpritesRight;
+                    }
                     lastFacingRight = true;
                 }
                 else if (rb.velocity.x < -0.1)
                 {
-                    currentSprites = aliveSpritesLeft;
+                    if (!isDead)
+                    {
+                        currentSprites = aliveSpritesLeft;
+                    }
+                    else
+                    {
+                        currentSprites = aliveDeathSpritesLeft;
+                    }
                     lastFacingRight = false;
                 }
                 else
                 {
                     if (lastFacingRight)
                     {
-                        currentSprites = aliveIdleSpritesRight;
+                        if (!isDead)
+                        {
+                            currentSprites = aliveIdleSpritesRight;
+                        }
+                        else
+                        {
+                            currentSprites = aliveDeathSpritesRight;
+                        }
                     }
                     else
                     {
-                        currentSprites = aliveIdleSpritesLeft;
+                        if (!isDead)
+                        {
+                            currentSprites = aliveIdleSpritesLeft;
+                        }
+                        else
+                        {
+                            currentSprites = aliveDeathSpritesLeft;
+                        }
                     }
                 }
             
@@ -73,23 +105,51 @@ public class HasCharacterSprites : MonoBehaviour
         {
             if (rb.velocity.x > 0.1)
             {
-                currentSprites = ghostSpritesRight;
+                if (!isDead)
+                {
+                    currentSprites = ghostSpritesRight;
+                }
+                else
+                {
+                    currentSprites = ghostDeathSpritesRight;
+                }
                 lastFacingRight = true;
             }
             else if (rb.velocity.x < -0.1)
             {
-                currentSprites = ghostSpritesLeft;
+                if (!isDead)
+                {
+                    currentSprites = ghostSpritesLeft;
+                }
+                else
+                {
+                    currentSprites = ghostDeathSpritesLeft;
+                }
                 lastFacingRight = false;
             }
             else
             {
                 if (lastFacingRight)
                 {
-                    currentSprites = ghostSpritesRight;
+                    if (!isDead)
+                    {
+                        currentSprites = ghostSpritesRight;
+                    }
+                    else
+                    {
+                        currentSprites = ghostDeathSpritesRight;
+                    }
                 }
                 else
                 {
-                    currentSprites = ghostSpritesLeft;
+                    if (!isDead)
+                    {
+                        currentSprites = ghostSpritesLeft;
+                    }
+                    else
+                    {
+                        currentSprites = ghostDeathSpritesLeft;
+                    }
                 }
             }
         }
@@ -102,7 +162,7 @@ public class HasCharacterSprites : MonoBehaviour
         while (true)
         {
             
-                if (currentSprites == aliveSpritesLeft || currentSprites == aliveSpritesRight)
+                if (currentSprites == aliveSpritesLeft || currentSprites == aliveSpritesRight || isDead)
                 {
                     // faster animation for running
                     animDelay = 0.1f;
@@ -115,9 +175,6 @@ public class HasCharacterSprites : MonoBehaviour
                 sr.sprite = currentSprites[index];
                 yield return new WaitForSeconds(animDelay);
             }
-           
-            
-        
     }
 
     public void updateCharacterSpriteBasedOnState(HasSuperStates.SuperState _state)
@@ -151,5 +208,10 @@ public class HasCharacterSprites : MonoBehaviour
     {
         Debug.Log("Cat has landed");
         isJumping = false;
+    }
+
+    void DeadSprite(TrueDeadEvent e)
+    {
+        isDead = true;
     }
 }

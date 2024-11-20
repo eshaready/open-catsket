@@ -147,6 +147,50 @@ MonoBehaviour:
   - {fileID: 1553847104, guid: 918ab6e1078b0432881372b5b60f2277, type: 3}
   - {fileID: -1390930936, guid: 918ab6e1078b0432881372b5b60f2277, type: 3}
   - {fileID: -100846238, guid: 918ab6e1078b0432881372b5b60f2277, type: 3}
+  aliveDeathSpritesRight:
+  - {fileID: -1530945673, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  - {fileID: -1530945673, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  - {fileID: -1530945673, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  - {fileID: -1530945673, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  - {fileID: -1530945673, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  - {fileID: -1530945673, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  - {fileID: -1646699723, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  - {fileID: -1399098650, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  - {fileID: -2066376441, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  - {fileID: 1817506366, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  aliveDeathSpritesLeft:
+  - {fileID: 2128147233, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  - {fileID: 2128147233, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  - {fileID: 2128147233, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  - {fileID: 2128147233, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  - {fileID: 2128147233, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  - {fileID: 2128147233, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  - {fileID: -1646699723, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  - {fileID: -1399098650, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  - {fileID: -2066376441, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  - {fileID: 1817506366, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  ghostDeathSpritesRight:
+  - {fileID: -869850260, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  - {fileID: -869850260, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  - {fileID: -869850260, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  - {fileID: -869850260, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  - {fileID: -869850260, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  - {fileID: -869850260, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  - {fileID: -1646699723, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  - {fileID: -1399098650, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  - {fileID: -2066376441, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  - {fileID: 1817506366, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  ghostDeathSpritesLeft:
+  - {fileID: 820432815, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  - {fileID: 820432815, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  - {fileID: 820432815, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  - {fileID: 820432815, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  - {fileID: 820432815, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  - {fileID: 820432815, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  - {fileID: -1646699723, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  - {fileID: -1399098650, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  - {fileID: -2066376441, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
+  - {fileID: 1817506366, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
 --- !u!1 &7162634377994547556
 GameObject:
   m_ObjectHideFlags: 0
@@ -492,6 +536,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04c48fd6a9fc33943b1e842efcdd9089, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  grabbing: 0
 --- !u!114 &-3912070665247171552
 MonoBehaviour:
   m_ObjectHideFlags: 0
