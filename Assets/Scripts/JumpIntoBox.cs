@@ -334,10 +334,11 @@ public class JumpIntoBox : MonoBehaviour
         Vector2 startPosition = transform.position;
         float elapsedTime = 0.0f;
 
-        boxRb.isKinematic = true;       
+        boxRb.isKinematic = true;
 
 
         // first we jump UP above the box
+        EventBus.Publish<BeginBoxJumpEvent>(new BeginBoxJumpEvent());
         GetComponent<BasicMovement>().enabled = false;
         GetComponent<Collider>().enabled = false;
         while (elapsedTime < jumpDuration)
@@ -390,10 +391,12 @@ public class JumpIntoBox : MonoBehaviour
         if (hss.state == HasSuperStates.SuperState.ALIVE)
         {
             EventBus.Publish<AliveEvent>(new AliveEvent());
+            GetComponent<PressesButton>().enabled = true;
         }
         else
         {
             EventBus.Publish<DeadEvent>(new DeadEvent());
+            GetComponent<PressesButton>().enabled = false;
         }
         elapsedTime = 0.0f;
         while (elapsedTime < jumpDuration)

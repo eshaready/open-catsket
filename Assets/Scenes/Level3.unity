@@ -1028,10 +1028,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 727258437}
     m_Modifications:
-    - target: {fileID: 6165939271892632885, guid: 66fa9da6ec95f094cb9de2ed195148c9, type: 3}
-      propertyPath: m_Name
-      value: GhostTile (11)
-      objectReference: {fileID: 0}
     - target: {fileID: 1147775163996925134, guid: 66fa9da6ec95f094cb9de2ed195148c9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -13
@@ -1071,6 +1067,10 @@ PrefabInstance:
     - target: {fileID: 1147775163996925134, guid: 66fa9da6ec95f094cb9de2ed195148c9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6165939271892632885, guid: 66fa9da6ec95f094cb9de2ed195148c9, type: 3}
+      propertyPath: m_Name
+      value: GhostTile (11)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -23207,10 +23207,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 727258437}
     m_Modifications:
-    - target: {fileID: 6165939271892632885, guid: 66fa9da6ec95f094cb9de2ed195148c9, type: 3}
-      propertyPath: m_Name
-      value: GhostTile (10)
-      objectReference: {fileID: 0}
     - target: {fileID: 1147775163996925134, guid: 66fa9da6ec95f094cb9de2ed195148c9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -15
@@ -23250,6 +23246,10 @@ PrefabInstance:
     - target: {fileID: 1147775163996925134, guid: 66fa9da6ec95f094cb9de2ed195148c9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6165939271892632885, guid: 66fa9da6ec95f094cb9de2ed195148c9, type: 3}
+      propertyPath: m_Name
+      value: GhostTile (10)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -26432,10 +26432,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 727258437}
     m_Modifications:
-    - target: {fileID: 6165939271892632885, guid: 66fa9da6ec95f094cb9de2ed195148c9, type: 3}
-      propertyPath: m_Name
-      value: GhostTile (12)
-      objectReference: {fileID: 0}
     - target: {fileID: 1147775163996925134, guid: 66fa9da6ec95f094cb9de2ed195148c9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -14
@@ -26475,6 +26471,10 @@ PrefabInstance:
     - target: {fileID: 1147775163996925134, guid: 66fa9da6ec95f094cb9de2ed195148c9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6165939271892632885, guid: 66fa9da6ec95f094cb9de2ed195148c9, type: 3}
+      propertyPath: m_Name
+      value: GhostTile (12)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -28987,7 +28987,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3689839030247044158, guid: 2d2fed74b324b4087b4a47fecbbb2cdc, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 16.5
       objectReference: {fileID: 0}
     - target: {fileID: 3689839030247044158, guid: 2d2fed74b324b4087b4a47fecbbb2cdc, type: 3}
       propertyPath: m_LocalPosition.y
