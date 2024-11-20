@@ -8,11 +8,13 @@ public class GoalReached : MonoBehaviour
     public string nextScene;
     public bool lockedDoor;
     bool reached;
+    bool published;
 
     // Start is called before the first frame update
     void Start()
     {
         reached = false;
+        published = false;
         if (GameObject.FindWithTag("Key") != null)
         {
             lockedDoor = true;
@@ -29,7 +31,11 @@ public class GoalReached : MonoBehaviour
     {
         if (reached)
         {
-            EventBus.Publish<LevelCompleteEvent>(new LevelCompleteEvent(SceneManager.GetActiveScene().name, nextScene));
+            if (!published)
+            {
+                EventBus.Publish<LevelCompleteEvent>(new LevelCompleteEvent(SceneManager.GetActiveScene().name, nextScene));
+                published = true;
+            }
             if (Input.GetKeyDown(KeyCode.Space))
             {
                 StartCoroutine(OpenDoor());

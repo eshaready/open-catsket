@@ -118,7 +118,7 @@ public class BasicMovement : MonoBehaviour
     {
         if (currentState == HasSuperStates.SuperState.GHOST)
         {
-            if (Input.GetKey(KeyCode.Space))
+            if (Input.GetKey(KeyCode.Space) || Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W))
             {
                 if (rb.velocity.y <= 0f)
                 {
@@ -221,8 +221,8 @@ public class BasicMovement : MonoBehaviour
         {
             // alive cat can jump if on ghost-passable ground. it treats it the same as standard ground while alive, essentially.
 
-            if (hit.collider.transform.CompareTag("Ground") || hit.collider.transform.CompareTag("Box") ||
-                (hit.collider.transform.CompareTag("GhostGround") && currentState == HasSuperStates.SuperState.ALIVE))
+            if (hit.collider.transform.CompareTag("Ground") || ((hit.collider.transform.CompareTag("GhostGround") ||
+                hit.collider.transform.CompareTag("Box")) && currentState == HasSuperStates.SuperState.ALIVE))
             {
                 if (!on_ground)
                 {

@@ -51,12 +51,12 @@ public class SettingsButton : MonoBehaviour
     private void setMusicVol()
     {
 
-        GameObject mmg = GameObject.Find("MusicManager");
-        AudioSource acl = mmg.GetComponent<AudioSource>();
-        if (mmg != null)
-        {
+        //GameObject mmg = GameObject.Find("MusicManager");
+        //AudioSource acl = mmg.GetComponent<AudioSource>();
+        //if (mmg != null)
+        //{
             //acl.volume = GlobalStats.toggleMusic ? 0.333f : 0f;
-        }
+        //}
     }
 
     public void interact()

@@ -85,7 +85,7 @@ public class SoundManager : MonoBehaviour
     {
         soundDictionary = new Dictionary<SoundType, AudioClip[]>();
         audioSource = gameObject.AddComponent<AudioSource>();
-        audioSource.volume = 0.9f;
+        audioSource.volume = 0.75f;
 
         chorusFilter = gameObject.AddComponent<AudioChorusFilter>();
         chorusFilter.depth = 0.1f;

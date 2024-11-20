@@ -32,13 +32,16 @@ public class BoxDestroyer : MonoBehaviour
     {
         if (collision.transform.CompareTag("Enemy") && !destroyed)
         {
-            DestroyBox();
+            StartCoroutine(DestroyBox());
         }
     }
 
-    void DestroyBox()
+    IEnumerator DestroyBox()
     {
         Debug.Log("Box destroyed!");
         destroyed = true;
+        yield return new WaitForSeconds(0.5f);
+        // there should be like an animation here eventually lol
+        Destroy(gameObject);
     }
 }

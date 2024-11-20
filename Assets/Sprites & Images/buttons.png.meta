@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 0a81dbec5b07140f5803e100558725fd
+guid: f66b9c20abd92464990542e662d569dc
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 64
+  spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -72,7 +72,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -136,13 +136,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: key_0
+      name: buttons_0
       rect:
         serializedVersion: 2
-        x: 18
-        y: 22
-        width: 31
-        height: 17
+        x: 0
+        y: 0
+        width: 256
+        height: 128
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -150,20 +150,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 64e37bff35b6946deade9446d4d60340
-      internalID: 129805542
+      spriteID: a14e0e3dbb0904a7bb8334df084286e4
+      internalID: 892980886
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: key_1
+      name: buttons_1
       rect:
         serializedVersion: 2
-        x: 82
-        y: 24
-        width: 31
-        height: 17
+        x: 256
+        y: 0
+        width: 256
+        height: 128
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -171,20 +171,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e7467acf68c5b4c1c87b3e3e3376bc6d
-      internalID: 1821426127
+      spriteID: aedfe26506fd3484e8b56333a8bafb8c
+      internalID: 264183438
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: key_2
+      name: buttons_2
       rect:
         serializedVersion: 2
-        x: 146
-        y: 22
-        width: 31
-        height: 17
+        x: 512
+        y: 0
+        width: 256
+        height: 128
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -192,20 +192,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1f7118d94e50042c2aa57d8165454629
-      internalID: -1682756691
+      spriteID: 35873bdfed91e4281b2e9a1735388a61
+      internalID: -806713529
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: key_3
+      name: buttons_3
       rect:
         serializedVersion: 2
-        x: 210
-        y: 20
-        width: 31
-        height: 17
+        x: 768
+        y: 0
+        width: 256
+        height: 128
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -213,20 +213,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6f9773b61be9c4f58afd844bd543add9
-      internalID: 930531186
+      spriteID: f65640398d5984073997432ab96e9255
+      internalID: 2141050919
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: key_4
+      name: buttons_4
       rect:
         serializedVersion: 2
-        x: 274
-        y: 22
-        width: 31
-        height: 17
+        x: 1024
+        y: 0
+        width: 256
+        height: 128
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -234,8 +234,71 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 417a7971428194308b97655e7fa981f1
-      internalID: 638399951
+      spriteID: 801dd03cf378d404687449bcd7d93c02
+      internalID: 1809782132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buttons_5
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 0
+        width: 256
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19162bb4dc09a47eab776775ea9a50dd
+      internalID: -912475188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buttons_6
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 256
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ec7fe46a32824b5c954b6db8f1ecc9c
+      internalID: 1356900032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buttons_7
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 0
+        width: 256
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f240aa319eeb4fe4ac41b5f400b5037
+      internalID: 42205397
       vertices: []
       indices: 
       edges: []
@@ -251,11 +314,14 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      key_0: 129805542
-      key_1: 1821426127
-      key_2: -1682756691
-      key_3: 930531186
-      key_4: 638399951
+      buttons_0: 892980886
+      buttons_1: 264183438
+      buttons_2: -806713529
+      buttons_3: 2141050919
+      buttons_4: 1809782132
+      buttons_5: -912475188
+      buttons_6: 1356900032
+      buttons_7: 42205397
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
