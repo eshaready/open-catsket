@@ -55,11 +55,18 @@ public class GhostTrailHandler : MonoBehaviour
             {
                 sr.color = Color.white;
             }
+
+            // and add the tether distance visualizer
+            jib.getBoxTetherSettings().ShowCircle();
         }
         else
         {
             lr.enabled = false;
             sr.color = Color.white;
+            if (jib.getBoxTetherSettings() != null)
+            {
+                jib.getBoxTetherSettings().HideCircle();
+            }
         }
     }
 }
