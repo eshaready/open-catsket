@@ -17,10 +17,11 @@ public class JumpIntoBox : MonoBehaviour
     SpriteRenderer sr;
     CapsuleCollider catColl;
 
-    List<GameObject> nearbyBoxes; 
+    List<GameObject> nearbyBoxes;
     // nearbyBoxes logs all the boxes near to avoid the issue of 2+ being so close together that ontriggerenter/exit doesn't work properly
     // this leads to the player's parent or nearestbox not being accurate and shifting puts you in the wrong place
 
+    int direction = 0; // 1 is up 2 is left 3 is right 4 is up 2 units
 
     // Start is called before the first frame update
     void Start()
@@ -35,8 +36,18 @@ public class JumpIntoBox : MonoBehaviour
         sr = transform.GetChild(0).GetComponent<SpriteRenderer>();
         catColl = GetComponent<CapsuleCollider>();
         nearbyBoxes = new List<GameObject>();
+
+        EventBus.Subscribe<TrueDeadEvent>(Damage);
     }
 
+
+    void Damage(TrueDeadEvent e)
+    {
+        if (hss.getSuperState() == HasSuperStates.SuperState.GHOST)
+        {
+            StartCoroutine(TravelToParent(direction));
+        }
+    }
     public Vector3 getCurrentBoxPos()
     {
         if (parentBox != null)
@@ -80,7 +91,6 @@ public class JumpIntoBox : MonoBehaviour
         {
             Debug.Log("Near box state is: " + catNearBox);
         }
-        int direction = 0; // 1 is up 2 is left 3 is right 4 is up 2 units
 
         for (int i = nearbyBoxes.Count - 1; i >= 0; i--)
         {
@@ -283,7 +293,7 @@ public class JumpIntoBox : MonoBehaviour
         }
     }
 
-    IEnumerator TravelToParent(int direction)
+    public IEnumerator TravelToParent(int direction)
     {
         float returnDuration = 1f;
         Vector2 targetLocation = parentBox.transform.position;

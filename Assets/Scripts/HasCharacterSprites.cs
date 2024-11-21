@@ -24,6 +24,7 @@ public class HasCharacterSprites : MonoBehaviour
     bool lastFacingRight;
     bool isJumping = false;
     bool isDead;
+    bool ghostDead = false;
 
     Sprite[] currentSprites;
 
@@ -51,54 +52,59 @@ public class HasCharacterSprites : MonoBehaviour
     {
         if (state == HasSuperStates.SuperState.ALIVE)
         {
-                if (rb.velocity.x > 0.1)
+            if (ghostDead)
+            {
+                ghostDead = false;
+                isDead = false;
+            }
+            if (rb.velocity.x > 0.1)
+            {
+                if (!isDead)
+                {
+                    currentSprites = aliveSpritesRight;
+                } else
+                {
+                    currentSprites = aliveDeathSpritesRight;
+                }
+                lastFacingRight = true;
+            }
+            else if (rb.velocity.x < -0.1)
+            {
+                if (!isDead)
+                {
+                    currentSprites = aliveSpritesLeft;
+                }
+                else
+                {
+                    currentSprites = aliveDeathSpritesLeft;
+                }
+                lastFacingRight = false;
+            }
+            else
+            {
+                if (lastFacingRight)
                 {
                     if (!isDead)
                     {
-                        currentSprites = aliveSpritesRight;
-                    } else
+                        currentSprites = aliveIdleSpritesRight;
+                    }
+                    else
                     {
                         currentSprites = aliveDeathSpritesRight;
                     }
-                    lastFacingRight = true;
                 }
-                else if (rb.velocity.x < -0.1)
+                else
                 {
                     if (!isDead)
                     {
-                        currentSprites = aliveSpritesLeft;
+                        currentSprites = aliveIdleSpritesLeft;
                     }
                     else
                     {
                         currentSprites = aliveDeathSpritesLeft;
                     }
-                    lastFacingRight = false;
                 }
-                else
-                {
-                    if (lastFacingRight)
-                    {
-                        if (!isDead)
-                        {
-                            currentSprites = aliveIdleSpritesRight;
-                        }
-                        else
-                        {
-                            currentSprites = aliveDeathSpritesRight;
-                        }
-                    }
-                    else
-                    {
-                        if (!isDead)
-                        {
-                            currentSprites = aliveIdleSpritesLeft;
-                        }
-                        else
-                        {
-                            currentSprites = aliveDeathSpritesLeft;
-                        }
-                    }
-                }
+            }
             
         }
         else
@@ -161,20 +167,26 @@ public class HasCharacterSprites : MonoBehaviour
         int index = 0;
         while (true)
         {
-            
-                if (currentSprites == aliveSpritesLeft || currentSprites == aliveSpritesRight || isDead)
-                {
-                    // faster animation for running
-                    animDelay = 0.1f;
-                }
-                else
-                {
-                    animDelay = 0.2f;
-                }
-                index = (index + 1) % currentSprites.Length;
-                sr.sprite = currentSprites[index];
-                yield return new WaitForSeconds(animDelay);
+            if (currentSprites == aliveSpritesLeft || currentSprites == aliveSpritesRight || isDead)
+            {
+                // faster animation for running
+                animDelay = 0.1f;
             }
+            else
+            {
+                animDelay = 0.2f;
+            }
+            index = (index + 1) % currentSprites.Length;
+            if (isDead && state == HasSuperStates.SuperState.GHOST)
+            {
+                animDelay = 0.0f;
+                if (index == 5) {
+                    index = 0;
+                }
+            }
+            sr.sprite = currentSprites[index];
+            yield return new WaitForSeconds(animDelay);
+        }
     }
 
     public void updateCharacterSpriteBasedOnState(HasSuperStates.SuperState _state)
@@ -213,5 +225,9 @@ public class HasCharacterSprites : MonoBehaviour
     void DeadSprite(TrueDeadEvent e)
     {
         isDead = true;
+        if (state != HasSuperStates.SuperState.GHOST)
+        {
+            ghostDead = true;
+        }
     }
 }
