@@ -52,13 +52,19 @@ public class JumpIntoBox : MonoBehaviour
     {
         if (parentBox == null)
         {
-            if (nearestBox.transform.parent.GetComponent<TetherSettings>())
+            if (nearestBox != null)
             {
-                return nearestBox.transform.parent.GetComponent<TetherSettings>();
-            }
-            else
+                if (nearestBox.transform.parent.GetComponent<TetherSettings>())
+                {
+                    return nearestBox.transform.parent.GetComponent<TetherSettings>();
+                }
+                else
+                {
+                    return nearestBox.GetComponent<TetherSettings>();
+                }
+            } else
             {
-                return nearestBox.GetComponent<TetherSettings>();
+                return null;
             }
         } else
         {

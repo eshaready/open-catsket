@@ -7,6 +7,8 @@ public class BoxDestroyer : MonoBehaviour
     public bool destroyed;
     public Vector3 startPos;
 
+    public Sprite[] boxDeathSprites;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -24,7 +26,8 @@ public class BoxDestroyer : MonoBehaviour
     {
         if (other.transform.CompareTag("Enemy") && !destroyed)
         {
-            DestroyBox();
+            destroyed = true;
+            StartCoroutine(DestroyBox());
         }
     }
 
@@ -32,6 +35,7 @@ public class BoxDestroyer : MonoBehaviour
     {
         if (collision.transform.CompareTag("Enemy") && !destroyed)
         {
+            destroyed = true;
             StartCoroutine(DestroyBox());
         }
     }
@@ -40,8 +44,22 @@ public class BoxDestroyer : MonoBehaviour
     {
         Debug.Log("Box destroyed!");
         destroyed = true;
-        yield return new WaitForSeconds(0.5f);
-        // there should be like an animation here eventually lol
+        SpriteRenderer[] childSpriteRenderers = GetComponentsInChildren<SpriteRenderer>();
+
+        for (int i = 0; i < childSpriteRenderers.Length; i++)
+        {
+            childSpriteRenderers[i].enabled = false;
+        }
+
+        SpriteRenderer sr = gameObject.AddComponent<SpriteRenderer>();
+        sr.sortingLayerName = "Foreground";
+
+        for (int i = 0; i < boxDeathSprites.Length; i++)
+        {
+            sr.sprite = boxDeathSprites[i];
+            yield return new WaitForSeconds(0.1f);
+        }
+
         Destroy(gameObject);
     }
 }

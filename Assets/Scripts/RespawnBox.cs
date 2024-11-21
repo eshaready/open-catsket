@@ -5,7 +5,6 @@ using UnityEngine;
 public class RespawnBox : MonoBehaviour
 {
     GameObject box;
-    bool canSpawnBox;
     bool spawningBox;
     bool boxDestroyed;
 
@@ -20,7 +19,7 @@ public class RespawnBox : MonoBehaviour
             if (child.tag == "Box")
             {
                 box = child.gameObject;
-                canSpawnBox = false;
+                boxDestroyed = false;
             }
         }
     }
@@ -28,24 +27,31 @@ public class RespawnBox : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        boxDestroyed = box.GetComponent<BoxDestroyer>().destroyed;
-        if (boxDestroyed && !canSpawnBox & !spawningBox)
+        if (box != null && box.GetComponent<BoxDestroyer>() != null)
         {
-            canSpawnBox = true;
-            SpawnNewBox();
+            boxDestroyed = box.GetComponent<BoxDestroyer>().destroyed;
+        } else
+        {
+            boxDestroyed = true;
+            box = null;
+        }
+
+        if (boxDestroyed && !spawningBox)
+        {
+            StartCoroutine(SpawnNewBoxCoroutine());
         }
     }
 
-    void SpawnNewBox()
+    IEnumerator SpawnNewBoxCoroutine()
     {
-        Debug.Log("Spawning new box...");
         spawningBox = true;
+        Debug.Log("Spawning new box...");
         GameObject spawnedBox = Instantiate(boxToSpawnPrefab, transform, false);
         boxDestroyed = false;
         box = spawnedBox;
         box.transform.localPosition = new Vector3(0, -1, 0);
         box.transform.localEulerAngles = new Vector3(0, 0, -transform.eulerAngles.z);
-        canSpawnBox = false;
+        yield return new WaitForSeconds(0.1f);
         spawningBox = false;
     }
 }
