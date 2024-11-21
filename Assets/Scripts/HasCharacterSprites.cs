@@ -57,6 +57,7 @@ public class HasCharacterSprites : MonoBehaviour
                 ghostDead = false;
                 isDead = false;
             }
+
             if (rb.velocity.x > 0.1)
             {
                 if (!isDead)
@@ -225,7 +226,7 @@ public class HasCharacterSprites : MonoBehaviour
     void DeadSprite(TrueDeadEvent e)
     {
         isDead = true;
-        if (state != HasSuperStates.SuperState.GHOST)
+        if (state == HasSuperStates.SuperState.GHOST)
         {
             ghostDead = true;
         }
