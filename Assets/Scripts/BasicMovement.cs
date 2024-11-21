@@ -220,7 +220,7 @@ public class BasicMovement : MonoBehaviour
         if (hit.collider != null)
         {
             // alive cat can jump if on ghost-passable ground. it treats it the same as standard ground while alive, essentially.
-
+            //Debug.Log("Is it grounded? It's hitting a " + hit.collider.tag);
             if (hit.collider.transform.CompareTag("Ground") || ((hit.collider.transform.CompareTag("GhostGround") ||
                 hit.collider.transform.CompareTag("Box")) && currentState == HasSuperStates.SuperState.ALIVE))
             {
