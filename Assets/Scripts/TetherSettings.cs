@@ -31,6 +31,13 @@ public class TetherSettings : MonoBehaviour
     void Update()
     {
         pos = transform.position;
+        if (GameObject.FindWithTag("Player").GetComponent<JumpIntoBox>().getBoxTetherSettings() != null)
+        {
+            if (GameObject.FindWithTag("Player").GetComponent<JumpIntoBox>().getBoxTetherSettings().pos != transform.position)
+            {
+                HideCircle();
+            }
+        }
     }
 
     void OnDrawGizmosSelected()
