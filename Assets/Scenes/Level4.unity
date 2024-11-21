@@ -15747,6 +15747,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Canvas (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 2506763302409533147, guid: 6d4649a0ddc04604fab7f533186daaa1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2893919700525891346, guid: 6d4649a0ddc04604fab7f533186daaa1, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -27994,6 +27998,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 5435947935471957623, guid: d955c9fc462a343febcc7330acf7a05c, type: 3}
+      propertyPath: m_Name
+      value: BoxRespawner
+      objectReference: {fileID: 0}
     - target: {fileID: 5882289447167541255, guid: d955c9fc462a343febcc7330acf7a05c, type: 3}
       propertyPath: m_LocalPosition.y
       value: -4
@@ -28057,10 +28065,6 @@ PrefabInstance:
     - target: {fileID: 9131755552009107275, guid: d955c9fc462a343febcc7330acf7a05c, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5435947935471957623, guid: d955c9fc462a343febcc7330acf7a05c, type: 3}
-      propertyPath: m_Name
-      value: BoxRespawner
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -48645,6 +48649,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 5435947935471957623, guid: d955c9fc462a343febcc7330acf7a05c, type: 3}
+      propertyPath: m_Name
+      value: BoxRespawner (2)
+      objectReference: {fileID: 0}
     - target: {fileID: 5882289447167541255, guid: d955c9fc462a343febcc7330acf7a05c, type: 3}
       propertyPath: m_LocalPosition.y
       value: -5
@@ -48704,10 +48712,6 @@ PrefabInstance:
     - target: {fileID: 9131755552009107275, guid: d955c9fc462a343febcc7330acf7a05c, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5435947935471957623, guid: d955c9fc462a343febcc7330acf7a05c, type: 3}
-      propertyPath: m_Name
-      value: BoxRespawner (2)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -81165,6 +81169,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 5435947935471957623, guid: d955c9fc462a343febcc7330acf7a05c, type: 3}
+      propertyPath: m_Name
+      value: BoxRespawner (3)
+      objectReference: {fileID: 0}
     - target: {fileID: 5882289447167541255, guid: d955c9fc462a343febcc7330acf7a05c, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2
@@ -81228,10 +81236,6 @@ PrefabInstance:
     - target: {fileID: 9131755552009107275, guid: d955c9fc462a343febcc7330acf7a05c, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5435947935471957623, guid: d955c9fc462a343febcc7330acf7a05c, type: 3}
-      propertyPath: m_Name
-      value: BoxRespawner (3)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
