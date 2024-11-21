@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6614128656062451956}
   m_Layer: 0
   m_Name: stool
-  m_TagString: GhostGround
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
