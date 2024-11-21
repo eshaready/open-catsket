@@ -5,17 +5,28 @@ using UnityEngine.SceneManagement;
 
 public class HitByEnemy : MonoBehaviour
 {
+    bool alive = true;
     SpriteRenderer sr;
     // Start is called before the first frame update
     void Start()
     {
         sr = transform.GetChild(0).GetComponent<SpriteRenderer>();
+        EventBus.Subscribe<AliveEvent>(FlipAlive);
+        EventBus.Subscribe<DeadEvent>(FlipDead);
+        if (sr == null)
+        {
+            Debug.Log("Opacity cannot change without a sprite renderer");
+        }
     }
 
-    // Update is called once per frame
-    void Update()
+    void FlipAlive(AliveEvent e)
     {
-        
+        alive = true;
+    }
+
+    void FlipDead(DeadEvent e)
+    {
+        alive = false;
     }
 
     private void OnTriggerEnter(Collider other)
@@ -44,6 +55,9 @@ public class HitByEnemy : MonoBehaviour
     {
         sr.color = Color.red;
         yield return new WaitForSeconds(0.7f);
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        if (alive)
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
     }
 }
