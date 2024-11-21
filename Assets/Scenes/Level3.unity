@@ -5510,7 +5510,7 @@ Transform:
   m_GameObject: {fileID: 197119276}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 38, y: 0, z: -5}
+  m_LocalPosition: {x: 38.25, y: 0, z: -5}
   m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -32813,6 +32813,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 6110154424176748244, guid: 908dc511ae2d04003b8d8da28b25fd4f, type: 3}
+      propertyPath: tetherRadius
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 5435947935471957623, guid: d955c9fc462a343febcc7330acf7a05c, type: 3}
+      propertyPath: m_Name
+      value: BoxRespawner
+      objectReference: {fileID: 0}
     - target: {fileID: 8633800083244295651, guid: d955c9fc462a343febcc7330acf7a05c, type: 3}
       propertyPath: m_LocalPosition.y
       value: -1
@@ -32872,14 +32880,6 @@ PrefabInstance:
     - target: {fileID: 9131755552009107275, guid: d955c9fc462a343febcc7330acf7a05c, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6110154424176748244, guid: 908dc511ae2d04003b8d8da28b25fd4f, type: 3}
-      propertyPath: tetherRadius
-      value: 12
-      objectReference: {fileID: 0}
-    - target: {fileID: 5435947935471957623, guid: d955c9fc462a343febcc7330acf7a05c, type: 3}
-      propertyPath: m_Name
-      value: BoxRespawner
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -59391,6 +59391,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 5435947935471957623, guid: d955c9fc462a343febcc7330acf7a05c, type: 3}
+      propertyPath: m_Name
+      value: BoxRespawner (1)
+      objectReference: {fileID: 0}
     - target: {fileID: 8633800083244295651, guid: d955c9fc462a343febcc7330acf7a05c, type: 3}
       propertyPath: m_LocalPosition.y
       value: -1
@@ -59450,10 +59454,6 @@ PrefabInstance:
     - target: {fileID: 9131755552009107275, guid: d955c9fc462a343febcc7330acf7a05c, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5435947935471957623, guid: d955c9fc462a343febcc7330acf7a05c, type: 3}
-      propertyPath: m_Name
-      value: BoxRespawner (1)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -67355,6 +67355,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 6110154424176748244, guid: 908dc511ae2d04003b8d8da28b25fd4f, type: 3}
+      propertyPath: tetherRadius
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 5435947935471957623, guid: d955c9fc462a343febcc7330acf7a05c, type: 3}
+      propertyPath: m_Name
+      value: BoxRespawner (2)
+      objectReference: {fileID: 0}
     - target: {fileID: 8633800083244295651, guid: d955c9fc462a343febcc7330acf7a05c, type: 3}
       propertyPath: m_LocalPosition.y
       value: 1
@@ -67414,14 +67422,6 @@ PrefabInstance:
     - target: {fileID: 9131755552009107275, guid: d955c9fc462a343febcc7330acf7a05c, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6110154424176748244, guid: 908dc511ae2d04003b8d8da28b25fd4f, type: 3}
-      propertyPath: tetherRadius
-      value: 12
-      objectReference: {fileID: 0}
-    - target: {fileID: 5435947935471957623, guid: d955c9fc462a343febcc7330acf7a05c, type: 3}
-      propertyPath: m_Name
-      value: BoxRespawner (2)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
