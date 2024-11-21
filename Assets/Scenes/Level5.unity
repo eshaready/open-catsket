@@ -10812,6 +10812,10 @@ PrefabInstance:
       propertyPath: tetherRadius
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 509351483023710262, guid: d955c9fc462a343febcc7330acf7a05c, type: 3}
+      propertyPath: tetherRadius
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 5435947935471957623, guid: d955c9fc462a343febcc7330acf7a05c, type: 3}
       propertyPath: m_Name
       value: BoxRespawner

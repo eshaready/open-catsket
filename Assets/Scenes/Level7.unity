@@ -10121,6 +10121,10 @@ PrefabInstance:
       propertyPath: tetherRadius
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 509351483023710262, guid: d955c9fc462a343febcc7330acf7a05c, type: 3}
+      propertyPath: tetherRadius
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 5435947935471957623, guid: d955c9fc462a343febcc7330acf7a05c, type: 3}
       propertyPath: m_Name
       value: BoxRespawner (1)
@@ -31913,6 +31917,10 @@ PrefabInstance:
       propertyPath: tetherRadius
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 509351483023710262, guid: d955c9fc462a343febcc7330acf7a05c, type: 3}
+      propertyPath: tetherRadius
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 5435947935471957623, guid: d955c9fc462a343febcc7330acf7a05c, type: 3}
       propertyPath: m_Name
       value: BoxRespawner (2)
@@ -46743,6 +46751,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 6110154424176748244, guid: 908dc511ae2d04003b8d8da28b25fd4f, type: 3}
+      propertyPath: tetherRadius
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 509351483023710262, guid: d955c9fc462a343febcc7330acf7a05c, type: 3}
       propertyPath: tetherRadius
       value: 5
       objectReference: {fileID: 0}
