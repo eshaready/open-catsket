@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3192384720764104195}
   - component: {fileID: 1965037412698622725}
   - component: {fileID: 6614128656062451956}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: stool
   m_TagString: GhostGround
   m_Icon: {fileID: 0}
@@ -92,7 +92,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8324729875341765322}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: b046c56f7fd594df8b03dab2cb22e3b6, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0

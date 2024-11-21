@@ -246,16 +246,16 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 492993453
   m_SortingLayer: 1
-  m_SortingOrder: 1
-  m_Sprite: {fileID: 1786982493, guid: 5f9eab039594c4502827b69d40b226db, type: 3}
+  m_SortingOrder: 2
+  m_Sprite: {fileID: 640438830, guid: 9fedc2a7bc4564f9ea8786b8505d347a, type: 3}
   m_Color: {r: 0, g: 0, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 2}
+  m_Size: {x: 2, y: 2}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!1001 &4599018000241117595
