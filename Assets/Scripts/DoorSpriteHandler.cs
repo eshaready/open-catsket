@@ -12,6 +12,7 @@ public class DoorSpriteHandler : MonoBehaviour
 
     Subscription<OpenDoorEvent> doorOpened;
     Subscription<UnlockDoorEvent> doorUnlocked;
+    Subscription<DoorOpenToTextEvent> openToShowText;
 
     // Start is called before the first frame update
     void Start()
@@ -28,11 +29,12 @@ public class DoorSpriteHandler : MonoBehaviour
 
         doorOpened = EventBus.Subscribe<OpenDoorEvent>(onOpenDoorEvent);
         doorUnlocked = EventBus.Subscribe<UnlockDoorEvent>(onUnlockDoorEvent);
+        openToShowText = EventBus.Subscribe<DoorOpenToTextEvent>(onDoorOpenToTextEvent);
     }
 
     void onOpenDoorEvent(OpenDoorEvent e)
     {
-        StartCoroutine(AnimateDoorOpening());
+
     }
 
     IEnumerator AnimateDoorOpening()
@@ -47,6 +49,11 @@ public class DoorSpriteHandler : MonoBehaviour
     void onUnlockDoorEvent(UnlockDoorEvent e)
     {
         sr.sprite = unlockedDoorSprite;
+    }
+
+    void onDoorOpenToTextEvent(DoorOpenToTextEvent e)
+    {
+        StartCoroutine(AnimateDoorOpening());
     }
 
     // Update is called once per frame

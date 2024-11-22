@@ -9,7 +9,7 @@ public class FadeInOnScene : MonoBehaviour
     FadeScript fade;
     void Start()
     {
-        //EventBus.Subscribe<TrueDeadEvent>(_FadeOnDeath);
+        EventBus.Subscribe<TrueDeadEvent>(_FadeOnDeath);
         fade = GetComponent<FadeScript>();
         fade.FadeOut();
         Debug.Log("Fading finished, now we should publish the event.");
