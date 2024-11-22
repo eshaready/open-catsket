@@ -10,6 +10,8 @@ public class GoalReached : MonoBehaviour
     bool reached;
     bool published;
 
+    FadeScript fade;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -24,6 +26,8 @@ public class GoalReached : MonoBehaviour
             lockedDoor = false;
             Debug.Log("No key present in level; door unlocked");
         }
+
+        fade = GetComponent<FadeScript>();
     }
 
     // Update is called once per frame
@@ -47,7 +51,16 @@ public class GoalReached : MonoBehaviour
     {
         EventBus.Publish<OpenDoorEvent>(new OpenDoorEvent());
         yield return new WaitForSeconds(0.3f); // tbh edit this time to wait based on how long the door open animation takes
+        StartCoroutine(FadeToScene());
+        //SceneManager.LoadScene(nextScene);
+    }
+
+    IEnumerator FadeToScene()
+    {
+        fade.FadeIn();
+        yield return new WaitForSeconds(1);
         SceneManager.LoadScene(nextScene);
+
     }
 
     private void OnTriggerEnter(Collider other)

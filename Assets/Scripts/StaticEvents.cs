@@ -29,6 +29,15 @@ public class TrueDeadEvent { }
 public class KeyEvent { }
 public class ButtonEnterEvent { }
 
+public class DoneFadingEvent {
+
+    public DoneFadingEvent()
+    {
+        Debug.Log("DoneFadingEvent has occurred.");
+    }
+
+}
+
 public class TutorialTriggerEvent
 {
     public string tutorial_text;

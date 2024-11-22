@@ -59,7 +59,11 @@ public class GhostTrailHandler : MonoBehaviour
             }
 
             // and add the tether distance visualizer
-            jib.getBoxTetherSettings().ShowCircle();
+            state = hss.getSuperState();
+            if (state == HasSuperStates.SuperState.GHOST && !jib.isJumping)
+            {
+                jib.getBoxTetherSettings().ShowCircle();
+            }
         }
         else
         {
@@ -67,7 +71,8 @@ public class GhostTrailHandler : MonoBehaviour
             sr.color = Color.white;
             if (currentBox != null)
             {
-                currentBox.HideCircle();
+                Debug.Log("Hard stopping circle from ghost trail handler");
+                currentBox.HardStopCircle();
             }
         }
     }
