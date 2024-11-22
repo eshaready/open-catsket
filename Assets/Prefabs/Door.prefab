@@ -216,6 +216,7 @@ GameObject:
   - component: {fileID: 294633155427166044}
   - component: {fileID: 5118754100199048805}
   - component: {fileID: 7758952940050132921}
+  - component: {fileID: 5857298162968546474}
   m_Layer: 0
   m_Name: Door
   m_TagString: Untagged
@@ -277,6 +278,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   nextScene: 
   lockedDoor: 0
+--- !u!114 &5857298162968546474
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3997253384142544370}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cbfeac01130f394e8c76b7de258f676, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  canvasgroup: {fileID: 0}
+  fadein: 0
+  fadeout: 0
 --- !u!1 &4374384171261935295
 GameObject:
   m_ObjectHideFlags: 0
