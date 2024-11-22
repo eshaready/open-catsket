@@ -33,7 +33,7 @@ public class FollowPlayer : MonoBehaviour
     void Start()
     {
 
-        EventBus.Subscribe<DoneFadingEvent>(DoneFading);
+        EventBus.Subscribe<DoneFadingEvent>(_DoneFading);
         player = GameObject.FindWithTag("Player");
         cat = GameObject.Find("Cat");
 
@@ -74,8 +74,9 @@ public class FollowPlayer : MonoBehaviour
        // move to door then follow player has been moved to make sure it only occurs AFTER the fade is done
     }
 
-    void DoneFading(DoneFadingEvent e)
+    void _DoneFading(DoneFadingEvent e)
     {
+        Debug.Log("Done fading happened");
         isDoneFading = true;
         if (useDoorTransition)
         {

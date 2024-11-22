@@ -11,7 +11,8 @@ public class FadeInOnScene : MonoBehaviour
     {
         fade = GetComponent<FadeScript>();
         fade.FadeOut();
-        EventBus.Publish<DoneFadingEvent>(new DoneFadingEvent());
+        Debug.Log("Fading finished, now we should publish the event.");
+        
     }
 
     // Update is called once per frame

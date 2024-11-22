@@ -35,7 +35,7 @@ public class GhostBlockOpacity : MonoBehaviour
 
     IEnumerator Anim()
     {
-        Debug.Log("ANIM STARTED");
+        //Debug.Log("ANIM STARTED");
         float elapsedTime = 0;
         float targetTime = 1.5f;
         float opacityLevel = 1;
@@ -127,7 +127,7 @@ public class GhostBlockOpacity : MonoBehaviour
         {
             elapsedTime += Time.deltaTime;
             float opacity = Mathf.SmoothStep(y, 1, elapsedTime/ x);
-            Debug.Log(opacity);
+            //Debug.Log(opacity);
             myColor.a = opacity;
             sr.color = myColor;
             yield return null;

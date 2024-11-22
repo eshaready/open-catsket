@@ -15,7 +15,12 @@ public class FadeScript : MonoBehaviour
 
     void Start()
     {
+        EventBus.Subscribe<TrueDeadEvent>(_ResetAlpha);
+    }
 
+    void _ResetAlpha(TrueDeadEvent e)
+    {
+        canvasgroup.alpha = 1;
     }
 
 
@@ -43,6 +48,7 @@ public class FadeScript : MonoBehaviour
                 if (canvasgroup.alpha == 0)
                 {
                     fadeout = false;
+                    EventBus.Publish<DoneFadingEvent>(new DoneFadingEvent());
                 }
             }
         }
