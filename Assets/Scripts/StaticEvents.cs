@@ -48,6 +48,16 @@ public class DoneFadingEvent {
 
 }
 
+public class SceneResetEvent
+{
+
+    public SceneResetEvent()
+    {
+        Debug.Log("SceneResetEvent has occurred.");
+    }
+
+}
+
 public class TutorialTriggerEvent
 {
     public string tutorial_text;
