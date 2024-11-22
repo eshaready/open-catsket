@@ -25,6 +25,7 @@ public class BasicMovement : MonoBehaviour
     bool on_ground;
     bool climbing;
     bool stopjumping;
+    bool justJumped;
 
     HasSuperStates.SuperState currentState;
 
@@ -33,6 +34,7 @@ public class BasicMovement : MonoBehaviour
     {
         on_ground = false;
         climbing = false;
+        justJumped = true;
         rb = GetComponent<Rigidbody>();
         hss = GetComponent<HasSuperStates>();
         cf = GetComponent<ConstantForce>();
@@ -74,6 +76,7 @@ public class BasicMovement : MonoBehaviour
             {
                 EventBus.Publish<JumpEvent>(new JumpEvent());
                 on_ground = false;
+                justJumped = true;
             }
             if (!(Input.GetKey(KeyCode.Space) || Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W)) && !on_ground)
             {
@@ -260,10 +263,15 @@ public class BasicMovement : MonoBehaviour
             if (hit.collider.transform.CompareTag("Ground") || ((hit.collider.transform.CompareTag("GhostGround") ||
                 hit.collider.transform.CompareTag("Box")) && currentState == HasSuperStates.SuperState.ALIVE))
             {
-                if (!on_ground)
+                if (!on_ground && rb.velocity.y <= 0.01)
                 {
+
+                    if (justJumped)
+                    {
+                        justJumped = false;
+                        Debug.Log("Detected the ground/box, publishing that jumping ended");
+                    }
                     
-                    //Debug.Log("Detected the ground/box, publishing that jumping ended");
                     EventBus.Publish<GroundedEvent>(new GroundedEvent());
                 }
                 return true;

@@ -130,9 +130,9 @@ MonoBehaviour:
   - {fileID: -1709735213, guid: b4291545b841b0445af0e81c591adef1, type: 3}
   - {fileID: -961655385, guid: b4291545b841b0445af0e81c591adef1, type: 3}
   aliveSpritesJumpingRight:
-  - {fileID: -9095717837082945937, guid: bd3cb4af8406d4436a2ae8c2aafe1f8d, type: 3}
+  - {fileID: -478268810, guid: 57722e4ef250fa14f9821c35b5140567, type: 3}
   aliveSpritesJumpingLeft:
-  - {fileID: -9095717837082945937, guid: bd3cb4af8406d4436a2ae8c2aafe1f8d, type: 3}
+  - {fileID: -961655385, guid: b4291545b841b0445af0e81c591adef1, type: 3}
   aliveIdleSpritesRight:
   - {fileID: -1191230933, guid: 6b5f60a4306724632b55821b24872d35, type: 3}
   - {fileID: -1032750245, guid: 6b5f60a4306724632b55821b24872d35, type: 3}
@@ -147,6 +147,10 @@ MonoBehaviour:
   - {fileID: 1553847104, guid: 918ab6e1078b0432881372b5b60f2277, type: 3}
   - {fileID: -1390930936, guid: 918ab6e1078b0432881372b5b60f2277, type: 3}
   - {fileID: -100846238, guid: 918ab6e1078b0432881372b5b60f2277, type: 3}
+  aliveSpritesFallingRight:
+  - {fileID: -1730527113, guid: 57722e4ef250fa14f9821c35b5140567, type: 3}
+  aliveSpritesFallingLeft:
+  - {fileID: 1390384891, guid: b4291545b841b0445af0e81c591adef1, type: 3}
   aliveDeathSpritesRight:
   - {fileID: -1530945673, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}
   - {fileID: -1530945673, guid: 962e1c876a69c453a9763c2fbcf1f687, type: 3}

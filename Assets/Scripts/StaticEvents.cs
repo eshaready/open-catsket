@@ -15,8 +15,18 @@ public class LevelCompleteEvent
     }
 }
 
-public class JumpEvent { }
-public class GroundedEvent { }
+public class JumpEvent { 
+
+    public JumpEvent()
+    {
+        Debug.Log("JumpEvent published.");
+    }
+    
+}
+public class GroundedEvent {
+    
+   
+}
 public class RunEvent { }
 public class EnterBoxEvent { }
 public class BeginBoxJumpEvent { }

@@ -15,6 +15,8 @@ public class HasCharacterSprites : MonoBehaviour
     public Sprite[] aliveSpritesJumpingLeft;
     public Sprite[] aliveIdleSpritesRight;
     public Sprite[] aliveIdleSpritesLeft;
+    public Sprite[] aliveSpritesFallingRight;
+    public Sprite[] aliveSpritesFallingLeft;
 
     public Sprite[] aliveDeathSpritesRight;
     public Sprite[] aliveDeathSpritesLeft;
@@ -38,8 +40,8 @@ public class HasCharacterSprites : MonoBehaviour
     {
         sr = GetComponent<SpriteRenderer>();
         rb = transform.parent.GetComponent<Rigidbody>();
-        //EventBus.Subscribe<JumpEvent>(JumpSprite);
-        //EventBus.Subscribe<GroundedEvent>(GroundedSprite);
+        EventBus.Subscribe<JumpEvent>(JumpSprite);
+        EventBus.Subscribe<GroundedEvent>(GroundedSprite);
         EventBus.Subscribe<TrueDeadEvent>(DeadSprite);
         currentSprites = aliveSpritesRight;
         lastFacingRight = true;
@@ -50,117 +52,87 @@ public class HasCharacterSprites : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        // Reset ghostDeath and isDead when transitioning back to alive state
+        if (state == HasSuperStates.SuperState.ALIVE && ghostDead)
+        {
+            ghostDead = false;
+            isDead = false;
+        }
+
+        // Determine the facing direction and sprite array based on velocity and state
         if (state == HasSuperStates.SuperState.ALIVE)
         {
-            if (ghostDead)
-            {
-                ghostDead = false;
-                isDead = false;
-            }
-
             if (rb.velocity.x > 0.1)
             {
-                if (!isDead)
-                {
-                    currentSprites = aliveSpritesRight;
-                } else
-                {
-                    currentSprites = aliveDeathSpritesRight;
-                }
                 lastFacingRight = true;
+                currentSprites = GetAliveSprites();
             }
             else if (rb.velocity.x < -0.1)
             {
-                if (!isDead)
-                {
-                    currentSprites = aliveSpritesLeft;
-                }
-                else
-                {
-                    currentSprites = aliveDeathSpritesLeft;
-                }
                 lastFacingRight = false;
+                currentSprites = GetAliveSprites();
             }
             else
             {
                 if (lastFacingRight)
                 {
-                    if (!isDead)
-                    {
-                        currentSprites = aliveIdleSpritesRight;
-                    }
-                    else
-                    {
-                        currentSprites = aliveDeathSpritesRight;
-                    }
+                    currentSprites = GetAliveSprites();
                 }
                 else
                 {
-                    if (!isDead)
-                    {
-                        currentSprites = aliveIdleSpritesLeft;
-                    }
-                    else
-                    {
-                        currentSprites = aliveDeathSpritesLeft;
-                    }
+                    currentSprites = GetAliveSprites();
                 }
             }
-            
+        }
+        else // GHOST state
+        {
+            if (rb.velocity.x > 0.1)
+            {
+                lastFacingRight = true;
+                currentSprites = isDead ? ghostDeathSpritesRight : ghostSpritesRight;
+            }
+            else if (rb.velocity.x < -0.1)
+            {
+                lastFacingRight = false;
+                currentSprites = isDead ? ghostDeathSpritesLeft : ghostSpritesLeft;
+            }
+            else
+            {
+                if (lastFacingRight)
+                {
+                    currentSprites = isDead ? ghostDeathSpritesRight : ghostSpritesRight;
+                }
+                else
+                {
+                    currentSprites = isDead ? ghostDeathSpritesLeft : ghostSpritesLeft;
+                }
+            }
+        }
+
+    }
+
+    private Sprite[] GetAliveSprites()
+    {
+        if (isDead)
+        {
+            return lastFacingRight ? aliveDeathSpritesRight : aliveDeathSpritesLeft;
+        }
+        else if (isJumping && rb.velocity.y >= 0)
+        {
+            return lastFacingRight ? aliveSpritesJumpingRight : aliveSpritesJumpingLeft;
+        }
+        else if (isJumping && rb.velocity.y < 0)
+        {
+            return lastFacingRight ? aliveSpritesFallingRight : aliveSpritesFallingLeft;
+        }
+        else if (lastFacingRight)
+        {
+            return rb.velocity.x != 0 ? aliveSpritesRight : aliveIdleSpritesRight;
         }
         else
         {
-            if (rb.velocity.x > 0.1)
-            {
-                if (!isDead)
-                {
-                    currentSprites = ghostSpritesRight;
-                }
-                else
-                {
-                    currentSprites = ghostDeathSpritesRight;
-                }
-                lastFacingRight = true;
-            }
-            else if (rb.velocity.x < -0.1)
-            {
-                if (!isDead)
-                {
-                    currentSprites = ghostSpritesLeft;
-                }
-                else
-                {
-                    currentSprites = ghostDeathSpritesLeft;
-                }
-                lastFacingRight = false;
-            }
-            else
-            {
-                if (lastFacingRight)
-                {
-                    if (!isDead)
-                    {
-                        currentSprites = ghostSpritesRight;
-                    }
-                    else
-                    {
-                        currentSprites = ghostDeathSpritesRight;
-                    }
-                }
-                else
-                {
-                    if (!isDead)
-                    {
-                        currentSprites = ghostSpritesLeft;
-                    }
-                    else
-                    {
-                        currentSprites = ghostDeathSpritesLeft;
-                    }
-                }
-            }
+            return rb.velocity.x != 0 ? aliveSpritesLeft : aliveIdleSpritesLeft;
         }
-    
     }
 
     IEnumerator Animate()
@@ -219,7 +191,11 @@ public class HasCharacterSprites : MonoBehaviour
     
     void GroundedSprite(GroundedEvent e)
     {
-        Debug.Log("Cat has landed");
+        if(isJumping == true)
+        {
+            Debug.Log("Cat has landed");
+        }
+        
         isJumping = false;
     }
 
