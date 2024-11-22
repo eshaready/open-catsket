@@ -35,7 +35,7 @@ public class GhostBlockOpacity : MonoBehaviour
 
     IEnumerator Anim()
     {
-        Debug.Log("ANIM STARTED");
+        //Debug.Log("ANIM STARTED");
         float elapsedTime = 0;
         float targetTime = 1.5f;
         float opacityLevel = 1;
