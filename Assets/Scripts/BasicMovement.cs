@@ -118,7 +118,7 @@ public class BasicMovement : MonoBehaviour
     {
         if (currentState == HasSuperStates.SuperState.GHOST)
         {
-            if (Input.GetKey(KeyCode.Space))
+            if (Input.GetKey(KeyCode.Space) || Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W))
             {
                 if (rb.velocity.y <= 0f)
                 {
@@ -185,17 +185,17 @@ public class BasicMovement : MonoBehaviour
 
     void CheckIfGrounded()
     {
-        RaycastHit hit1;
-        RaycastHit hit3;
-        RaycastHit hit4;
-        RaycastHit hit8;
-        RaycastHit hit9;
+        RaycastHit[] hits1;
+        RaycastHit[] hits2;
+        RaycastHit[] hits3;
+        RaycastHit[] hits4;
+        RaycastHit[] hits5;
 
-        Physics.Raycast(transform.position + new Vector3(-0.03f, 0, 0), new Vector3(0, -0.5f, 0), out hit1, 0.45f);
-        Physics.Raycast(transform.position + new Vector3(-0.25f, 0, 0), new Vector3(0, -0.5f, 0), out hit3, 0.35f);
-        Physics.Raycast(transform.position + new Vector3(-0.13f, 0, 0), new Vector3(0, -0.5f, 0), out hit4, 0.45f);
-        Physics.Raycast(transform.position - new Vector3(-0.19f, 0, 0), new Vector3(0, -0.5f, 0), out hit8, 0.35f);
-        Physics.Raycast(transform.position - new Vector3(-0.07f, 0, 0), new Vector3(0, -0.5f, 0), out hit9, 0.45f);
+        hits1 = Physics.RaycastAll(transform.position + new Vector3(-0.03f, 0, 0), new Vector3(0, -0.5f, 0), 0.45f);
+        hits2 = Physics.RaycastAll(transform.position + new Vector3(-0.25f, 0, 0), new Vector3(0, -0.5f, 0), 0.35f);
+        hits3 = Physics.RaycastAll(transform.position + new Vector3(-0.13f, 0, 0), new Vector3(0, -0.5f, 0), 0.45f);
+        hits4 = Physics.RaycastAll(transform.position - new Vector3(-0.19f, 0, 0), new Vector3(0, -0.5f, 0), 0.35f);
+        hits5 = Physics.RaycastAll(transform.position - new Vector3(-0.07f, 0, 0), new Vector3(0, -0.5f, 0), 0.45f);
 
         Debug.DrawRay(transform.position + new Vector3(-0.03f, 0, 0), new Vector3(0, -0.45f, 0), Color.blue);
         Debug.DrawRay(transform.position + new Vector3(-0.25f, 0, 0), new Vector3(0, -0.35f, 0), Color.blue);
@@ -203,14 +203,50 @@ public class BasicMovement : MonoBehaviour
         Debug.DrawRay(transform.position - new Vector3(-0.19f, 0, 0), new Vector3(0, -0.35f, 0), Color.blue);
         Debug.DrawRay(transform.position - new Vector3(-0.07f, 0, 0), new Vector3(0, -0.45f, 0), Color.blue);
 
-        if (CheckColliderGrounded(hit1) || CheckColliderGrounded(hit3) || CheckColliderGrounded(hit4)
-            || CheckColliderGrounded(hit8) || CheckColliderGrounded(hit9))
+        on_ground = false;
+        foreach (RaycastHit hit in hits1)
         {
-            on_ground = true;
+            if (CheckColliderGrounded(hit))
+            {
+                on_ground = true;
+                break;
+            }
         }
-        else
+
+        foreach (RaycastHit hit in hits2)
         {
-            on_ground = false;
+            if (CheckColliderGrounded(hit))
+            {
+                on_ground = true;
+                break;
+            }
+        }
+
+        foreach (RaycastHit hit in hits3)
+        {
+            if (CheckColliderGrounded(hit))
+            {
+                on_ground = true;
+                break;
+            }
+        }
+
+        foreach (RaycastHit hit in hits4)
+        {
+            if (CheckColliderGrounded(hit))
+            {
+                on_ground = true;
+                break;
+            }
+        }
+
+        foreach (RaycastHit hit in hits5)
+        {
+            if (CheckColliderGrounded(hit))
+            {
+                on_ground = true;
+                break;
+            }
         }
     }
 
@@ -220,9 +256,9 @@ public class BasicMovement : MonoBehaviour
         if (hit.collider != null)
         {
             // alive cat can jump if on ghost-passable ground. it treats it the same as standard ground while alive, essentially.
-
-            if (hit.collider.transform.CompareTag("Ground") || hit.collider.transform.CompareTag("Box") ||
-                (hit.collider.transform.CompareTag("GhostGround") && currentState == HasSuperStates.SuperState.ALIVE))
+            //Debug.Log("Is it grounded? It's hitting a " + hit.collider.tag);
+            if (hit.collider.transform.CompareTag("Ground") || ((hit.collider.transform.CompareTag("GhostGround") ||
+                hit.collider.transform.CompareTag("Box")) && currentState == HasSuperStates.SuperState.ALIVE))
             {
                 if (!on_ground)
                 {

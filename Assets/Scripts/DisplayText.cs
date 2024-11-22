@@ -26,7 +26,7 @@ public class DisplayText : MonoBehaviour
 
     void levelCompleteShowText(LevelCompleteEvent e)
     {
-        text.text = "Press SPACE to continue";
+        text.text = "Press [SPACE]\nto continue";
     }
 
     void tutorialShowText(TutorialTriggerEvent e)

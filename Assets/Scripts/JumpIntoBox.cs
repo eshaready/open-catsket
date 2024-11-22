@@ -17,10 +17,11 @@ public class JumpIntoBox : MonoBehaviour
     SpriteRenderer sr;
     CapsuleCollider catColl;
 
-    List<GameObject> nearbyBoxes; 
+    List<GameObject> nearbyBoxes;
     // nearbyBoxes logs all the boxes near to avoid the issue of 2+ being so close together that ontriggerenter/exit doesn't work properly
     // this leads to the player's parent or nearestbox not being accurate and shifting puts you in the wrong place
 
+    int direction = 0; // 1 is up 2 is left 3 is right 4 is up 2 units
 
     // Start is called before the first frame update
     void Start()
@@ -35,8 +36,18 @@ public class JumpIntoBox : MonoBehaviour
         sr = transform.GetChild(0).GetComponent<SpriteRenderer>();
         catColl = GetComponent<CapsuleCollider>();
         nearbyBoxes = new List<GameObject>();
+
+        EventBus.Subscribe<TrueDeadEvent>(Damage);
     }
 
+
+    void Damage(TrueDeadEvent e)
+    {
+        if (hss.getSuperState() == HasSuperStates.SuperState.GHOST)
+        {
+            StartCoroutine(TravelToParent(direction));
+        }
+    }
     public Vector3 getCurrentBoxPos()
     {
         if (parentBox != null)
@@ -52,13 +63,19 @@ public class JumpIntoBox : MonoBehaviour
     {
         if (parentBox == null)
         {
-            if (nearestBox.transform.parent.GetComponent<TetherSettings>())
+            if (nearestBox != null)
             {
-                return nearestBox.transform.parent.GetComponent<TetherSettings>();
-            }
-            else
+                if (nearestBox.transform.parent.GetComponent<TetherSettings>())
+                {
+                    return nearestBox.transform.parent.GetComponent<TetherSettings>();
+                }
+                else
+                {
+                    return nearestBox.GetComponent<TetherSettings>();
+                }
+            } else
             {
-                return nearestBox.GetComponent<TetherSettings>();
+                return null;
             }
         } else
         {
@@ -80,7 +97,15 @@ public class JumpIntoBox : MonoBehaviour
         {
             Debug.Log("Near box state is: " + catNearBox);
         }
-        int direction = 0; // 1 is up 2 is left 3 is right 4 is up 2 units
+
+        for (int i = nearbyBoxes.Count - 1; i >= 0; i--)
+        {
+            GameObject box = nearbyBoxes[i];
+            if (box == null)
+            {
+                nearbyBoxes.Remove(box);
+            }
+        }
 
         if (nearestBox != null)
         {
@@ -195,6 +220,7 @@ public class JumpIntoBox : MonoBehaviour
             // we can press shift to quickly lerp back to our parent box and become alive
             if (Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.RightShift) && !isJumping && !inBox)
             {
+                Debug.Log("Trying to shift back");
                 if (direction > 0)
                 {
                     StartCoroutine(TravelToParent(direction));
@@ -210,14 +236,26 @@ public class JumpIntoBox : MonoBehaviour
         float closestDist = float.MaxValue;
         GameObject closestBox = null;
 
+        for (int i = nearbyBoxes.Count - 1; i >= 0; i--)
+        {
+            GameObject box = nearbyBoxes[i];
+            if (box == null)
+            {
+                nearbyBoxes.Remove(box);
+            }
+        }
+
         foreach (GameObject box in nearbyBoxes)
         {
-            float dist = Vector2.Distance(transform.position, box.transform.position);
-            if(dist < closestDist)
+            if (box != null)
             {
-                dist = closestDist;
-                closestBox = box;
-            }
+                float dist = Vector2.Distance(transform.position, box.transform.position);
+                if (dist < closestDist)
+                {
+                    dist = closestDist;
+                    closestBox = box;
+                }
+            } 
         }
 
         return closestBox;
@@ -261,7 +299,7 @@ public class JumpIntoBox : MonoBehaviour
         }
     }
 
-    IEnumerator TravelToParent(int direction)
+    public IEnumerator TravelToParent(int direction)
     {
         float returnDuration = 1f;
         Vector2 targetLocation = parentBox.transform.position;

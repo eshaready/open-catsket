@@ -6,7 +6,7 @@ public class PickupObjects : MonoBehaviour
 {
     private GameObject toGrab;
     private bool canGrab;
-    private bool grabbing;
+    public bool grabbing;
     private bool alive = true;
 
     private void Start()

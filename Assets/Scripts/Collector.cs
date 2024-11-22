@@ -5,6 +5,11 @@ using UnityEngine;
 public class Collector : MonoBehaviour
 {
     public bool keyCollected;
+    float keyCollectionXDisplacement = 0f;
+    float keyCollectionYDisplacement = 0.6f;
+    float keyRotation = 0;
+    Transform key;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -14,7 +19,13 @@ public class Collector : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (GetComponent<PickupObjects>().grabbing && keyCollected)
+        {
+            key.position = new Vector3(transform.position.x + keyCollectionXDisplacement, transform.position.y + keyCollectionYDisplacement + 1.2f, transform.position.z);
+        } else if (!GetComponent<PickupObjects>().grabbing && keyCollected)
+        {
+            key.position = new Vector3(transform.position.x + keyCollectionXDisplacement, transform.position.y + keyCollectionYDisplacement, transform.position.z);
+        }
     }
 
     private void OnTriggerEnter(Collider other)
@@ -25,7 +36,11 @@ public class Collector : MonoBehaviour
 
             EventBus.Publish<KeyEvent>(new KeyEvent());
             keyCollected = true;
-            Destroy(other.gameObject);
+            key = other.transform;
+            key.position = new Vector3(transform.position.x + keyCollectionXDisplacement, transform.position.y + keyCollectionYDisplacement, transform.position.z);
+            key.eulerAngles = new Vector3(0, 0, keyRotation);
+            key.GetComponent<BoxCollider>().enabled = false;
+            key.parent = transform;
         }
     }
 }

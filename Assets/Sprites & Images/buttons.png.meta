@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: b73c53ac5df104f12b52b7965f4b2816
+guid: f66b9c20abd92464990542e662d569dc
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 64
+  spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -72,7 +72,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -136,211 +136,169 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: beaker_0
+      name: buttons_0
       rect:
         serializedVersion: 2
-        x: 1
-        y: 1
-        width: 64
-        height: 57
+        x: 0
+        y: 0
+        width: 256
+        height: 128
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e3cf57f6170c04e1d9be9fef58656aaf
-      internalID: -2014257797
+      spriteID: a14e0e3dbb0904a7bb8334df084286e4
+      internalID: 892980886
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: beaker_1
+      name: buttons_1
       rect:
         serializedVersion: 2
-        x: 67
-        y: 1
-        width: 64
-        height: 57
+        x: 256
+        y: 0
+        width: 256
+        height: 128
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e42bdeffbd34b400c91f7077dc18e429
-      internalID: -820081892
+      spriteID: aedfe26506fd3484e8b56333a8bafb8c
+      internalID: 264183438
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: beaker_2
+      name: buttons_2
       rect:
         serializedVersion: 2
-        x: 136
-        y: 1
-        width: 24
-        height: 33
+        x: 512
+        y: 0
+        width: 256
+        height: 128
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d9fec55724fa74c6e8adbc291c15c870
-      internalID: -695953796
+      spriteID: 35873bdfed91e4281b2e9a1735388a61
+      internalID: -806713529
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: beaker_3
+      name: buttons_3
       rect:
         serializedVersion: 2
-        x: 160
-        y: 1
-        width: 35
-        height: 35
+        x: 768
+        y: 0
+        width: 256
+        height: 128
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e079e6455896c4f4e90f64922252b9a2
-      internalID: -314311337
+      spriteID: f65640398d5984073997432ab96e9255
+      internalID: 2141050919
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: beaker_4
+      name: buttons_4
       rect:
         serializedVersion: 2
-        x: 202
-        y: 1
-        width: 24
-        height: 33
+        x: 1024
+        y: 0
+        width: 256
+        height: 128
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dfd0a0f822a2944b8b6616077937742a
-      internalID: 861649484
+      spriteID: 801dd03cf378d404687449bcd7d93c02
+      internalID: 1809782132
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: beaker_5
+      name: buttons_5
       rect:
         serializedVersion: 2
-        x: 226
-        y: 1
-        width: 35
-        height: 35
+        x: 1280
+        y: 0
+        width: 256
+        height: 128
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bc3f60679e78d4d3c9f1385b4cef2460
-      internalID: -1080707826
+      spriteID: 19162bb4dc09a47eab776775ea9a50dd
+      internalID: -912475188
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: beaker_6
+      name: buttons_6
       rect:
         serializedVersion: 2
-        x: 268
-        y: 1
-        width: 24
-        height: 33
+        x: 1536
+        y: 0
+        width: 256
+        height: 128
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fb9fd4d193989408b9c1e32403fd13b3
-      internalID: 774039285
+      spriteID: 6ec7fe46a32824b5c954b6db8f1ecc9c
+      internalID: 1356900032
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: beaker_7
+      name: buttons_7
       rect:
         serializedVersion: 2
-        x: 292
-        y: 1
-        width: 35
-        height: 35
+        x: 1792
+        y: 0
+        width: 256
+        height: 128
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 377028c37935e4f978920f9da6dc26a0
-      internalID: -551145103
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: beaker_8
-      rect:
-        serializedVersion: 2
-        x: 331
-        y: 1
-        width: 64
-        height: 57
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 71bc337dfa9a541d096f134b219e01ff
-      internalID: -713499578
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: beaker_9
-      rect:
-        serializedVersion: 2
-        x: 397
-        y: 1
-        width: 64
-        height: 57
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d08e5321c43524de690a95f46ebe1404
-      internalID: 283190189
+      spriteID: 4f240aa319eeb4fe4ac41b5f400b5037
+      internalID: 42205397
       vertices: []
       indices: 
       edges: []
@@ -356,16 +314,14 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      beaker_0: -2014257797
-      beaker_1: -820081892
-      beaker_2: -695953796
-      beaker_3: -314311337
-      beaker_4: 861649484
-      beaker_5: -1080707826
-      beaker_6: 774039285
-      beaker_7: -551145103
-      beaker_8: -713499578
-      beaker_9: 283190189
+      buttons_0: 892980886
+      buttons_1: 264183438
+      buttons_2: -806713529
+      buttons_3: 2141050919
+      buttons_4: 1809782132
+      buttons_5: -912475188
+      buttons_6: 1356900032
+      buttons_7: 42205397
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

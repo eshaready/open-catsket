@@ -15,6 +15,7 @@ TagManager:
   - GhostGround
   - Box ENTER
   - Key
+  - TetherVisualizer
   layers:
   - Default
   - TransparentFX
@@ -27,7 +28,7 @@ TagManager:
   - OnlyGhostInteract
   - OnlyGhostPassThrough
   - Enemy
-  - 
+  - BoxENTER
   - 
   - 
   - 

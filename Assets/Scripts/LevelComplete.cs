@@ -8,6 +8,7 @@ public class GoalReached : MonoBehaviour
     public string nextScene;
     public bool lockedDoor;
     bool reached;
+    bool published;
 
     FadeScript fade;
 
@@ -15,6 +16,7 @@ public class GoalReached : MonoBehaviour
     void Start()
     {
         reached = false;
+        published = false;
         if (GameObject.FindWithTag("Key") != null)
         {
             lockedDoor = true;
@@ -33,7 +35,11 @@ public class GoalReached : MonoBehaviour
     {
         if (reached)
         {
-            EventBus.Publish<LevelCompleteEvent>(new LevelCompleteEvent(SceneManager.GetActiveScene().name, nextScene));
+            if (!published)
+            {
+                EventBus.Publish<LevelCompleteEvent>(new LevelCompleteEvent(SceneManager.GetActiveScene().name, nextScene));
+                published = true;
+            }
             if (Input.GetKeyDown(KeyCode.Space))
             {
                 StartCoroutine(OpenDoor());
