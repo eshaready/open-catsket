@@ -20,7 +20,7 @@ public class FadeScript : MonoBehaviour
 
     void _ResetAlpha(TrueDeadEvent e)
     {
-        canvasgroup.alpha = 1;
+        FadeIn();
     }
 
 

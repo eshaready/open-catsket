@@ -57,6 +57,7 @@ public class HitByEnemy : MonoBehaviour
         yield return new WaitForSeconds(0.7f);
         if (alive)
         {
+            
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
     }
