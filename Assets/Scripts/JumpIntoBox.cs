@@ -9,7 +9,7 @@ public class JumpIntoBox : MonoBehaviour
     GameObject nearestBox;
     GameObject parentBox;
     float jumpDuration = 0.2f;
-    bool isJumping;
+    public bool isJumping;
     Rigidbody rb;
     Rigidbody boxRb;
     BoxCollider boxColl;
