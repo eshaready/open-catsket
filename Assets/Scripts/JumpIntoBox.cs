@@ -191,8 +191,8 @@ public class JumpIntoBox : MonoBehaviour
         }
 
         
-           Debug.LogError("Direction Location");
-                    Debug.LogError(direction);
+          // Debug.LogError("Direction Location");
+            //        Debug.LogError(direction);
 
         if (nearbyBoxes.Count > 0 && !inBox)
         {
