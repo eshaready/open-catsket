@@ -9,12 +9,14 @@ public class RespawnBox : MonoBehaviour
     bool boxDestroyed;
     bool ghostDead;
     bool currentBox;
+    bool shouldSpawnBox;
 
     public GameObject boxToSpawnPrefab;
 
     // Start is called before the first frame update
     void Start()
     {
+        shouldSpawnBox = true;
         spawningBox = false;
         ghostDead = false;
         foreach (Transform child in transform)
@@ -75,6 +77,16 @@ public class RespawnBox : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if(GameObject.FindWithTag("Player").GetComponent<HasSuperStates>().getSuperState() == HasSuperStates.SuperState.GHOST)
+        {
+            shouldSpawnBox = false;
+        }
+        else
+        {
+            shouldSpawnBox= true;
+        }
+
+
         if (box != null && GameObject.FindWithTag("Player").GetComponent<GhostTrailHandler>().boxPos == box.transform.position
             && GameObject.FindWithTag("Player").GetComponent<HasSuperStates>().getSuperState() == HasSuperStates.SuperState.GHOST)
         {
@@ -93,7 +105,12 @@ public class RespawnBox : MonoBehaviour
             box = null;
         }
 
-        if (boxDestroyed && !spawningBox)
+        if(boxDestroyed && (GameObject.FindWithTag("Player").GetComponent<HasSuperStates>().getSuperState() == HasSuperStates.SuperState.GHOST))
+        {
+            StartCoroutine(WaitToCheckForBoxDeath());
+        }
+
+        if (boxDestroyed && !spawningBox && shouldSpawnBox)
         {
             StartCoroutine(SpawnNewBoxCoroutine());
         }
@@ -103,8 +120,9 @@ public class RespawnBox : MonoBehaviour
     {
         if (!spawningBox && boxDestroyed)
         {
-            yield return new WaitForSeconds(0.3f);
             spawningBox = true;
+            yield return new WaitForSeconds(0.3f);
+            
             Debug.Log("Spawning new box...");
             GameObject spawnedBox = Instantiate(boxToSpawnPrefab, transform, false);
             boxDestroyed = false;

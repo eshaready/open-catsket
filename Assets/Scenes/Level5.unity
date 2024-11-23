@@ -40935,6 +40935,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5857298162968546474, guid: f2ebede1c47c34902a571948cd6d73f0, type: 3}
+      propertyPath: canvasgroup
+      value: 
+      objectReference: {fileID: 1049105426}
     - target: {fileID: 7758952940050132921, guid: f2ebede1c47c34902a571948cd6d73f0, type: 3}
       propertyPath: nextScene
       value: Level6

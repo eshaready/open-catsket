@@ -36,11 +36,13 @@ public class DoorOpenToTextEvent { }
 public class AliveEvent { }
 
 public class DeadEvent { }
-public class TrueDeadEvent { }
+public class TrueDeadEvent { } 
+
+public class DieAndResetEvent { } // published only when our alive cat dies for real
 public class KeyEvent { }
 public class ButtonEnterEvent { }
 
-public class DoneFadingEvent {
+public class DoneFadingEvent { // published when our alpha goes from 1-->0 
 
     public DoneFadingEvent()
     {
@@ -48,6 +50,9 @@ public class DoneFadingEvent {
     }
 
 }
+
+public class FadedToBlackEvent { } // published when our alpha goes from 0-->1
+
 
 public class SceneResetEvent
 {
