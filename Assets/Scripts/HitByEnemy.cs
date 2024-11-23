@@ -53,7 +53,14 @@ public class HitByEnemy : MonoBehaviour
 
     IEnumerator DamageAnimation()
     {
+        
         sr.color = Color.red;
+        BasicMovement bm = transform.gameObject.GetComponent<BasicMovement>();
+        bm.enabled = false;
+        
+        Rigidbody rb = transform.gameObject.GetComponent<Rigidbody>();
+        rb.velocity = Vector3.zero;
+        Debug.LogError(bm);
         yield return new WaitForSeconds(0.7f);
         if (alive)
         {
