@@ -51,6 +51,11 @@ public class HitByEnemy : MonoBehaviour
         StartCoroutine(DamageAnimation());
     }
 
+    public void DieForReal()
+    {
+        StartCoroutine(DieQuickly());
+    }
+
     IEnumerator DamageAnimation()
     {
         sr.color = Color.red;
@@ -60,5 +65,12 @@ public class HitByEnemy : MonoBehaviour
             
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
+    }
+
+    IEnumerator DieQuickly()
+    {
+        sr.color = Color.red;
+        yield return new WaitForSeconds(0.3f);
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }

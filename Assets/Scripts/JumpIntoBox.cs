@@ -43,11 +43,12 @@ public class JumpIntoBox : MonoBehaviour
 
     void Damage(TrueDeadEvent e)
     {
-        if (hss.getSuperState() == HasSuperStates.SuperState.GHOST)
+        if (hss.getSuperState() == HasSuperStates.SuperState.GHOST && parentBox != null)
         {
             StartCoroutine(TravelToParent(direction));
         }
     }
+
     public Vector3 getCurrentBoxPos()
     {
         if (parentBox != null)
@@ -55,7 +56,13 @@ public class JumpIntoBox : MonoBehaviour
             return parentBox.transform.position;
         } else
         {
-            return nearestBox.transform.position;
+            if (nearestBox != null)
+            {
+                return nearestBox.transform.position;
+            } else
+            {
+                return Vector3.negativeInfinity;
+            }
         }
     }
 
