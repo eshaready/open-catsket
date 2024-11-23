@@ -15,19 +15,49 @@ public class LevelCompleteEvent
     }
 }
 
-public class JumpEvent { }
-public class GroundedEvent { }
+public class JumpEvent { 
+
+    public JumpEvent()
+    {
+        Debug.Log("JumpEvent published.");
+    }
+    
+}
+public class GroundedEvent {
+    
+   
+}
 public class RunEvent { }
 public class EnterBoxEvent { }
 public class BeginBoxJumpEvent { }
 public class UnlockDoorEvent { }
 public class OpenDoorEvent { }
+public class DoorOpenToTextEvent { }
 public class AliveEvent { }
 
 public class DeadEvent { }
 public class TrueDeadEvent { }
 public class KeyEvent { }
 public class ButtonEnterEvent { }
+
+public class DoneFadingEvent {
+
+    public DoneFadingEvent()
+    {
+        Debug.Log("DoneFadingEvent has occurred.");
+    }
+
+}
+
+public class SceneResetEvent
+{
+
+    public SceneResetEvent()
+    {
+        Debug.Log("SceneResetEvent has occurred.");
+    }
+
+}
 
 public class TutorialTriggerEvent
 {

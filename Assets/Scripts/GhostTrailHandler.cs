@@ -12,6 +12,7 @@ public class GhostTrailHandler : MonoBehaviour
     Vector3 boxPos;
     float tetherRadius;
     public float farThreshold = 0.75f;
+    TetherSettings currentBox;
 
     // Start is called before the first frame update
     void Start()
@@ -36,8 +37,9 @@ public class GhostTrailHandler : MonoBehaviour
             lr.startColor = new Color(1, 1, 1, 0.2f);
             lr.endColor = new Color(1, 1, 1, 0.5f);
 
-            // turn red as you near the edge of your rope 
-            tetherRadius = jib.getBoxTetherSettings().tetherRadius;
+            // turn red as you near the edge of your rope
+            currentBox = jib.getBoxTetherSettings();
+            tetherRadius = currentBox.tetherRadius;
             float lineLength = Vector3.Distance(lr.GetPosition(0), lr.GetPosition(1));
             float redRatio = 1 - lineLength / tetherRadius;
 
@@ -55,11 +57,23 @@ public class GhostTrailHandler : MonoBehaviour
             {
                 sr.color = Color.white;
             }
+
+            // and add the tether distance visualizer
+            state = hss.getSuperState();
+            if (state == HasSuperStates.SuperState.GHOST && !jib.isJumping)
+            {
+                jib.getBoxTetherSettings().ShowCircle();
+            }
         }
         else
         {
             lr.enabled = false;
             sr.color = Color.white;
+            if (currentBox != null)
+            {
+                Debug.Log("Hard stopping circle from ghost trail handler");
+                currentBox.HardStopCircle();
+            }
         }
     }
 }
