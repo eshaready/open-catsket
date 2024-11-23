@@ -103,7 +103,7 @@ public class BasicMovement : MonoBehaviour
                 movementSpeed = aliveMovementSpeed;
                 maxSpeed = aliveMaxSpeed;
                 horizontalInAirDampening = aliveHorizontalInAirDampening;
-                gameObject.layer = LayerMask.NameToLayer("Default");
+                gameObject.layer = LayerMask.NameToLayer("Player");
                 rb.mass = 10f;
                 cf.force = new Vector3(0, -rb.mass, 0);
                 rb.useGravity = true;

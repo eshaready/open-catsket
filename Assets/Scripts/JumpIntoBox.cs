@@ -16,16 +16,18 @@ public class JumpIntoBox : MonoBehaviour
     HasSuperStates hss;
     SpriteRenderer sr;
     CapsuleCollider catColl;
+    
 
     List<GameObject> nearbyBoxes;
     // nearbyBoxes logs all the boxes near to avoid the issue of 2+ being so close together that ontriggerenter/exit doesn't work properly
     // this leads to the player's parent or nearestbox not being accurate and shifting puts you in the wrong place
 
-    int direction = 0; // 1 is up 2 is left 3 is right 4 is up 2 units
+    int direction; // 1 is up 2 is left 3 is right 4 is up 2 units
 
     // Start is called before the first frame update
     void Start()
     {
+        direction = 0;
         catNearBox = false;
         inBox = false;
         isJumping = false;
@@ -106,7 +108,7 @@ public class JumpIntoBox : MonoBehaviour
                 nearbyBoxes.Remove(box);
             }
         }
-
+        
         if (nearestBox != null)
         {
             RaycastHit up_unit1;
@@ -119,26 +121,29 @@ public class JumpIntoBox : MonoBehaviour
             RaycastHit hit1;
             RaycastHit hit2;
             RaycastHit hit3;  // For the upward raycast
-
+            bool boolHit1 = true, boolHit2= true, boolHit3 = true;
             // Raycast to the right
             if (Physics.Raycast(nearestBox.transform.position, Vector3.right, out hit1, 1.5f, layerMask))
             {
                 // Debug.Log("Hit right");
                 Debug.DrawRay(nearestBox.transform.position, Vector3.right * hit1.distance, Color.red);
+                boolHit1 = false;
             }
             // Raycast to the left
-            else if (Physics.Raycast(nearestBox.transform.position, Vector3.left, out hit2, 1.5f, layerMask))
+            if (Physics.Raycast(nearestBox.transform.position, Vector3.left, out hit2, 1.5f, layerMask))
             {
+                boolHit2 = false;
                 //Debug.Log("Hit left");
                 Debug.DrawRay(nearestBox.transform.position, Vector3.left * hit2.distance, Color.red);
             }
             // Raycast upwards
-            else if (Physics.Raycast(nearestBox.transform.position, Vector3.up, out hit3, 1.5f, layerMask))
+            if (Physics.Raycast(nearestBox.transform.position, Vector3.up, out hit3, 1.5f, layerMask))
             {
+                boolHit3 = false;
                 // Debug.Log("Hit up");
                 Debug.DrawRay(nearestBox.transform.position, Vector3.up * hit3.distance, Color.red);
             }
-            else
+            if (boolHit1 && boolHit2 && boolHit3)
             {
                 // Draw rays to show the directions we checked but did not hit anything
                 Debug.DrawRay(nearestBox.transform.position, Vector3.right * 1.5f, Color.white);
@@ -146,6 +151,8 @@ public class JumpIntoBox : MonoBehaviour
                 Debug.DrawRay(nearestBox.transform.position, Vector3.up * 1.5f, Color.white);
                 //Debug.Log("Did not Hit");
             }
+
+
 
             if (!Physics.Raycast(nearestBox.transform.position, Vector3.up, out up_unit1, 1.5f, layerMask))
             {
@@ -164,7 +171,7 @@ public class JumpIntoBox : MonoBehaviour
                 //Debug.DrawRay(nearestBox.transform.position, Vector3.right * up_unit1.distance, Color.red, layerMask);
                 direction = 3;
             }
-            else
+            /*else
             {
                 GameObject object_up = up_unit1.transform.gameObject;
 
@@ -180,21 +187,24 @@ public class JumpIntoBox : MonoBehaviour
 
                 object_up.layer = origlayer;
 
-            }
+            }*/
         }
-                
-                
-          
+
+        
+           Debug.LogError("Direction Location");
+                    Debug.LogError(direction);
 
         if (nearbyBoxes.Count > 0 && !inBox)
         {
             if (Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.RightShift) && !isJumping && !inBox)
             {
                 nearestBox = GetNearestBox();
+
                 if (direction > 0) { 
-                
+                   
                     if (hss.getSuperState() == HasSuperStates.SuperState.GHOST)
                     {
+
                         parentBox = null;
                         //Debug.Log("Set parent box to null");
                     } else
@@ -223,6 +233,8 @@ public class JumpIntoBox : MonoBehaviour
                 Debug.Log("Trying to shift back");
                 if (direction > 0)
                 {
+                    rb.velocity = Vector3.zero;
+                    boxRb.velocity = Vector3.zero;
                     StartCoroutine(TravelToParent(direction));
                 }
 
@@ -461,5 +473,6 @@ public class JumpIntoBox : MonoBehaviour
         isJumping = false;
         inBox = false;
         boxRb.isKinematic = false;
+        direction = 0;
     }
 }
