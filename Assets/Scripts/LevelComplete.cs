@@ -72,9 +72,11 @@ public class GoalReached : MonoBehaviour
                 if (lockedDoor && other.transform.GetComponent<Collector>().keyCollected)
                 {
                     EventBus.Publish<UnlockDoorEvent>(new UnlockDoorEvent());
+                    EventBus.Publish<DoorOpenToTextEvent>(new DoorOpenToTextEvent());
                     reached = true;
                 } else if (!lockedDoor)
                 {
+                    EventBus.Publish<DoorOpenToTextEvent>(new DoorOpenToTextEvent());
                     reached = true;
                 }
             }

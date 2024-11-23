@@ -51,14 +51,33 @@ public class HitByEnemy : MonoBehaviour
         StartCoroutine(DamageAnimation());
     }
 
+    public void DieForReal()
+    {
+        StartCoroutine(DieQuickly());
+    }
+
     IEnumerator DamageAnimation()
     {
+        
         sr.color = Color.red;
+        BasicMovement bm = transform.gameObject.GetComponent<BasicMovement>();
+        bm.enabled = false;
+        
+        Rigidbody rb = transform.gameObject.GetComponent<Rigidbody>();
+        rb.velocity = Vector3.zero;
+        Debug.LogError(bm);
         yield return new WaitForSeconds(0.7f);
         if (alive)
         {
             
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
+    }
+
+    IEnumerator DieQuickly()
+    {
+        sr.color = Color.red;
+        yield return new WaitForSeconds(0.3f);
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }

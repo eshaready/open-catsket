@@ -16,6 +16,7 @@ public class FadeScript : MonoBehaviour
     void Start()
     {
         EventBus.Subscribe<TrueDeadEvent>(_ResetAlpha);
+        canvasgroup.gameObject.SetActive(false);
     }
 
     void _ResetAlpha(TrueDeadEvent e)
@@ -30,18 +31,21 @@ public class FadeScript : MonoBehaviour
     {
         if (fadein)
         {
+            canvasgroup.transform.parent.gameObject.SetActive(true);
             if (canvasgroup.alpha < 1)
             {
                 canvasgroup.alpha += transitionTime * Time.deltaTime;
                 if (canvasgroup.alpha >= 1)
                 {
                     fadein = false;
+                    canvasgroup.transform.parent.gameObject.SetActive(false);
                 }
             }
         }
 
         if (fadeout)
         {
+            canvasgroup.transform.parent.gameObject.SetActive(true);
             if (canvasgroup.alpha >= 0)
             {
                 canvasgroup.alpha -= transitionTime * Time.deltaTime;
@@ -49,6 +53,7 @@ public class FadeScript : MonoBehaviour
                 {
                     fadeout = false;
                     EventBus.Publish<DoneFadingEvent>(new DoneFadingEvent());
+                    canvasgroup.transform.parent.gameObject.SetActive(false);
                 }
             }
         }

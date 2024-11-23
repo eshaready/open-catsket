@@ -32,6 +32,7 @@ public class EnterBoxEvent { }
 public class BeginBoxJumpEvent { }
 public class UnlockDoorEvent { }
 public class OpenDoorEvent { }
+public class DoorOpenToTextEvent { }
 public class AliveEvent { }
 
 public class DeadEvent { }
