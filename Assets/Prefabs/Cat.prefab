@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2243141878339652504}
   - component: {fileID: 7286487683538497287}
   - component: {fileID: 6659166948144728876}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Cat Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -219,7 +219,7 @@ GameObject:
   - component: {fileID: 961200832024426750}
   - component: {fileID: 6158386606415400791}
   - component: {fileID: -3912070665247171552}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Cat
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -322,6 +322,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1df1e86f7557e456b82a7066e7cd36f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isJumping: 0
 --- !u!114 &879506333932420014
 MonoBehaviour:
   m_ObjectHideFlags: 0

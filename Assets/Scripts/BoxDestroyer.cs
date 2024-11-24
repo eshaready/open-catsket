@@ -42,8 +42,8 @@ public class BoxDestroyer : MonoBehaviour
 
     IEnumerator DestroyBox()
     {
-        Debug.Log("Box destroyed!");
         destroyed = true;
+        Debug.Log("Box destroyed!");
         SpriteRenderer[] childSpriteRenderers = GetComponentsInChildren<SpriteRenderer>();
 
         for (int i = 0; i < childSpriteRenderers.Length; i++)

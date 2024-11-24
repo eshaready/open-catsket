@@ -6,15 +6,25 @@ using UnityEngine.SceneManagement;
 public class CheatToggle : MonoBehaviour
 {
 
-
+    private int NUMLEVELS = 7;
     private int currentLevelIndex;
+    private Scene scene;
     // Start is called before the first frame update
 
 
     void Start()
     {
-
-        currentLevelIndex = SceneManager.GetActiveScene().buildIndex;
+        scene = SceneManager.GetActiveScene();
+        char sceneNamelastIndex = scene.name[scene.name.Length - 1];
+        if (char.IsDigit(sceneNamelastIndex))
+        {
+            currentLevelIndex = (int)char.GetNumericValue(sceneNamelastIndex);
+        }
+        else 
+        {
+            currentLevelIndex = 1;   
+        }
+        
 
     }
 
@@ -39,25 +49,25 @@ public class CheatToggle : MonoBehaviour
     void LoadPrev()
     {
         currentLevelIndex--;
-        if (currentLevelIndex < 0)
+        if (currentLevelIndex < 1)
         {
-            currentLevelIndex = SceneManager.sceneCountInBuildSettings - 1;
+            currentLevelIndex = NUMLEVELS;
         }
-        SceneManager.LoadScene(currentLevelIndex);
+        SceneManager.LoadScene("level" + currentLevelIndex);
     }
 
     void LoadNext()
     {
         currentLevelIndex++;
-        if (currentLevelIndex >= SceneManager.sceneCountInBuildSettings)
+        if (currentLevelIndex > NUMLEVELS)
         {
-            currentLevelIndex = 0;
+            currentLevelIndex = 1;
         }
-        SceneManager.LoadScene(currentLevelIndex);
+        SceneManager.LoadScene("level" + currentLevelIndex);
     }
 
     void ReloadCurrent()
     {
-        SceneManager.LoadScene(currentLevelIndex);
+        SceneManager.LoadScene("level" + currentLevelIndex);
     }
 }
