@@ -27034,7 +27034,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 87014816521129140, guid: 5b16b95ea0fd2454587ead5c121d30a7, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3271827907175085083, guid: 5b16b95ea0fd2454587ead5c121d30a7, type: 3}
       propertyPath: m_Pivot.x
@@ -108513,7 +108513,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2506763302409533147, guid: 6d4649a0ddc04604fab7f533186daaa1, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2893919700525891346, guid: 6d4649a0ddc04604fab7f533186daaa1, type: 3}
       propertyPath: m_Pivot.x
@@ -123958,8 +123958,8 @@ Transform:
   m_GameObject: {fileID: 1901974334}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 6, y: -16.000002, z: 0}
-  m_LocalScale: {x: 0.1, y: 0.12, z: 0.12}
+  m_LocalPosition: {x: 6, y: -15.000001, z: 0}
+  m_LocalScale: {x: 0.1, y: 0.2, z: 0.12}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 805066631}
