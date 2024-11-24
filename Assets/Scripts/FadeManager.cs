@@ -61,6 +61,7 @@ public class FadeScript : MonoBehaviour
 
     public void FadeOut()
     {
+        FollowPlayer.dontMove = true;
         fadeout = true;
     }
 }

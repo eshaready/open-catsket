@@ -66,8 +66,10 @@ public class SettingsButton : MonoBehaviour
         {
             hws.setLocked(purchased);
         }
+        EventBus.Publish<ClickEvent>(new ClickEvent());
         switch (setting)
         {
+            
             case Setting.CONTINUE:
                 GameObject mmg = GameObject.Find("PauseManager");
                 PauseManager pm = mmg.GetComponent<PauseManager>();

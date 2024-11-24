@@ -37,7 +37,6 @@ public class MusicManager : MonoBehaviour
             PlayTrack(track);
         }
 
-
         if (SceneManager.GetActiveScene().name == "MainMenu" || SceneManager.GetActiveScene().name == "LevelSelect")
         {
             if (track != MusicTrack.THEME)
@@ -77,6 +76,11 @@ public class MusicManager : MonoBehaviour
 
     private void Update()
     {
+        if (!audioSource.isPlaying && toggleMusic)
+        {
+            PlayTrack(track);
+        }
+
         if (hasSuperStates != null)
         {
             if (hasSuperStates.state == HasSuperStates.SuperState.GHOST)
@@ -104,7 +108,7 @@ public class MusicManager : MonoBehaviour
     {
         musicDictionary = new Dictionary<MusicTrack, AudioClip>();
         audioSource = gameObject.AddComponent<AudioSource>();
-        audioSource.loop = true;
+        audioSource.loop = false;
         audioSource.volume = 0.5f;
 
         chorusFilter = gameObject.AddComponent<AudioChorusFilter>();

@@ -191,7 +191,7 @@ public class JumpIntoBox : MonoBehaviour
             if (Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.RightShift) && !isJumping && !inBox)
             {
                 nearestBox = GetNearestBox();
-                if (direction > 0) { 
+                if (direction > 0 && !FollowPlayer.dontMove) { 
                 
                     if (hss.getSuperState() == HasSuperStates.SuperState.GHOST)
                     {
@@ -221,7 +221,7 @@ public class JumpIntoBox : MonoBehaviour
             if (Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.RightShift) && !isJumping && !inBox)
             {
                 Debug.Log("Trying to shift back");
-                if (direction > 0)
+                if (direction > 0 && !FollowPlayer.dontMove)
                 {
                     StartCoroutine(TravelToParent(direction));
                 }

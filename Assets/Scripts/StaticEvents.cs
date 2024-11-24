@@ -39,6 +39,14 @@ public class DeadEvent { }
 public class TrueDeadEvent { }
 public class KeyEvent { }
 public class ButtonEnterEvent { }
+public class FreeCamMoveEvent { }
+public class FreeCamEvent { }
+public class LaserOffEvent { }
+public class LaserOnEvent { }
+public class ClickEvent { }
+public class BoxThrowEvent { }
+public class BoxDestroyEvent { }
+public class BoxGrabEvent { }
 
 public class DoneFadingEvent {
 
