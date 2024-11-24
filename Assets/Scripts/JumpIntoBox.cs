@@ -123,7 +123,7 @@ public class JumpIntoBox : MonoBehaviour
             RaycastHit right;
             RaycastHit up_unit2;
 
-            LayerMask layerMask = LayerMask.GetMask("Default", "Ground", "OnlyGhostPassThrough", "Box");
+            LayerMask layerMask = LayerMask.GetMask("Ground", "OnlyGhostPassThrough", "Box");
 
             RaycastHit hit1;
             RaycastHit hit2;
@@ -207,7 +207,7 @@ public class JumpIntoBox : MonoBehaviour
             {
                 nearestBox = GetNearestBox();
 
-                if (direction > 0) { 
+                if (direction > 0 && !FollowPlayer.dontMove) { 
                    
                     if (hss.getSuperState() == HasSuperStates.SuperState.GHOST)
                     {
@@ -238,7 +238,7 @@ public class JumpIntoBox : MonoBehaviour
             if (Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.RightShift) && !isJumping && !inBox)
             {
                 Debug.Log("Trying to shift back");
-                if (direction > 0)
+                if (direction > 0 && !FollowPlayer.dontMove)
                 {
                     rb.velocity = Vector3.zero;
                     boxRb.velocity = Vector3.zero;

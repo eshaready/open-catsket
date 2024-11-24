@@ -15,17 +15,19 @@ public class LevelCompleteEvent
     }
 }
 
-public class JumpEvent { 
+public class JumpEvent
+{
 
     public JumpEvent()
     {
         Debug.Log("JumpEvent published.");
     }
-    
+
 }
-public class GroundedEvent {
-    
-   
+public class GroundedEvent
+{
+
+
 }
 public class RunEvent { }
 public class EnterBoxEvent { }
@@ -37,10 +39,21 @@ public class AliveEvent { }
 
 public class DeadEvent { }
 public class TrueDeadEvent { }
+
+public class DieAndResetEvent { } // published only when our alive cat dies for real
 public class KeyEvent { }
 public class ButtonEnterEvent { }
+public class FreeCamMoveEvent { }
+public class FreeCamEvent { }
+public class LaserOffEvent { }
+public class LaserOnEvent { }
+public class ClickEvent { }
+public class BoxThrowEvent { }
+public class BoxDestroyEvent { }
+public class BoxGrabEvent { }
 
-public class DoneFadingEvent {
+public class DoneFadingEvent
+{ // published when our alpha goes from 1-->0 
 
     public DoneFadingEvent()
     {
@@ -48,6 +61,9 @@ public class DoneFadingEvent {
     }
 
 }
+
+public class FadedToBlackEvent { } // published when our alpha goes from 0-->1
+
 
 public class SceneResetEvent
 {

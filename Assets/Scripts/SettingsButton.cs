@@ -55,7 +55,7 @@ public class SettingsButton : MonoBehaviour
         //AudioSource acl = mmg.GetComponent<AudioSource>();
         //if (mmg != null)
         //{
-            //acl.volume = GlobalStats.toggleMusic ? 0.333f : 0f;
+        //acl.volume = GlobalStats.toggleMusic ? 0.333f : 0f;
         //}
     }
 
@@ -66,8 +66,10 @@ public class SettingsButton : MonoBehaviour
         {
             hws.setLocked(purchased);
         }
+        EventBus.Publish<ClickEvent>(new ClickEvent());
         switch (setting)
         {
+
             case Setting.CONTINUE:
                 GameObject mmg = GameObject.Find("PauseManager");
                 PauseManager pm = mmg.GetComponent<PauseManager>();
