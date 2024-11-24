@@ -17,6 +17,7 @@ public class ButtonLoadLevel : MonoBehaviour
 
     void TaskOnClick()
     {
+        EventBus.Publish<ClickEvent>(new ClickEvent());
         SceneManager.LoadScene(scene);
     }
 }

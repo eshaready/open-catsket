@@ -27,6 +27,13 @@ public class BasicMovement : MonoBehaviour
     bool stopjumping;
     bool justJumped;
 
+    enum GroundState
+    {
+        GROUNDED, JUMPING, UPWARDS, DOWNWARDS
+    }
+    GroundState groundState = GroundState.GROUNDED;
+
+
     HasSuperStates.SuperState currentState;
 
     // Start is called before the first frame update
@@ -54,6 +61,10 @@ public class BasicMovement : MonoBehaviour
         currentState = hss.getSuperState();
         UpdateHorizontal();
         CheckIfGrounded();
+        if (FollowPlayer.dontMove)
+        {
+            return;
+        }
         if (climbing)
         {
             if (Input.GetKey(KeyCode.Space)) {
@@ -67,6 +78,10 @@ public class BasicMovement : MonoBehaviour
             {
                 DisableClimb();
                 EventBus.Publish<JumpEvent>(new JumpEvent());
+                if (groundState == GroundState.GROUNDED)
+                {
+                    groundState = GroundState.JUMPING;
+                }
                 on_ground = false;
             }
         }
@@ -75,6 +90,10 @@ public class BasicMovement : MonoBehaviour
             if ((Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W)) && on_ground && rb.useGravity == true)
             {
                 EventBus.Publish<JumpEvent>(new JumpEvent());
+                if (groundState == GroundState.GROUNDED)
+                {
+                    groundState = GroundState.JUMPING;
+                }
                 on_ground = false;
                 justJumped = true;
             }
@@ -119,6 +138,21 @@ public class BasicMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (groundState == GroundState.UPWARDS)
+        {
+            if (rb.velocity.y < 0)
+            {
+                groundState = GroundState.DOWNWARDS;
+            }
+        }
+        if (groundState == GroundState.JUMPING)
+        {
+            if (rb.velocity.y > 0)
+            {
+                groundState = GroundState.UPWARDS;
+            }
+        }
+
         if (currentState == HasSuperStates.SuperState.GHOST)
         {
             if (Input.GetKey(KeyCode.Space) || Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W))
@@ -158,32 +192,41 @@ public class BasicMovement : MonoBehaviour
     {
         float horizontal_input = Input.GetAxisRaw("Horizontal");
         float horizontal_velocity = rb.velocity.x + horizontal_input * movementSpeed;
-        if (horizontal_velocity > maxSpeed)
+        if (FollowPlayer.dontMove)
         {
-            horizontal_velocity = maxSpeed;
+            horizontal_velocity = 0f;
+            horizontal_input = 0f;
         }
-        else if (horizontal_velocity < -maxSpeed)
+        else
         {
-            horizontal_velocity = -maxSpeed;
-        }
-
-        if (!on_ground)
-        {
-            horizontal_velocity *= horizontalInAirDampening;
-        }
-        else 
-        {
-            if (horizontal_input < 0.03 && horizontal_input > -0.03)
+            if (horizontal_velocity > maxSpeed)
             {
-                horizontal_velocity = 0f;
+                horizontal_velocity = maxSpeed;
             }
-            if ((horizontal_velocity < -0.1 || horizontal_velocity > 0.1))
+            else if (horizontal_velocity < -maxSpeed)
             {
-                EventBus.Publish<RunEvent>(new RunEvent());
+                horizontal_velocity = -maxSpeed;
+            }
+
+            if (!on_ground)
+            {
+                horizontal_velocity *= horizontalInAirDampening;
+            }
+            else
+            {
+                if (horizontal_input < 0.03 && horizontal_input > -0.03)
+                {
+                    horizontal_velocity = 0f;
+                }
+                if ((horizontal_velocity < -0.1 || horizontal_velocity > 0.1))
+                {
+                    EventBus.Publish<RunEvent>(new RunEvent());
+                }
             }
         }
 
         rb.velocity = new Vector2(horizontal_velocity, rb.velocity.y);
+
     }
 
     void CheckIfGrounded()
@@ -271,8 +314,12 @@ public class BasicMovement : MonoBehaviour
                         justJumped = false;
                         Debug.Log("Detected the ground/box, publishing that jumping ended");
                     }
-                    
-                    EventBus.Publish<GroundedEvent>(new GroundedEvent());
+                    if (groundState == GroundState.DOWNWARDS)
+                    {
+                        groundState = GroundState.GROUNDED;
+                        EventBus.Publish<GroundedEvent>(new GroundedEvent());
+                    }
+
                 }
                 return true;
             }

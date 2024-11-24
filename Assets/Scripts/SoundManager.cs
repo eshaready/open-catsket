@@ -6,7 +6,8 @@ public class SoundManager : MonoBehaviour
 {
     public enum SoundType
     {
-        WALK, WALK_GROUND, WALK_CARDBOARD, WALK_METAL, CAT_A, CAT_B, JUMP, JUMP_LAND, BOX_ENTER, BOX_LEAVE, KEY, BUTTON, DEAD
+        WALK, WALK_GROUND, WALK_CARDBOARD, WALK_METAL, CAT_A, CAT_B, JUMP, JUMP_LAND, BOX_ENTER, BOX_LEAVE, KEY, BUTTON, DEAD,
+        BOX_GRAB, BOX_THROW, CLICK, BOX_DESTROY, LASER_OFF
     }
 
     public static bool toggleSFX = true;
@@ -109,10 +110,18 @@ public class SoundManager : MonoBehaviour
         EventBus.Subscribe<JumpEvent>(OnJumpEvent);
         EventBus.Subscribe<RunEvent>(OnRunEvent);
         EventBus.Subscribe<GroundedEvent>(OnGroundedEvent);
+        EventBus.Subscribe<FreeCamMoveEvent>(OnFreeCamMoveEvent);
+        EventBus.Subscribe<FreeCamEvent>(OnFreeCamEvent);
         EventBus.Subscribe<EnterBoxEvent>(OnBoxEnterEvent);
         EventBus.Subscribe<LevelCompleteEvent>(OnLevelCompleteEvent);
         EventBus.Subscribe<TrueDeadEvent>(OnTrueDeadEvent);
         EventBus.Subscribe<ButtonEnterEvent>(OnButtonEnterEvent);
+        EventBus.Subscribe<BoxGrabEvent>(OnBoxGrabEvent);
+        EventBus.Subscribe<BoxThrowEvent>(OnBoxThrowEvent);
+        EventBus.Subscribe<BoxDestroyEvent>(OnBoxDestroyEvent);
+        EventBus.Subscribe<ClickEvent>(OnClickEvent);
+        EventBus.Subscribe<LaserOnEvent>(OnLaserOnEvent);
+        EventBus.Subscribe<LaserOffEvent>(OnLaserOffEvent);
         EventBus.Subscribe<KeyEvent>(OnKeyEvent);
     }
 
@@ -148,7 +157,7 @@ public class SoundManager : MonoBehaviour
             case SoundType.WALK_METAL: 
                 return "Walk_Metal";
             case SoundType.WALK:
-                return "Walk_NORMAL";
+                return "Walk_Normal";
             case SoundType.CAT_A: 
                 return "Cat1";
             case SoundType.CAT_B: 
@@ -167,7 +176,19 @@ public class SoundManager : MonoBehaviour
                 return "Key_Grab";
             case SoundType.BUTTON:
                 return "Button";
+            case SoundType.BOX_GRAB:
+                return "Box_Impact";
+            case SoundType.CLICK:
+                return "Click";
+            case SoundType.BOX_THROW:
+                return "Crinkle";
+            case SoundType.BOX_DESTROY:
+                return "Box_Destroy";
+            case SoundType.LASER_OFF:
+                return "Laser_Return";
             default: return "";
+
+
         }
     }
 
@@ -246,10 +267,42 @@ public class SoundManager : MonoBehaviour
     }
     private void OnTrueDeadEvent(TrueDeadEvent e)
     {
-        instance.PlaySound(SoundType.DEAD);
+        instance.PlaySound(SoundType.CAT_B);
     }
     private void OnKeyEvent(KeyEvent e)
     {
         instance.PlaySound(SoundType.KEY);
+    }
+    private void OnFreeCamMoveEvent(FreeCamMoveEvent e)
+    {
+        instance.PlaySound(SoundType.WALK_GROUND);
+    }
+    private void OnFreeCamEvent(FreeCamEvent e)
+    {
+        instance.PlaySound(SoundType.CLICK);
+    }
+    private void OnBoxGrabEvent(BoxGrabEvent e)
+    {
+        instance.PlaySound(SoundType.BOX_GRAB);
+    }
+    private void OnBoxThrowEvent(BoxThrowEvent e)
+    {
+
+    }
+    private void OnBoxDestroyEvent(BoxDestroyEvent e)
+    {
+        instance.PlaySound(SoundType.BOX_DESTROY);
+    }
+    private void OnClickEvent(ClickEvent e)
+    {
+        instance.PlaySound(SoundType.CLICK);
+    }
+    private void OnLaserOnEvent(LaserOnEvent e)
+    {
+        instance.PlaySound(SoundType.DEAD);
+    }
+    private void OnLaserOffEvent(LaserOffEvent e)
+    {
+        instance.PlaySound(SoundType.LASER_OFF);
     }
 }
