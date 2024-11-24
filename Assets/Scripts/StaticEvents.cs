@@ -38,7 +38,7 @@ public class DoorOpenToTextEvent { }
 public class AliveEvent { }
 
 public class DeadEvent { }
-public class TrueDeadEvent { }
+public class TrueDeadEvent { } 
 
 public class DieAndResetEvent { } // published only when our alive cat dies for real
 public class KeyEvent { }

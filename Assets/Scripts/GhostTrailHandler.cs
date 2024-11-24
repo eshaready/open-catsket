@@ -75,7 +75,7 @@ public class GhostTrailHandler : MonoBehaviour
             sr.color = Color.white;
             if (currentBox != null)
             {
-                Debug.Log("Hard stopping circle from ghost trail handler");
+                //Debug.Log("Hard stopping circle from ghost trail handler");
                 currentBox.HardStopCircle();
             }
         }
