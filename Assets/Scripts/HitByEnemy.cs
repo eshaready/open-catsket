@@ -60,7 +60,7 @@ public class HitByEnemy : MonoBehaviour
         
         Rigidbody rb = transform.gameObject.GetComponent<Rigidbody>();
         rb.velocity = Vector3.zero;
-        Debug.LogError(bm);
+        
         yield return new WaitForSeconds(0.7f);
         if (alive)
         {
