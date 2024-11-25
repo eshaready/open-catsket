@@ -925,6 +925,14 @@ PrefabInstance:
       propertyPath: m_LocalPosition.x
       value: 16.75
       objectReference: {fileID: 0}
+    - target: {fileID: 4108742226088821771, guid: ca13f6727ee4e44678f91145eb186e3e, type: 3}
+      propertyPath: m_SortingLayer
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4108742226088821771, guid: ca13f6727ee4e44678f91145eb186e3e, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -1557079673
+      objectReference: {fileID: 0}
     - target: {fileID: 6803051081920811229, guid: ca13f6727ee4e44678f91145eb186e3e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.75
@@ -2315,7 +2323,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 492993453
   m_SortingLayer: 1
-  m_SortingOrder: 2
+  m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: 7d6a6e72e7a064c46b69ed4746757a14, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -5108,7 +5116,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 492993453
   m_SortingLayer: 1
-  m_SortingOrder: 2
+  m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: 9f8dc50e9e47b4eee9d650ef12356b8c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -23329,8 +23337,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 492993453
-  m_SortingLayer: 1
+  m_SortingLayerID: -1557079673
+  m_SortingLayer: 2
   m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: b2db10bf998bf4f64bb34b2e44716b3d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -28977,7 +28985,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 492993453
   m_SortingLayer: 1
-  m_SortingOrder: 2
+  m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: 9f8dc50e9e47b4eee9d650ef12356b8c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -35098,7 +35106,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 492993453
   m_SortingLayer: 1
-  m_SortingOrder: 2
+  m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: 9f8dc50e9e47b4eee9d650ef12356b8c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -55591,7 +55599,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 492993453
   m_SortingLayer: 1
-  m_SortingOrder: 2
+  m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: 7d6a6e72e7a064c46b69ed4746757a14, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0

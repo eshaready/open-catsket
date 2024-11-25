@@ -3522,7 +3522,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 492993453
   m_SortingLayer: 1
-  m_SortingOrder: 1
+  m_SortingOrder: 2
   m_Sprite: {fileID: 21300000, guid: fc0b7ed61e1df41ac9572d82972ff649, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -14388,7 +14388,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 492993453
   m_SortingLayer: 1
-  m_SortingOrder: 2
+  m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: 9f8dc50e9e47b4eee9d650ef12356b8c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -17632,6 +17632,14 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: -3
       objectReference: {fileID: 0}
+    - target: {fileID: 4108742226088821771, guid: ca13f6727ee4e44678f91145eb186e3e, type: 3}
+      propertyPath: m_SortingLayer
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4108742226088821771, guid: ca13f6727ee4e44678f91145eb186e3e, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -1557079673
+      objectReference: {fileID: 0}
     - target: {fileID: 6803051081920811229, guid: ca13f6727ee4e44678f91145eb186e3e, type: 3}
       propertyPath: m_LocalPosition.x
       value: -11.5
@@ -19143,7 +19151,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 492993453
   m_SortingLayer: 1
-  m_SortingOrder: 2
+  m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: 9f8dc50e9e47b4eee9d650ef12356b8c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -19499,6 +19507,22 @@ PrefabInstance:
     - target: {fileID: 2556950065575307406, guid: ca13f6727ee4e44678f91145eb186e3e, type: 3}
       propertyPath: m_LocalPosition.y
       value: -3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4108742226088821771, guid: ca13f6727ee4e44678f91145eb186e3e, type: 3}
+      propertyPath: m_SortingLayer
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4108742226088821771, guid: ca13f6727ee4e44678f91145eb186e3e, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -1557079673
+      objectReference: {fileID: 0}
+    - target: {fileID: 5200819588535396207, guid: ca13f6727ee4e44678f91145eb186e3e, type: 3}
+      propertyPath: m_SortingLayer
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5200819588535396207, guid: ca13f6727ee4e44678f91145eb186e3e, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -1557079673
       objectReference: {fileID: 0}
     - target: {fileID: 6803051081920811229, guid: ca13f6727ee4e44678f91145eb186e3e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -43036,7 +43060,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 492993453
   m_SortingLayer: 1
-  m_SortingOrder: 2
+  m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: 9f8dc50e9e47b4eee9d650ef12356b8c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -54986,6 +55010,14 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: -3
       objectReference: {fileID: 0}
+    - target: {fileID: 4108742226088821771, guid: ca13f6727ee4e44678f91145eb186e3e, type: 3}
+      propertyPath: m_SortingLayer
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4108742226088821771, guid: ca13f6727ee4e44678f91145eb186e3e, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -1557079673
+      objectReference: {fileID: 0}
     - target: {fileID: 6803051081920811229, guid: ca13f6727ee4e44678f91145eb186e3e, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1
@@ -63155,7 +63187,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 492993453
   m_SortingLayer: 1
-  m_SortingOrder: 2
+  m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: 9f8dc50e9e47b4eee9d650ef12356b8c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
