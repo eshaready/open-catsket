@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using static System.TimeZoneInfo;
 
 public class FadeScript : MonoBehaviour
@@ -12,6 +13,7 @@ public class FadeScript : MonoBehaviour
     public bool fadeout = false;
 
     private float transitionTime = 1f;
+    private float elapsedTime = 0f;
 
     void Start()
     {
@@ -21,6 +23,7 @@ public class FadeScript : MonoBehaviour
 
     void _ResetAlpha(DieAndResetEvent e)
     {
+        
         FadeIn();
     }
 
@@ -31,9 +34,11 @@ public class FadeScript : MonoBehaviour
     {
         if (fadein)
         {
-            canvasgroup.transform.parent.gameObject.SetActive(true);
+            Debug.Log("Fadein is true, begin fading to black");
+            //canvasgroup.transform.parent.gameObject.SetActive(true);
             if (canvasgroup.alpha < 1)
             {
+                Debug.Log("Alpha is " + canvasgroup.alpha);
                 canvasgroup.alpha += transitionTime * Time.deltaTime;
                 if (canvasgroup.alpha >= 1)
                 {
@@ -46,11 +51,16 @@ public class FadeScript : MonoBehaviour
 
         if (fadeout)
         {
-            canvasgroup.transform.parent.gameObject.SetActive(true);
+            Debug.Log("Fadeout is true, begin fading out");
+            //canvasgroup.transform.parent.gameObject.SetActive(true);
             if (canvasgroup.alpha >= 0)
             {
+                Debug.Log("Alpha is " + canvasgroup.alpha);
+                Debug.Log("Deltatime is " + Time.deltaTime);
+                //Debug.Log("TransitionTime is " + transitionTime);
                 canvasgroup.alpha -= transitionTime * Time.deltaTime;
-                if (canvasgroup.alpha == 0)
+                elapsedTime += Time.deltaTime;
+                if (canvasgroup.alpha <= 0)
                 {
                     fadeout = false;
                     EventBus.Publish<DoneFadingEvent>(new DoneFadingEvent());
@@ -62,12 +72,22 @@ public class FadeScript : MonoBehaviour
 
     public void FadeIn()
     {
+        //Debug.Log("Fading to black");
         fadein = true;
     }
 
     public void FadeOut()
     {
-        FollowPlayer.dontMove = true;
+        if(SceneManager.GetActiveScene().name != "MainMenu")
+        {
+            Debug.Log("Movement disabled");
+            FollowPlayer.dontMove = true;
+        }
+        else
+        {
+            FollowPlayer.dontMove = false;
+        }
+        
         fadeout = true;
     }
 }

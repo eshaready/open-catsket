@@ -88,6 +88,7 @@ public class SettingsButton : MonoBehaviour
                 SoundManager.ToggleSounds(purchased);
                 break;
             case Setting.QUIT:
+                EventBus.Publish<SceneResetEvent>(new SceneResetEvent());
                 SceneManager.LoadScene("MainMenu");
                 break;
         }

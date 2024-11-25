@@ -7,18 +7,31 @@ public class FadeInOnScene : MonoBehaviour
     // Start is called before the first frame update
 
     FadeScript fade;
-    void Start()
+
+    private void Awake()
     {
-        EventBus.Subscribe<DieAndResetEvent>(_FadeOnDeath);
         fade = GetComponent<FadeScript>();
         fade.FadeOut();
         Debug.Log("Fading finished, now we should publish the event.");
+    }
+    void Start()
+    {
+        EventBus.Subscribe<DieAndResetEvent>(_FadeOnDeath);
+        EventBus.Subscribe<SceneResetEvent>(_FadeOnReset);
+       
         
     }
 
     void _FadeOnDeath(DieAndResetEvent e)
     {
         fade.FadeOut();
+        Debug.Log("Fading out");
+    }
+
+    void _FadeOnReset(SceneResetEvent e)
+    {
+        fade.FadeOut();
+
     }
 
     
