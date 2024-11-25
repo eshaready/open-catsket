@@ -77,19 +77,24 @@ public class FollowPlayer : MonoBehaviour
         this.transform.position = playerPosition;
 
         GameObject door = GameObject.Find("Door");
-        if (door != null)
+        Vector3 doorPosition = new Vector3(
+           Mathf.Clamp(door.transform.position.x, minX, maxX),
+           Mathf.Clamp(door.transform.position.y, minY, maxY),
+           -10
+        );
+        this.transform.position = doorPosition;
+
+        if (useDoorTransition)
         {
-            Vector3 doorPosition = new Vector3(
-                Mathf.Clamp(door.transform.position.x, minX, maxX),
-                Mathf.Clamp(door.transform.position.y, minY, maxY),
-                -10
-            );
             this.transform.position = doorPosition;
+        }
+        else
+        {
+            this.transform.position = playerPosition;
         }
 
         currentState = CameraState.TRANSITION;
         TogglePlayerMovement(false);
-        useDoorTransition = true;
         dontMove = true;
     }
 
@@ -104,6 +109,8 @@ public class FollowPlayer : MonoBehaviour
         else
         {
             dontMove = false;
+            TogglePlayerMovement(true);
+            currentState = CameraState.FOLLOW_PLAYER;
         }
     }
 

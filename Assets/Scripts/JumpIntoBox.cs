@@ -16,7 +16,7 @@ public class JumpIntoBox : MonoBehaviour
     HasSuperStates hss;
     SpriteRenderer sr;
     CapsuleCollider catColl;
-    
+    Collider[] hitColliders;
 
     List<GameObject> nearbyBoxes;
     // nearbyBoxes logs all the boxes near to avoid the issue of 2+ being so close together that ontriggerenter/exit doesn't work properly
@@ -96,6 +96,116 @@ public class JumpIntoBox : MonoBehaviour
             {
                 return parentBox.GetComponent<TetherSettings>();
             }
+        }
+    }
+
+    private void FixedUpdate()
+    {
+        RaycastHit up_unit1;
+        RaycastHit left;
+        RaycastHit right;
+        RaycastHit up_unit2;
+
+        LayerMask layerMask = LayerMask.GetMask("Default", "Ground", "OnlyGhostPassThrough", "Box");
+
+        RaycastHit hit1;
+        RaycastHit hit2;
+        RaycastHit hit3;  // For the upward raycast
+        bool boolHit1 = true, boolHit2 = true, boolHit3 = true;
+        // Raycast to the right
+
+        if (nearestBox) { 
+            if (Physics.Raycast(nearestBox.transform.position, Vector3.right, out hit1, 1.5f, layerMask))
+            {
+                // Debug.Log("Hit right");
+                Debug.DrawRay(nearestBox.transform.position, Vector3.right * hit1.distance, Color.red);
+                boolHit1 = false;
+            }
+            // Raycast to the left
+            if (Physics.Raycast(nearestBox.transform.position, Vector3.left, out hit2, 1.5f, layerMask))
+            {
+                boolHit2 = false;
+                //Debug.Log("Hit left");
+                Debug.DrawRay(nearestBox.transform.position, Vector3.left * hit2.distance, Color.red);
+            }
+            // Raycast upwards
+            if (Physics.Raycast(nearestBox.transform.position, Vector3.up, out hit3, 1.5f, layerMask))
+            {
+                boolHit3 = false;
+                // Debug.Log("Hit up");
+                Debug.DrawRay(nearestBox.transform.position, Vector3.up * hit3.distance, Color.red);
+            }
+            if (boolHit1 && boolHit2 && boolHit3)
+            {
+                // Draw rays to show the directions we checked but did not hit anything
+                Debug.DrawRay(nearestBox.transform.position, Vector3.right * 1.5f, Color.white);
+                Debug.DrawRay(nearestBox.transform.position, Vector3.left * 1.5f, Color.white);
+                Debug.DrawRay(nearestBox.transform.position, Vector3.up * 1.5f, Color.white);
+                //Debug.Log("Did not Hit");
+            }
+
+
+
+            if (!Physics.Raycast(nearestBox.transform.position, Vector3.up, out up_unit1, 1.5f, layerMask))
+            {
+
+                //Debug.DrawRay(nearestBox.transform.position, Vector3.up * up_unit1.distance, Color.red, layerMask);
+                direction = 1;
+            }
+            else if (!Physics.Raycast(nearestBox.transform.position, Vector3.left, out left, 1.5f, layerMask))
+            {
+                //Debug.DrawRay(nearestBox.transform.position, Vector3.left * left.distance, Color.red, layerMask);
+                direction = 2;
+            }
+            else if (!Physics.Raycast(nearestBox.transform.position, Vector3.right, out right, 1.5f, layerMask))
+            {
+
+                //Debug.DrawRay(nearestBox.transform.position, Vector3.right * up_unit1.distance, Color.red, layerMask);
+                direction = 3;
+            }
+
+
+            Vector3 rayOrigin = nearestBox.transform.position; // Your raycast origin
+            float detectionRadius = 0.1f; // Small radius to detect overlap around the raycast origin
+            LayerMask layerMask2 = LayerMask.GetMask("Default", "Ground");
+            Collider[] hitColliders = Physics.OverlapSphere(rayOrigin, detectionRadius,layerMask2);
+            int sum = 0;
+            bool isInsideAnotherObject = false;
+            foreach (Collider collider in hitColliders)
+            {
+                if (collider.gameObject.name != nearestBox.gameObject.name) // Check to exclude self
+                {
+
+                  
+                    isInsideAnotherObject = true;
+                    break;
+                }
+            }
+           
+
+            if (isInsideAnotherObject)
+            {
+
+
+                direction = 0;
+            }
+            
+        
+        
+        }
+        
+
+
+    }
+
+
+    void OnDrawGizmos()
+    {if (nearestBox)
+        {
+            Gizmos.color = Color.red;
+            Vector3 rayOrigin = nearestBox.transform.position;
+            float detectionRadius = 0.1f;
+            Gizmos.DrawWireSphere(rayOrigin, detectionRadius);
         }
     }
 
@@ -198,8 +308,8 @@ public class JumpIntoBox : MonoBehaviour
         }
 
         
-          // Debug.LogError("Direction Location");
-            //        Debug.LogError(direction);
+           //Debug.LogError("Direction Location");
+             //       Debug.LogError(direction);
 
         if (nearbyBoxes.Count > 0 && !inBox)
         {
