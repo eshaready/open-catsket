@@ -123,7 +123,7 @@ public class JumpIntoBox : MonoBehaviour
             RaycastHit right;
             RaycastHit up_unit2;
 
-            LayerMask layerMask = LayerMask.GetMask("Ground", "OnlyGhostPassThrough", "Box");
+            LayerMask layerMask = LayerMask.GetMask("Ground", "OnlyGhostPassThrough", "Box","Default");
 
             RaycastHit hit1;
             RaycastHit hit2;
