@@ -16,7 +16,7 @@ public class JumpIntoBox : MonoBehaviour
     HasSuperStates hss;
     SpriteRenderer sr;
     CapsuleCollider catColl;
-    
+    Collider[] hitColliders;
 
     List<GameObject> nearbyBoxes;
     // nearbyBoxes logs all the boxes near to avoid the issue of 2+ being so close together that ontriggerenter/exit doesn't work properly
@@ -99,37 +99,22 @@ public class JumpIntoBox : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
-    void Update()
+    private void FixedUpdate()
     {
-        if (Input.GetKeyDown(KeyCode.KeypadEquals))
-        {
-            Debug.Log("Near box state is: " + catNearBox);
-        }
+        RaycastHit up_unit1;
+        RaycastHit left;
+        RaycastHit right;
+        RaycastHit up_unit2;
 
-        for (int i = nearbyBoxes.Count - 1; i >= 0; i--)
-        {
-            GameObject box = nearbyBoxes[i];
-            if (box == null)
-            {
-                nearbyBoxes.Remove(box);
-            }
-        }
-        
-        if (nearestBox != null)
-        {
-            RaycastHit up_unit1;
-            RaycastHit left;
-            RaycastHit right;
-            RaycastHit up_unit2;
+        LayerMask layerMask = LayerMask.GetMask("Default", "Ground", "OnlyGhostPassThrough", "Box");
 
-            LayerMask layerMask = LayerMask.GetMask("Default", "Ground", "OnlyGhostPassThrough", "Box");
+        RaycastHit hit1;
+        RaycastHit hit2;
+        RaycastHit hit3;  // For the upward raycast
+        bool boolHit1 = true, boolHit2 = true, boolHit3 = true;
+        // Raycast to the right
 
-            RaycastHit hit1;
-            RaycastHit hit2;
-            RaycastHit hit3;  // For the upward raycast
-            bool boolHit1 = true, boolHit2= true, boolHit3 = true;
-            // Raycast to the right
+        if (nearestBox) { 
             if (Physics.Raycast(nearestBox.transform.position, Vector3.right, out hit1, 1.5f, layerMask))
             {
                 // Debug.Log("Hit right");
@@ -178,28 +163,68 @@ public class JumpIntoBox : MonoBehaviour
                 //Debug.DrawRay(nearestBox.transform.position, Vector3.right * up_unit1.distance, Color.red, layerMask);
                 direction = 3;
             }
-            /*else
+
+
+            Vector3 rayOrigin = nearestBox.transform.position; // Your raycast origin
+            float detectionRadius = 0.1f; // Small radius to detect overlap around the raycast origin
+            LayerMask layerMask2 = LayerMask.GetMask("Default", "Ground");
+            Collider[] hitColliders = Physics.OverlapSphere(rayOrigin, detectionRadius,layerMask2);
+            int sum = 0;
+            bool isInsideAnotherObject = false;
+            foreach (Collider collider in hitColliders)
             {
-                GameObject object_up = up_unit1.transform.gameObject;
-
-                int origlayer = object_up.layer;
-                object_up.layer = 2;
-
-
-                if (!Physics.Raycast(nearestBox.transform.position, Vector3.up, out up_unit2, 2.5f, layerMask))
+                if (collider.gameObject.name != nearestBox.gameObject.name) // Check to exclude self
                 {
-                    //Debug.DrawRay(nearestBox.transform.position, Vector3.right * up_unit2.distance, Color.red, layerMask);
-                    direction = 4;
+
+                  
+                    isInsideAnotherObject = true;
+                    break;
                 }
+            }
+           
 
-                object_up.layer = origlayer;
+            if (isInsideAnotherObject)
+            {
 
-            }*/
+
+                direction = 0;
+            }
+            
+        
+        
+        }
+        
+
+
+    }
+
+
+    void OnDrawGizmos()
+    {if (nearestBox)
+        {
+            Gizmos.color = Color.red;
+            Vector3 rayOrigin = nearestBox.transform.position;
+            float detectionRadius = 0.1f;
+            Gizmos.DrawWireSphere(rayOrigin, detectionRadius);
+        }
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.KeypadEquals))
+        {
+            Debug.Log("Near box state is: " + catNearBox);
         }
 
-        
-          // Debug.LogError("Direction Location");
-            //        Debug.LogError(direction);
+        for (int i = nearbyBoxes.Count - 1; i >= 0; i--)
+        {
+            GameObject box = nearbyBoxes[i];
+            if (box == null)
+            {
+                nearbyBoxes.Remove(box);
+            }
+        }
 
         if (nearbyBoxes.Count > 0 && !inBox)
         {
@@ -207,7 +232,7 @@ public class JumpIntoBox : MonoBehaviour
             {
                 nearestBox = GetNearestBox();
 
-                if (direction > 0) { 
+                if (direction > 0 && !FollowPlayer.dontMove) { 
                    
                     if (hss.getSuperState() == HasSuperStates.SuperState.GHOST)
                     {
@@ -238,7 +263,7 @@ public class JumpIntoBox : MonoBehaviour
             if (Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.RightShift) && !isJumping && !inBox)
             {
                 Debug.Log("Trying to shift back");
-                if (direction > 0)
+                if (direction > 0 && !FollowPlayer.dontMove)
                 {
                     rb.velocity = Vector3.zero;
                     boxRb.velocity = Vector3.zero;
