@@ -7,7 +7,7 @@ public class SettingsButton : MonoBehaviour
 {
     public enum Setting
     {
-        CONTINUE, RETURN, MUSIC, SFX, QUIT, START
+        CONTINUE, RETURN, MUSIC, SFX, QUIT, START, LEVELSELECT
     }
 
     public Setting setting;
@@ -90,6 +90,10 @@ public class SettingsButton : MonoBehaviour
             case Setting.QUIT:
                 EventBus.Publish<SceneResetEvent>(new SceneResetEvent());
                 SceneManager.LoadScene("MainMenu");
+                break;
+            case Setting.LEVELSELECT:
+                EventBus.Publish<SceneResetEvent>(new SceneResetEvent());
+                SceneManager.LoadScene("LevelSelect");
                 break;
         }
     }
