@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: fea6cd21e288349afa5b34933f7b570a
+guid: 33c6cd3216a5245e9a48067980d6736b
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -72,7 +72,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -136,7 +136,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: AcidVat_0
+      name: AcidVat-sheet2_0
       rect:
         serializedVersion: 2
         x: 0
@@ -144,20 +144,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b074c7652d7474d7aa967003554d3ad0
-      internalID: -1497592542
+      spriteID: 0665dc7e078f2478d9d2c6dace709114
+      internalID: -871490043
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: AcidVat_1
+      name: AcidVat-sheet2_1
       rect:
         serializedVersion: 2
         x: 69
@@ -165,20 +165,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ead2b8193f8f14ab4ad30d002e2723d3
-      internalID: -1262073501
+      spriteID: f01f3b020676146db88d3cc493e21214
+      internalID: 2065425253
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: AcidVat_2
+      name: AcidVat-sheet2_2
       rect:
         serializedVersion: 2
         x: 138
@@ -186,14 +186,14 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 98f2e0b023f9848a9b54cac095bf9f4b
-      internalID: 281602403
+      spriteID: a0485b5b5288643bfb0bce6e2debacdf
+      internalID: 694151334
       vertices: []
       indices: 
       edges: []
@@ -209,9 +209,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      AcidVat_0: -1497592542
-      AcidVat_1: -1262073501
-      AcidVat_2: 281602403
+      AcidVat-sheet2_0: -871490043
+      AcidVat-sheet2_1: 2065425253
+      AcidVat-sheet2_2: 694151334
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
