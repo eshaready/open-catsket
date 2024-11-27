@@ -34,11 +34,11 @@ public class FadeScript : MonoBehaviour
     {
         if (fadein)
         {
-            Debug.Log("Fadein is true, begin fading to black");
+            //Debug.Log("Fadein is true, begin fading to black");
             //canvasgroup.transform.parent.gameObject.SetActive(true);
             if (canvasgroup.alpha < 1)
             {
-                Debug.Log("Alpha is " + canvasgroup.alpha);
+                //Debug.Log("Alpha is " + canvasgroup.alpha);
                 canvasgroup.alpha += transitionTime * Time.deltaTime;
                 if (canvasgroup.alpha >= 1)
                 {
@@ -51,12 +51,12 @@ public class FadeScript : MonoBehaviour
 
         if (fadeout)
         {
-            Debug.Log("Fadeout is true, begin fading out");
+            //Debug.Log("Fadeout is true, begin fading out");
             //canvasgroup.transform.parent.gameObject.SetActive(true);
             if (canvasgroup.alpha >= 0)
             {
-                Debug.Log("Alpha is " + canvasgroup.alpha);
-                Debug.Log("Deltatime is " + Time.deltaTime);
+                //Debug.Log("Alpha is " + canvasgroup.alpha);
+                //Debug.Log("Deltatime is " + Time.deltaTime);
                 //Debug.Log("TransitionTime is " + transitionTime);
                 canvasgroup.alpha -= transitionTime * Time.deltaTime;
                 elapsedTime += Time.deltaTime;
