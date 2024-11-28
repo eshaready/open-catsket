@@ -262,7 +262,7 @@ public class JumpIntoBox : MonoBehaviour
             // we can press shift to quickly lerp back to our parent box and become alive
             if (Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.RightShift) && !isJumping && !inBox)
             {
-                Debug.Log("Trying to shift back");
+                Debug.Log("Trying to shift back dir is " + direction + " can i not move " + FollowPlayer.dontMove + " parent is " + parentBox);
                 if (direction > 0 && !FollowPlayer.dontMove)
                 {
                     rb.velocity = Vector3.zero;
@@ -307,7 +307,7 @@ public class JumpIntoBox : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        //Debug.Log("Collision");
+        Debug.Log("Collision with " + other.tag);
         if (other.CompareTag("Box ENTER"))
         {
             if (!nearbyBoxes.Contains(other.gameObject))
