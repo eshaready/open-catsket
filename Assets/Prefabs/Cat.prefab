@@ -107,6 +107,10 @@ MonoBehaviour:
   - {fileID: 423280480, guid: 97dacc09029284d0faea17e6a114158e, type: 3}
   - {fileID: -962515791, guid: 97dacc09029284d0faea17e6a114158e, type: 3}
   - {fileID: -754673711, guid: 97dacc09029284d0faea17e6a114158e, type: 3}
+  ghostSpritesJumpingRight:
+  - {fileID: 2073937760, guid: 7a75b42feedff471ebe1e356e7687865, type: 3}
+  ghostSpritesJumpingLeft:
+  - {fileID: -750459956, guid: 7a75b42feedff471ebe1e356e7687865, type: 3}
   aliveSpritesRight:
   - {fileID: -804443084, guid: 57722e4ef250fa14f9821c35b5140567, type: 3}
   - {fileID: -1730527113, guid: 57722e4ef250fa14f9821c35b5140567, type: 3}

@@ -8,6 +8,8 @@ public class HasCharacterSprites : MonoBehaviour
 
     public Sprite[] ghostSpritesRight;
     public Sprite[] ghostSpritesLeft;
+    public Sprite[] ghostSpritesJumpingRight;
+    public Sprite[] ghostSpritesJumpingLeft;
 
     public Sprite[] aliveSpritesRight;
     public Sprite[] aliveSpritesLeft;
@@ -90,12 +92,26 @@ public class HasCharacterSprites : MonoBehaviour
             if (rb.velocity.x > 0.1)
             {
                 lastFacingRight = true;
-                currentSprites = isDead ? ghostDeathSpritesRight : ghostSpritesRight;
+                if (isJumping && !isDead)
+                {
+                    currentSprites = ghostSpritesJumpingRight;
+                }
+                else
+                {
+                    currentSprites = isDead ? ghostDeathSpritesRight : ghostSpritesRight;
+                }
+                
             }
             else if (rb.velocity.x < -0.1)
             {
                 lastFacingRight = false;
-                currentSprites = isDead ? ghostDeathSpritesLeft : ghostSpritesLeft;
+                if (isJumping & !isDead)
+                {
+                    currentSprites = ghostSpritesJumpingLeft;
+                } else
+                {
+                    currentSprites = isDead ? ghostDeathSpritesLeft : ghostSpritesLeft;
+                }
             }
             else
             {
