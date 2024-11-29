@@ -18,6 +18,7 @@ public class FadeScript : MonoBehaviour
     void Start()
     {
         EventBus.Subscribe<DieAndResetEvent>(_ResetAlpha);
+        canvasgroup.transform.parent.gameObject.SetActive(true);
         //canvasgroup.gameObject.SetActive(false);
     }
 
