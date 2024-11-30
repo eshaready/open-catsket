@@ -1,12 +1,23 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 using TMPro;
+
+[System.Serializable]
+public struct DialogueLine
+{
+    public string text;
+    public Character character;
+    public string expression;
+    public bool isLeft; // True for left, false for right
+}
 
 public class Dialogue : MonoBehaviour
 {
     public TextMeshProUGUI textComponent;
-    public string[] lines;
+    public Image characterImageLeft;
+    public Image characterImageRight;
+    public DialogueLine[] lines;
     public float textSpeed;
 
     private int index;
@@ -15,6 +26,9 @@ public class Dialogue : MonoBehaviour
     void Start()
     {
         textComponent.text = string.Empty;
+        characterImageLeft.enabled = false;
+        characterImageRight.enabled = false;
+
         StartDialogue();
     }
 
@@ -23,14 +37,14 @@ public class Dialogue : MonoBehaviour
     {
         if (Input.GetMouseButtonDown(0))
         {
-            if (textComponent.text == lines[index])
+            if (textComponent.text == lines[index].text)
             {
                 NextLine();
             }
             else
             {
                 StopAllCoroutines();
-                textComponent.text = lines[index];
+                textComponent.text = lines[index].text;
             }
         }
     }
@@ -38,12 +52,13 @@ public class Dialogue : MonoBehaviour
     void StartDialogue()
     {
         index = 0;
+        DisplayCharacterImage();
         StartCoroutine(TypeLine());
     }
 
     IEnumerator TypeLine()
     {
-        foreach (char c in lines[index].ToCharArray())
+        foreach (char c in lines[index].text.ToCharArray())
         {
             textComponent.text += c;
             yield return new WaitForSeconds(textSpeed);
@@ -56,11 +71,52 @@ public class Dialogue : MonoBehaviour
         {
             index++;
             textComponent.text = string.Empty;
+            DisplayCharacterImage();
             StartCoroutine(TypeLine());
         }
         else
         {
             gameObject.SetActive(false);
+            characterImageLeft.enabled = false;
+            characterImageRight.enabled = false;
+        }
+    }
+
+    void DisplayCharacterImage()
+    {
+        if (lines[index].character != null)
+        {
+            Sprite expressionSprite = GetExpressionSprite(lines[index].character, lines[index].expression);
+            if (expressionSprite != null)
+            {
+                if (lines[index].isLeft)
+                {
+                    characterImageLeft.sprite = expressionSprite;
+                    characterImageLeft.enabled = true;
+                    characterImageRight.enabled = false; // Hide the right image if the character is on the left
+                }
+                else
+                {
+                    characterImageRight.sprite = expressionSprite;
+                    characterImageRight.enabled = true;
+                    characterImageLeft.enabled = false; // Hide the left image if the character is on the right
+                }
+            }
+        }
+    }
+
+    Sprite GetExpressionSprite(Character character, string expression)
+    {
+        switch (expression.ToLower())
+        {
+            case "happy":
+                return character.happy;
+            case "neutral":
+                return character.neutral;
+            case "sad":
+                return character.sad;
+            default:
+                return null;
         }
     }
 }
