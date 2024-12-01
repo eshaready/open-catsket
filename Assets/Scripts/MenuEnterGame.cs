@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 
 public class MenuEnterGame : MonoBehaviour
 {
-    public string levelSelectSceneName = "LevelSelect";
+    public string nextSceneName = "Level1";
     public float waitBeforeLoading = 1.0f;
     // Start is called before the first frame update
     void Start()
@@ -26,6 +26,6 @@ public class MenuEnterGame : MonoBehaviour
     IEnumerator LoadLevelSelect()
     {
         yield return new WaitForSeconds(waitBeforeLoading);
-        SceneManager.LoadScene(levelSelectSceneName);
+        SceneManager.LoadScene(nextSceneName);
     }
 }

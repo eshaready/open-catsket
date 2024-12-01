@@ -64,6 +64,7 @@ GameObject:
   - component: {fileID: 2882764173252655914}
   - component: {fileID: 9140356848263525776}
   - component: {fileID: 1170704758553587648}
+  - component: {fileID: 3410429869280227286}
   m_Layer: 10
   m_Name: AcidVat_Left
   m_TagString: Enemy
@@ -160,3 +161,22 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.8545761, y: 1, z: 0.2}
   m_Center: {x: 0.072711945, y: 0, z: 0}
+--- !u!114 &3410429869280227286
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8169336086187482127}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a39029c0b5bd0485788496259f9f6350, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sprites:
+  - {fileID: 1330370871, guid: fb06b462424ed4464b10fba137cb3dcd, type: 3}
+  - {fileID: 1330370871, guid: fb06b462424ed4464b10fba137cb3dcd, type: 3}
+  - {fileID: -871490043, guid: 33c6cd3216a5245e9a48067980d6736b, type: 3}
+  - {fileID: -871490043, guid: 33c6cd3216a5245e9a48067980d6736b, type: 3}
+  - {fileID: -871490043, guid: 33c6cd3216a5245e9a48067980d6736b, type: 3}
+  - {fileID: -871490043, guid: 33c6cd3216a5245e9a48067980d6736b, type: 3}

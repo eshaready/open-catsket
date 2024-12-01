@@ -95,6 +95,7 @@ public class FollowPlayer : MonoBehaviour
 
         currentState = CameraState.TRANSITION;
         TogglePlayerMovement(false);
+        Debug.Log("Disable movement");
         dontMove = true;
     }
 
@@ -108,6 +109,7 @@ public class FollowPlayer : MonoBehaviour
         }
         else
         {
+            Debug.Log("Enable movement");
             dontMove = false;
             TogglePlayerMovement(true);
             currentState = CameraState.FOLLOW_PLAYER;
@@ -148,6 +150,7 @@ public class FollowPlayer : MonoBehaviour
         );
 
         yield return MoveCameraToPosition(playerPosition, introTime * 1.5f);
+        Debug.Log("Enable movement");
         dontMove = false;
         TogglePlayerMovement(true);
         currentState = CameraState.FOLLOW_PLAYER;
@@ -188,6 +191,7 @@ public class FollowPlayer : MonoBehaviour
     {
         currentState = c;
         dontMove = (currentState != CameraState.FOLLOW_PLAYER);
+        Debug.Log("Movement state is " + dontMove);
 
         if (currentState == CameraState.FREECAM)
         {
