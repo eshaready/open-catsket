@@ -10,6 +10,7 @@ public class RespawnBox : MonoBehaviour
     bool ghostDead;
     bool currentBox;
     bool shouldSpawnBox;
+    float originalTether;
 
     public GameObject boxToSpawnPrefab;
 
@@ -25,6 +26,7 @@ public class RespawnBox : MonoBehaviour
             {
                 box = child.gameObject;
                 boxDestroyed = false;
+                originalTether = box.GetComponent<TetherSettings>().tetherRadius;
             }
         }
 
@@ -129,6 +131,7 @@ public class RespawnBox : MonoBehaviour
             box = spawnedBox;
             box.transform.localPosition = new Vector3(0, -1, 0);
             box.transform.localEulerAngles = new Vector3(0, 0, -transform.eulerAngles.z);
+            box.GetComponent<TetherSettings>().tetherRadius = originalTether;
             yield return new WaitForSeconds(0.1f);
             spawningBox = false;
         }
