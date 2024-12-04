@@ -225,91 +225,6 @@ public class JumpIntoBox : MonoBehaviour
                 nearbyBoxes.Remove(box);
             }
         }
-        
-        if (nearestBox != null)
-        {
-            RaycastHit up_unit1;
-            RaycastHit left;
-            RaycastHit right;
-            RaycastHit up_unit2;
-
-            LayerMask layerMask = LayerMask.GetMask("Ground", "OnlyGhostPassThrough", "Box","Default");
-
-            RaycastHit hit1;
-            RaycastHit hit2;
-            RaycastHit hit3;  // For the upward raycast
-            bool boolHit1 = true, boolHit2= true, boolHit3 = true;
-            // Raycast to the right
-            if (Physics.Raycast(nearestBox.transform.position, Vector3.right, out hit1, 1.5f, layerMask))
-            {
-                // Debug.Log("Hit right");
-                Debug.DrawRay(nearestBox.transform.position, Vector3.right * hit1.distance, Color.red);
-                boolHit1 = false;
-            }
-            // Raycast to the left
-            if (Physics.Raycast(nearestBox.transform.position, Vector3.left, out hit2, 1.5f, layerMask))
-            {
-                boolHit2 = false;
-                //Debug.Log("Hit left");
-                Debug.DrawRay(nearestBox.transform.position, Vector3.left * hit2.distance, Color.red);
-            }
-            // Raycast upwards
-            if (Physics.Raycast(nearestBox.transform.position, Vector3.up, out hit3, 1.5f, layerMask))
-            {
-                boolHit3 = false;
-                // Debug.Log("Hit up");
-                Debug.DrawRay(nearestBox.transform.position, Vector3.up * hit3.distance, Color.red);
-            }
-            if (boolHit1 && boolHit2 && boolHit3)
-            {
-                // Draw rays to show the directions we checked but did not hit anything
-                Debug.DrawRay(nearestBox.transform.position, Vector3.right * 1.5f, Color.white);
-                Debug.DrawRay(nearestBox.transform.position, Vector3.left * 1.5f, Color.white);
-                Debug.DrawRay(nearestBox.transform.position, Vector3.up * 1.5f, Color.white);
-                //Debug.Log("Did not Hit");
-            }
-
-
-
-            if (!Physics.Raycast(nearestBox.transform.position, Vector3.up, out up_unit1, 1.5f, layerMask))
-            {
-
-                //Debug.DrawRay(nearestBox.transform.position, Vector3.up * up_unit1.distance, Color.red, layerMask);
-                direction = 1;
-            }
-            else if (!Physics.Raycast(nearestBox.transform.position, Vector3.left, out left, 1.5f, layerMask))
-            {
-                //Debug.DrawRay(nearestBox.transform.position, Vector3.left * left.distance, Color.red, layerMask);
-                direction = 2;
-            }
-            else if (!Physics.Raycast(nearestBox.transform.position, Vector3.right, out right, 1.5f, layerMask))
-            {
-
-                //Debug.DrawRay(nearestBox.transform.position, Vector3.right * up_unit1.distance, Color.red, layerMask);
-                direction = 3;
-            }
-            /*else
-            {
-                GameObject object_up = up_unit1.transform.gameObject;
-
-                int origlayer = object_up.layer;
-                object_up.layer = 2;
-
-
-                if (!Physics.Raycast(nearestBox.transform.position, Vector3.up, out up_unit2, 2.5f, layerMask))
-                {
-                    //Debug.DrawRay(nearestBox.transform.position, Vector3.right * up_unit2.distance, Color.red, layerMask);
-                    direction = 4;
-                }
-
-                object_up.layer = origlayer;
-
-            }*/
-        }
-
-        
-           //Debug.LogError("Direction Location");
-             //       Debug.LogError(direction);
 
         if (nearbyBoxes.Count > 0 && !inBox)
         {
@@ -347,7 +262,7 @@ public class JumpIntoBox : MonoBehaviour
             // we can press shift to quickly lerp back to our parent box and become alive
             if (Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.RightShift) && !isJumping && !inBox)
             {
-                Debug.Log("Trying to shift back");
+                Debug.Log("Trying to shift back dir is " + direction + " can i not move " + FollowPlayer.dontMove + " parent is " + parentBox);
                 if (direction > 0 && !FollowPlayer.dontMove)
                 {
                     rb.velocity = Vector3.zero;
@@ -392,7 +307,7 @@ public class JumpIntoBox : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        //Debug.Log("Collision");
+        Debug.Log("Collision with " + other.tag);
         if (other.CompareTag("Box ENTER"))
         {
             if (!nearbyBoxes.Contains(other.gameObject))

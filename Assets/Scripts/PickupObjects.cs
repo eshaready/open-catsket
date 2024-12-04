@@ -76,14 +76,18 @@ public class PickupObjects : MonoBehaviour
         {
             return;
         }
-        if (grabbing)
+        if (grabbing && toGrab != null)
         {
             toGrab.transform.position = transform.position + transform.up;
             if (Input.GetKeyDown(KeyCode.Z))
             {
                 Drop();
             }
+        } else if (toGrab == null)
+        {
+            grabbing = false;
         }
+
         if (!grabbing && canGrab && Input.GetKeyDown(KeyCode.Z))
         {
             Grab();

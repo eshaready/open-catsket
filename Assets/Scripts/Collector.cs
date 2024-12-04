@@ -14,15 +14,16 @@ public class Collector : MonoBehaviour
     void Start()
     {
         keyCollected = false;
+        EventBus.Subscribe<UnlockDoorEvent>(OnDoorUnlockEvent);
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (GetComponent<PickupObjects>().grabbing && keyCollected)
+        if (GetComponent<PickupObjects>().grabbing && keyCollected && key != null)
         {
             key.position = new Vector3(transform.position.x + keyCollectionXDisplacement, transform.position.y + keyCollectionYDisplacement + 1.2f, transform.position.z);
-        } else if (!GetComponent<PickupObjects>().grabbing && keyCollected)
+        } else if (!GetComponent<PickupObjects>().grabbing && keyCollected && key != null)
         {
             key.position = new Vector3(transform.position.x + keyCollectionXDisplacement, transform.position.y + keyCollectionYDisplacement, transform.position.z);
         }
@@ -41,6 +42,15 @@ public class Collector : MonoBehaviour
             key.eulerAngles = new Vector3(0, 0, keyRotation);
             key.GetComponent<BoxCollider>().enabled = false;
             key.parent = transform;
+        }
+    }
+
+    void OnDoorUnlockEvent(UnlockDoorEvent e)
+    {
+        if (keyCollected)
+        {
+            Destroy(key.gameObject);
+            key = null;
         }
     }
 }

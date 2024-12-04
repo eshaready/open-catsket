@@ -40,7 +40,14 @@ public class AliveEvent { }
 public class DeadEvent { }
 public class TrueDeadEvent { } 
 
-public class DieAndResetEvent { } // published only when our alive cat dies for real
+public class DieAndResetEvent { 
+
+
+    public DieAndResetEvent()
+    {
+        Debug.Log("DieAndResetEvent occurred.");
+    }
+} // published only when our alive cat dies for real
 public class KeyEvent { }
 public class ButtonEnterEvent { }
 public class FreeCamMoveEvent { }
@@ -62,7 +69,14 @@ public class DoneFadingEvent
 
 }
 
-public class FadedToBlackEvent { } // published when our alpha goes from 0-->1
+public class FadedToBlackEvent {
+
+    public FadedToBlackEvent() {
+
+        Debug.Log("FadedToBlackEvent has occurred.");
+        }
+
+} // published when our alpha goes from 0-->1
 
 
 public class SceneResetEvent
