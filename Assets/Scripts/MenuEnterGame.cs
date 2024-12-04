@@ -7,6 +7,7 @@ public class MenuEnterGame : MonoBehaviour
 {
     public string nextSceneName = "Level1";
     public float waitBeforeLoading = 1.0f;
+    public FadeScript fade;
     // Start is called before the first frame update
     void Start()
     {
@@ -25,6 +26,7 @@ public class MenuEnterGame : MonoBehaviour
 
     IEnumerator LoadLevelSelect()
     {
+        //fade.fadein = true;
         yield return new WaitForSeconds(waitBeforeLoading);
         SceneManager.LoadScene(nextSceneName);
     }
