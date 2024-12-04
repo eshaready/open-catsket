@@ -1331,7 +1331,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04d520fadb2aa4e6f8e8a5db133c7acc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  nextSceneName: Level1
+  nextSceneName: Cutscene
   waitBeforeLoading: 2
 --- !u!4 &1793316092 stripped
 Transform:
