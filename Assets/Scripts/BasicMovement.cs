@@ -27,6 +27,8 @@ public class BasicMovement : MonoBehaviour
     bool stopjumping;
     bool justJumped;
 
+    public bool spaceDisabled;
+
     enum GroundState
     {
         GROUNDED, JUMPING, UPWARDS, DOWNWARDS
@@ -42,6 +44,7 @@ public class BasicMovement : MonoBehaviour
         on_ground = false;
         climbing = false;
         justJumped = true;
+        spaceDisabled = false;
         rb = GetComponent<Rigidbody>();
         hss = GetComponent<HasSuperStates>();
         cf = GetComponent<ConstantForce>();
@@ -87,7 +90,7 @@ public class BasicMovement : MonoBehaviour
         }
         else
         {
-            if ((Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W)) && on_ground && rb.useGravity == true)
+            if (((Input.GetKeyDown(KeyCode.Space) && !spaceDisabled) || Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W)) && on_ground && rb.useGravity == true)
             {
                 EventBus.Publish<JumpEvent>(new JumpEvent());
                 if (groundState == GroundState.GROUNDED)

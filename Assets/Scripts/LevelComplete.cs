@@ -35,10 +35,12 @@ public class GoalReached : MonoBehaviour
     {
         if (reached)
         {
+            GameObject.FindWithTag("Player").GetComponent<BasicMovement>().spaceDisabled = true;
             if (!published)
             {
                 EventBus.Publish<LevelCompleteEvent>(new LevelCompleteEvent(SceneManager.GetActiveScene().name, nextScene));
                 published = true;
+                Debug.Log("Is pressing space disabled when the door is open?" + GameObject.FindWithTag("Player").GetComponent<BasicMovement>().spaceDisabled);
             }
             if (Input.GetKeyDown(KeyCode.Space))
             {
@@ -50,6 +52,7 @@ public class GoalReached : MonoBehaviour
     IEnumerator OpenDoor()
     {
         EventBus.Publish<OpenDoorEvent>(new OpenDoorEvent());
+        Debug.Log("Is pressing space enabled when the door is now opening?" + GameObject.FindWithTag("Player").GetComponent<BasicMovement>().spaceDisabled);
         yield return new WaitForSeconds(0.3f); // tbh edit this time to wait based on how long the door open animation takes
         StartCoroutine(FadeToScene());
         //SceneManager.LoadScene(nextScene);
@@ -58,6 +61,7 @@ public class GoalReached : MonoBehaviour
     IEnumerator FadeToScene()
     {
         fade.FadeIn();
+        GameObject.FindWithTag("Player").GetComponent<BasicMovement>().spaceDisabled = false;
         yield return new WaitForSeconds(1);
         SceneManager.LoadScene(nextScene);
 
