@@ -710,6 +710,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5d111cb696344cd44aebb2b9375ffce1, type: 3}
+--- !u!114 &598087153 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 112252276034398022, guid: 17a95a6ee3dcac34e9d69dd379b0da37, type: 3}
+  m_PrefabInstance: {fileID: 176243658}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cbfeac01130f394e8c76b7de258f676, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &615704219 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 177930105024626405, guid: 908dc511ae2d04003b8d8da28b25fd4f, type: 3}
@@ -1333,6 +1344,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   nextSceneName: Cutscene
   waitBeforeLoading: 2
+  fade: {fileID: 598087153}
 --- !u!4 &1793316092 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7441128160033918522, guid: 05ce1634258a9469587fe86ef88f3c36, type: 3}
