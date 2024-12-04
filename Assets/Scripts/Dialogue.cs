@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using System.ComponentModel;
 
 [System.Serializable]
 public struct DialogueLine
@@ -21,6 +22,7 @@ public class Dialogue : MonoBehaviour
     public float textSpeed;
 
     private int index;
+    private bool dialogueBegun;
 
     // Start is called before the first frame update
     void Start()
@@ -28,8 +30,11 @@ public class Dialogue : MonoBehaviour
         textComponent.text = string.Empty;
         characterImageLeft.enabled = false;
         characterImageRight.enabled = false;
+        dialogueBegun = false;
+        gameObject.SetActive(false);
+        
 
-        StartDialogue();
+        //StartDialogue();
     }
 
     // Update is called once per frame
@@ -49,11 +54,17 @@ public class Dialogue : MonoBehaviour
         }
     }
 
-    void StartDialogue()
+    public void StartDialogue()
     {
-        index = 0;
-        DisplayCharacterImage();
-        StartCoroutine(TypeLine());
+        if (!dialogueBegun)
+        {
+            dialogueBegun = true;
+            gameObject.SetActive(true);
+            index = 0;
+            DisplayCharacterImage();
+            StartCoroutine(TypeLine());
+        }
+        
     }
 
     IEnumerator TypeLine()
