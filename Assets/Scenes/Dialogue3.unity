@@ -757,11 +757,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8805249226692326999, guid: be4d5b5c30fd82f4e8a278b97a8fdb4c, type: 3}
       propertyPath: lines.Array.size
-      value: 14
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8805249226692326999, guid: be4d5b5c30fd82f4e8a278b97a8fdb4c, type: 3}
       propertyPath: lines.Array.data[0].text
-      value: Hey, the place is empty! We can make a break for it!
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8805249226692326999, guid: be4d5b5c30fd82f4e8a278b97a8fdb4c, type: 3}
       propertyPath: lines.Array.data[1].text
@@ -822,7 +822,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8805249226692326999, guid: be4d5b5c30fd82f4e8a278b97a8fdb4c, type: 3}
       propertyPath: lines.Array.data[0].isLeft
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8805249226692326999, guid: be4d5b5c30fd82f4e8a278b97a8fdb4c, type: 3}
       propertyPath: lines.Array.data[1].isLeft
@@ -834,7 +834,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8805249226692326999, guid: be4d5b5c30fd82f4e8a278b97a8fdb4c, type: 3}
       propertyPath: lines.Array.data[3].isLeft
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8805249226692326999, guid: be4d5b5c30fd82f4e8a278b97a8fdb4c, type: 3}
       propertyPath: lines.Array.data[4].isLeft
@@ -879,7 +879,7 @@ PrefabInstance:
     - target: {fileID: 8805249226692326999, guid: be4d5b5c30fd82f4e8a278b97a8fdb4c, type: 3}
       propertyPath: lines.Array.data[0].character
       value: 
-      objectReference: {fileID: 11400000, guid: bd5b78a491f4fdb47bb8c6ac9cdb9640, type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 8805249226692326999, guid: be4d5b5c30fd82f4e8a278b97a8fdb4c, type: 3}
       propertyPath: lines.Array.data[1].character
       value: 
@@ -918,7 +918,7 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: bd7b3c43ea3c9bd4c8b1112284efb20f, type: 2}
     - target: {fileID: 8805249226692326999, guid: be4d5b5c30fd82f4e8a278b97a8fdb4c, type: 3}
       propertyPath: lines.Array.data[0].expression
-      value: neutral
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8805249226692326999, guid: be4d5b5c30fd82f4e8a278b97a8fdb4c, type: 3}
       propertyPath: lines.Array.data[10].character
