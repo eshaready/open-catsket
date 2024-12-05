@@ -11,6 +11,9 @@ public class IsAButton : MonoBehaviour
 
     SpriteRenderer sr;
 
+    // Track objects pressing the button
+    private List<GameObject> pressingObjects = new List<GameObject>();
+
     private void Start()
     {
         sr = GetComponent<SpriteRenderer>();
@@ -18,6 +21,11 @@ public class IsAButton : MonoBehaviour
 
     private void Update()
     {
+        // Remove invalid objects from pressingObjects list
+        pressingObjects.RemoveAll(obj => obj == null || !obj.GetComponent<Collider>().enabled);
+
+        // Update button state based on pressingObjects list
+        isPressed = pressingObjects.Count > 0;
 
         if (isPressed)
         {
@@ -48,37 +56,23 @@ public class IsAButton : MonoBehaviour
         }
     }
 
-    void OnTriggerExit(Collider other)
+    void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.GetComponent<PressesButton>() != null)
+        if (other.gameObject.GetComponent<PressesButton>() != null &&
+            other.gameObject.GetComponent<PressesButton>().enabled)
         {
-            if (other.gameObject.GetComponent<PressesButton>().enabled)
+            if (!pressingObjects.Contains(other.gameObject))
             {
-                isPressed = false;
-                if (endState > 2)
-                {
-                    endState = 0;
-                }
+                pressingObjects.Add(other.gameObject);
             }
         }
     }
 
-    void OnTriggerStay(Collider other)
+    void OnTriggerExit(Collider other)
     {
-        if (other.gameObject.GetComponent<PressesButton>() != null)
+        if (pressingObjects.Contains(other.gameObject))
         {
-            if (other.gameObject.GetComponent<PressesButton>().enabled)
-            {
-                if (!isPressed)
-                {
-
-                }
-                isPressed = true;
-                if (endState < 4)
-                {
-                    endState = 4;
-                }
-            }
+            pressingObjects.Remove(other.gameObject);
         }
     }
 
