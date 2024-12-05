@@ -7,7 +7,7 @@ public class SoundManager : MonoBehaviour
     public enum SoundType
     {
         WALK, WALK_GROUND, WALK_CARDBOARD, WALK_METAL, CAT_A, CAT_B, JUMP, JUMP_LAND, BOX_ENTER, BOX_LEAVE, KEY, BUTTON, DEAD,
-        BOX_GRAB, BOX_THROW, CLICK, BOX_DESTROY, LASER_OFF
+        BOX_GRAB, BOX_THROW, CLICK, BOX_DESTROY, LASER_OFF, DOOR
     }
 
     public static bool toggleSFX = true;
@@ -86,7 +86,7 @@ public class SoundManager : MonoBehaviour
     {
         soundDictionary = new Dictionary<SoundType, AudioClip[]>();
         audioSource = gameObject.AddComponent<AudioSource>();
-        audioSource.volume = 0.75f;
+        audioSource.volume = 0.80f;
 
         chorusFilter = gameObject.AddComponent<AudioChorusFilter>();
         chorusFilter.depth = 0.1f;
@@ -123,6 +123,7 @@ public class SoundManager : MonoBehaviour
         EventBus.Subscribe<LaserOnEvent>(OnLaserOnEvent);
         EventBus.Subscribe<LaserOffEvent>(OnLaserOffEvent);
         EventBus.Subscribe<KeyEvent>(OnKeyEvent);
+        EventBus.Subscribe<OpenDoorEvent>(OnOpenDoorEvent);
     }
 
 
@@ -164,6 +165,8 @@ public class SoundManager : MonoBehaviour
                 return "Cat2";
             case SoundType.JUMP: 
                 return "Walk_Metal";
+            case SoundType.DOOR:
+                return "Door";
             case SoundType.JUMP_LAND:
                 return "Land";
             case SoundType.BOX_ENTER:
@@ -258,7 +261,7 @@ public class SoundManager : MonoBehaviour
 
     private void OnLevelCompleteEvent(LevelCompleteEvent levelCompleteEvent)
     {
-        instance.PlaySound(SoundType.CAT_A);
+        instance.PlaySound(SoundType.DOOR);
     }
 
     private void OnButtonEnterEvent(ButtonEnterEvent e)
@@ -267,6 +270,7 @@ public class SoundManager : MonoBehaviour
     }
     private void OnTrueDeadEvent(TrueDeadEvent e)
     {
+        instance.PlaySound(SoundType.DEAD);
         instance.PlaySound(SoundType.CAT_B);
     }
     private void OnKeyEvent(KeyEvent e)
@@ -304,5 +308,9 @@ public class SoundManager : MonoBehaviour
     private void OnLaserOffEvent(LaserOffEvent e)
     {
         instance.PlaySound(SoundType.LASER_OFF);
+    }
+    private void OnOpenDoorEvent(OpenDoorEvent e)
+    {
+        instance.PlaySound(SoundType.CAT_A);
     }
 }

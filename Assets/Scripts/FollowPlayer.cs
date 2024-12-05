@@ -14,7 +14,7 @@ public class FollowPlayer : MonoBehaviour
     public float leewayX = 0.25f;
     public float leewayY = 0.5f;
     public float offsetY = 0;
-    private float smoothSpeed = 0.0225f;
+    private float smoothSpeed = 0.025f;
     private float introTime = 1f;
 
     public static bool useDoorTransition = true;
@@ -163,7 +163,8 @@ public class FollowPlayer : MonoBehaviour
 
         while (elapsedTime < duration)
         {
-            transform.position = Vector3.Lerp(startingPosition, targetPosition, elapsedTime / duration);
+            float t = Mathf.SmoothStep(0, 1, elapsedTime / duration);
+            transform.position = Vector3.Lerp(startingPosition, targetPosition, t);
             elapsedTime += Time.deltaTime;
             yield return null;
         }
@@ -269,7 +270,7 @@ public class FollowPlayer : MonoBehaviour
         }
 
         Vector3 desiredPosition = new Vector3(targetX, targetY + offsetY, -10);
-        Vector3 smoothedPosition = Vector3.Lerp(transform.position, desiredPosition, smoothSpeed);
+        Vector3 smoothedPosition = Vector3.Lerp(transform.position, desiredPosition, smoothSpeed * Time.deltaTime * 100);
 
         smoothedPosition.x = Mathf.Clamp(smoothedPosition.x, minX, maxX);
         smoothedPosition.y = Mathf.Clamp(smoothedPosition.y, minY, maxY);
