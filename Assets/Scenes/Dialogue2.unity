@@ -3625,6 +3625,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8255838933580890012, guid: be4d5b5c30fd82f4e8a278b97a8fdb4c, type: 3}
+      propertyPath: m_SortingOrder
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8805249226692326999, guid: be4d5b5c30fd82f4e8a278b97a8fdb4c, type: 3}
       propertyPath: bgImg
       value: 
@@ -3639,7 +3643,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8805249226692326999, guid: be4d5b5c30fd82f4e8a278b97a8fdb4c, type: 3}
       propertyPath: lines.Array.data[1].text
-      value: "Yeah\u2026 I saw. (Happy)"
+      value: "Yeah\u2026 I saw."
       objectReference: {fileID: 0}
     - target: {fileID: 8805249226692326999, guid: be4d5b5c30fd82f4e8a278b97a8fdb4c, type: 3}
       propertyPath: lines.Array.data[2].text
@@ -3769,7 +3773,7 @@ PrefabInstance:
     - target: {fileID: 8805249226692326999, guid: be4d5b5c30fd82f4e8a278b97a8fdb4c, type: 3}
       propertyPath: lines.Array.data[4].character
       value: 
-      objectReference: {fileID: 11400000, guid: bd5b78a491f4fdb47bb8c6ac9cdb9640, type: 2}
+      objectReference: {fileID: 11400000, guid: bd7b3c43ea3c9bd4c8b1112284efb20f, type: 2}
     - target: {fileID: 8805249226692326999, guid: be4d5b5c30fd82f4e8a278b97a8fdb4c, type: 3}
       propertyPath: lines.Array.data[5].character
       value: 
@@ -3840,7 +3844,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8805249226692326999, guid: be4d5b5c30fd82f4e8a278b97a8fdb4c, type: 3}
       propertyPath: lines.Array.data[7].expression
-      value: neutral
+      value: confused
       objectReference: {fileID: 0}
     - target: {fileID: 8805249226692326999, guid: be4d5b5c30fd82f4e8a278b97a8fdb4c, type: 3}
       propertyPath: lines.Array.data[8].expression

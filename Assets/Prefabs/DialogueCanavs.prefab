@@ -168,7 +168,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -622, y: 87}
+  m_AnchoredPosition: {x: -622, y: 73}
   m_SizeDelta: {x: 593.4625, y: 593.4625}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2624828037800834073
@@ -199,7 +199,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 57cfb71e96ddf504da10fc76333e0049, type: 3}
+  m_Sprite: {fileID: 21300000, guid: d49100849c627d446baf3b61410128e2, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -405,6 +405,7 @@ MonoBehaviour:
   textComponent: {fileID: 2460217528422661969}
   characterImageLeft: {fileID: 4075921413693515402}
   characterImageRight: {fileID: 6950995745894522258}
+  bgImg: {fileID: 0}
   lines:
   - text: Hello, how are you?
     character: {fileID: 11400000, guid: e729672304984054d96c32dce1a1cfcb, type: 2}

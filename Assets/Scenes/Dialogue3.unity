@@ -815,6 +815,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8255838933580890012, guid: be4d5b5c30fd82f4e8a278b97a8fdb4c, type: 3}
+      propertyPath: m_SortingOrder
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8805249226692326999, guid: be4d5b5c30fd82f4e8a278b97a8fdb4c, type: 3}
       propertyPath: bgImg
       value: 

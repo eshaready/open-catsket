@@ -3550,7 +3550,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1515344362724226794, guid: a15207f66578d524685922bfacdc99f8, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -4.05
+      value: -3.5
       objectReference: {fileID: 0}
     - target: {fileID: 1515344362724226794, guid: a15207f66578d524685922bfacdc99f8, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3584,13 +3584,97 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3263375930669019595, guid: a15207f66578d524685922bfacdc99f8, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1141302792, guid: acb3924aaba5ade4d956c056476401e3, type: 3}
     - target: {fileID: 5014014020159296337, guid: a15207f66578d524685922bfacdc99f8, type: 3}
       propertyPath: dialogue
       value: 
       objectReference: {fileID: 2079616882}
+    - target: {fileID: 5447124793362364378, guid: a15207f66578d524685922bfacdc99f8, type: 3}
+      propertyPath: sprites.Array.data[0]
+      value: 
+      objectReference: {fileID: -1141302792, guid: acb3924aaba5ade4d956c056476401e3, type: 3}
+    - target: {fileID: 5447124793362364378, guid: a15207f66578d524685922bfacdc99f8, type: 3}
+      propertyPath: sprites.Array.data[1]
+      value: 
+      objectReference: {fileID: 2011411614, guid: acb3924aaba5ade4d956c056476401e3, type: 3}
+    - target: {fileID: 5447124793362364378, guid: a15207f66578d524685922bfacdc99f8, type: 3}
+      propertyPath: sprites.Array.data[2]
+      value: 
+      objectReference: {fileID: 120830541, guid: acb3924aaba5ade4d956c056476401e3, type: 3}
+    - target: {fileID: 5447124793362364378, guid: a15207f66578d524685922bfacdc99f8, type: 3}
+      propertyPath: sprites.Array.data[3]
+      value: 
+      objectReference: {fileID: 897961320, guid: acb3924aaba5ade4d956c056476401e3, type: 3}
+    - target: {fileID: 5447124793362364378, guid: a15207f66578d524685922bfacdc99f8, type: 3}
+      propertyPath: sprites.Array.data[4]
+      value: 
+      objectReference: {fileID: 1124696766, guid: acb3924aaba5ade4d956c056476401e3, type: 3}
+    - target: {fileID: 5447124793362364378, guid: a15207f66578d524685922bfacdc99f8, type: 3}
+      propertyPath: sprites.Array.data[5]
+      value: 
+      objectReference: {fileID: -322211300, guid: acb3924aaba5ade4d956c056476401e3, type: 3}
+    - target: {fileID: 5447124793362364378, guid: a15207f66578d524685922bfacdc99f8, type: 3}
+      propertyPath: sprites.Array.data[6]
+      value: 
+      objectReference: {fileID: 976042764, guid: acb3924aaba5ade4d956c056476401e3, type: 3}
+    - target: {fileID: 5447124793362364378, guid: a15207f66578d524685922bfacdc99f8, type: 3}
+      propertyPath: sprites.Array.data[7]
+      value: 
+      objectReference: {fileID: 1780501900, guid: acb3924aaba5ade4d956c056476401e3, type: 3}
+    - target: {fileID: 5447124793362364378, guid: a15207f66578d524685922bfacdc99f8, type: 3}
+      propertyPath: sprites.Array.data[8]
+      value: 
+      objectReference: {fileID: -347727067, guid: acb3924aaba5ade4d956c056476401e3, type: 3}
+    - target: {fileID: 5447124793362364378, guid: a15207f66578d524685922bfacdc99f8, type: 3}
+      propertyPath: sprites.Array.data[9]
+      value: 
+      objectReference: {fileID: 1763300525, guid: acb3924aaba5ade4d956c056476401e3, type: 3}
+    - target: {fileID: 5447124793362364378, guid: a15207f66578d524685922bfacdc99f8, type: 3}
+      propertyPath: sprites.Array.data[10]
+      value: 
+      objectReference: {fileID: -2113910005, guid: acb3924aaba5ade4d956c056476401e3, type: 3}
+    - target: {fileID: 5447124793362364378, guid: a15207f66578d524685922bfacdc99f8, type: 3}
+      propertyPath: sprites.Array.data[11]
+      value: 
+      objectReference: {fileID: -2038592720, guid: acb3924aaba5ade4d956c056476401e3, type: 3}
+    - target: {fileID: 5447124793362364378, guid: a15207f66578d524685922bfacdc99f8, type: 3}
+      propertyPath: sprites.Array.data[12]
+      value: 
+      objectReference: {fileID: 405859794, guid: acb3924aaba5ade4d956c056476401e3, type: 3}
+    - target: {fileID: 5447124793362364378, guid: a15207f66578d524685922bfacdc99f8, type: 3}
+      propertyPath: sprites.Array.data[13]
+      value: 
+      objectReference: {fileID: 2053297081, guid: acb3924aaba5ade4d956c056476401e3, type: 3}
+    - target: {fileID: 5447124793362364378, guid: a15207f66578d524685922bfacdc99f8, type: 3}
+      propertyPath: sprites.Array.data[14]
+      value: 
+      objectReference: {fileID: -578719471, guid: acb3924aaba5ade4d956c056476401e3, type: 3}
+    - target: {fileID: 5447124793362364378, guid: a15207f66578d524685922bfacdc99f8, type: 3}
+      propertyPath: sprites.Array.data[15]
+      value: 
+      objectReference: {fileID: -368874858, guid: acb3924aaba5ade4d956c056476401e3, type: 3}
     - target: {fileID: 5653964683535115537, guid: a15207f66578d524685922bfacdc99f8, type: 3}
       propertyPath: m_Name
       value: DialogueCat
+      objectReference: {fileID: 0}
+    - target: {fileID: 8754599814068136104, guid: a15207f66578d524685922bfacdc99f8, type: 3}
+      propertyPath: m_Size.x
+      value: 2.4986424
+      objectReference: {fileID: 0}
+    - target: {fileID: 8754599814068136104, guid: a15207f66578d524685922bfacdc99f8, type: 3}
+      propertyPath: m_Size.y
+      value: 1.9942455
+      objectReference: {fileID: 0}
+    - target: {fileID: 8754599814068136104, guid: a15207f66578d524685922bfacdc99f8, type: 3}
+      propertyPath: m_Center.x
+      value: -0.03032142
+      objectReference: {fileID: 0}
+    - target: {fileID: 8754599814068136104, guid: a15207f66578d524685922bfacdc99f8, type: 3}
+      propertyPath: m_Center.y
+      value: -0.035212517
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3883,7 +3967,7 @@ PrefabInstance:
     - target: {fileID: 8805249226692326999, guid: be4d5b5c30fd82f4e8a278b97a8fdb4c, type: 3}
       propertyPath: lines.Array.data[10].text
       value: "No more time for that! The whole place is empty\u2013 now\u2019s our
-        chance to get out"
+        chance to get out!"
       objectReference: {fileID: 0}
     - target: {fileID: 8805249226692326999, guid: be4d5b5c30fd82f4e8a278b97a8fdb4c, type: 3}
       propertyPath: lines.Array.data[11].text
@@ -4051,7 +4135,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8805249226692326999, guid: be4d5b5c30fd82f4e8a278b97a8fdb4c, type: 3}
       propertyPath: lines.Array.data[10].expression
-      value: excited
+      value: extra
       objectReference: {fileID: 0}
     - target: {fileID: 8805249226692326999, guid: be4d5b5c30fd82f4e8a278b97a8fdb4c, type: 3}
       propertyPath: lines.Array.data[11].expression

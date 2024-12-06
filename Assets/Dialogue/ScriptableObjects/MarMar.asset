@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: MarMar
   m_EditorClassIdentifier: 
   charName: Mar Mar
-  neutral: {fileID: 0}
-  happy: {fileID: 0}
+  neutral: {fileID: 21300000, guid: 7309326f01d400e4da75a37be14a2fe9, type: 3}
+  happy: {fileID: 21300000, guid: 5cce57d606806b743b6873120f203e29, type: 3}
   sad: {fileID: 0}
-  excited: {fileID: 0}
-  confused: {fileID: 0}
-  extra: {fileID: 0}
+  excited: {fileID: 21300000, guid: 64f8a5ba254b02e4889d6bd5d182b1ac, type: 3}
+  confused: {fileID: 21300000, guid: 050bcacc833bdeb488da477068b396b0, type: 3}
+  extra: {fileID: 21300000, guid: 5cce57d606806b743b6873120f203e29, type: 3}
