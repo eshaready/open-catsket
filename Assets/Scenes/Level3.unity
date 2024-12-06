@@ -1002,11 +1002,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7787596776259681068, guid: 6a08c2a13ea95465d98ada9bbe837798, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -16.75
+      value: -16.85
       objectReference: {fileID: 0}
     - target: {fileID: 7787596776259681068, guid: 6a08c2a13ea95465d98ada9bbe837798, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.5
+      value: 2.24
       objectReference: {fileID: 0}
     - target: {fileID: 7787596776259681068, guid: 6a08c2a13ea95465d98ada9bbe837798, type: 3}
       propertyPath: m_LocalPosition.z
@@ -126869,7 +126869,7 @@ PrefabInstance:
       objectReference: {fileID: 1044992618}
     - target: {fileID: 7758952940050132921, guid: f2ebede1c47c34902a571948cd6d73f0, type: 3}
       propertyPath: nextScene
-      value: Level4
+      value: Dialogue1
       objectReference: {fileID: 0}
     - target: {fileID: 7758952940050132921, guid: f2ebede1c47c34902a571948cd6d73f0, type: 3}
       propertyPath: lockedDoor

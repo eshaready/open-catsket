@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63c730f79b8bcc040bdbb7f7785148a1, type: 3}
+  m_Name: MainChara
+  m_EditorClassIdentifier: 
+  charName: MC
+  neutral: {fileID: -2013177307, guid: e8de7fe38778140fea5aec62e3d9a685, type: 3}
+  happy: {fileID: 503196426, guid: e8de7fe38778140fea5aec62e3d9a685, type: 3}
+  sad: {fileID: 625691400, guid: e8de7fe38778140fea5aec62e3d9a685, type: 3}
+  excited: {fileID: -540381466, guid: e8de7fe38778140fea5aec62e3d9a685, type: 3}
+  confused: {fileID: 1108595335, guid: e8de7fe38778140fea5aec62e3d9a685, type: 3}
+  extra: {fileID: -165064684, guid: e8de7fe38778140fea5aec62e3d9a685, type: 3}
