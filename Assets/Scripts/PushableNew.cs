@@ -1,5 +1,5 @@
-using System.Collections;
 using UnityEngine;
+using System.Collections;
 
 public class PushableNew : MonoBehaviour
 {
@@ -19,6 +19,9 @@ public class PushableNew : MonoBehaviour
     public float fallDuration = 0.2f; // how long to fall  for
     public float returnDuration = 1f; // how long to return
     public float delayBeforeReturn = 0.2f;
+
+    public float shakeDuration = 0.01f;  // Duration to shake before falling
+    public float shakeAmount = 0.1f;    // Shake intensity
 
     void Start()
     {
@@ -42,11 +45,11 @@ public class PushableNew : MonoBehaviour
 
     IEnumerator LerpPosition(Vector3 targetPosition, float duration)
     {
-        if(targetPosition != basePosition)
+        if (targetPosition != basePosition)
         {
             Debug.Log("Entering downward movement");
         }
-        
+
         Vector3 startPosition = transform.position;
         float elapsedTime = 0.0f;
         while (elapsedTime < duration)
@@ -60,10 +63,30 @@ public class PushableNew : MonoBehaviour
 
     IEnumerator ReturnToBase()
     {
-        Debug.Log("Entering upward movement. Playertouching is " + playerTouching); // STOP RETURNING!!!!!
+        Debug.Log("Entering upward movement. Playertouching is " + playerTouching);
         currentlyReturning = true;
         yield return StartCoroutine(LerpPosition(basePosition, returnDuration));
         currentlyReturning = false;
+    }
+
+    IEnumerator ShakeAndFall()
+    {
+        // Shake the platform
+        Vector3 originalPosition = transform.position;
+        float elapsedTime = 0.0f;
+
+        while (elapsedTime < shakeDuration)
+        {
+            float xOffset = Random.Range(-shakeAmount, shakeAmount);
+            transform.position = new Vector3(originalPosition.x + xOffset, originalPosition.y, originalPosition.z);
+            elapsedTime += Time.fixedDeltaTime;
+            yield return null;
+        }
+
+        transform.position = originalPosition;
+
+        // Fall the platform
+        yield return StartCoroutine(LerpPosition(targetPosition, fallDuration));
     }
 
     private void OnCollisionEnter(Collision collision)
@@ -85,8 +108,7 @@ public class PushableNew : MonoBehaviour
 
                     if (returnRoutine != null)
                     {
-                        StopAllCoroutines();
-                        //StopCoroutine(returnRoutine);
+                        StopAllCoroutines();  // Stop any ongoing coroutines
                         returnRoutine = null;
                         currentlyReturning = false;
                     }
@@ -94,12 +116,13 @@ public class PushableNew : MonoBehaviour
                     if (!pushedDown && !onTopOfObject)
                     {
                         pushedDown = true;
-                        Debug.Log("Coroutine push down starting");
-                        StartCoroutine(LerpPosition(targetPosition, fallDuration));
+                        Debug.Log("Coroutine shake and fall starting");
+                        StartCoroutine(ShakeAndFall());
                     }
                 }
             }
-        } else
+        }
+        else
         {
             if (collision.transform.position.y <= transform.position.y)
             {
@@ -121,7 +144,7 @@ public class PushableNew : MonoBehaviour
         {
             Debug.Log("Player is no longer touching the platform");
             playerTouching = false;
-            pushedDown = false; 
+            pushedDown = false;
 
             if (player != null && player.transform.parent == transform)
             {
@@ -142,7 +165,6 @@ public class PushableNew : MonoBehaviour
     IEnumerator WaitToCheck()
     {
         yield return new WaitForSeconds(delayBeforeReturn);
-        //Debug.Log("Waiting to check to return. is it currently returning? " + currentlyReturning + " and is the player touching " + playerTouching);
         if (transform.position != basePosition && !currentlyReturning && !playerTouching)
         {
             returnRoutine = StartCoroutine(ReturnToBase());
