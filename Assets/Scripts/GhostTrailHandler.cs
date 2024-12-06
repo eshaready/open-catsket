@@ -27,7 +27,7 @@ public class GhostTrailHandler : MonoBehaviour
     void Update()
     {
         state = hss.getSuperState();
-        if (state == HasSuperStates.SuperState.GHOST && !jib.isJumping)
+        if (state == HasSuperStates.SuperState.GHOST)
         {
             lr.enabled = true;
             // then we actually render the line

@@ -10,6 +10,7 @@ public class JumpIntoBox : MonoBehaviour
     GameObject parentBox;
     float jumpDuration = 0.2f;
     public bool isJumping;
+    bool dying = false;
     Rigidbody rb;
     Rigidbody boxRb;
     BoxCollider boxColl;
@@ -47,7 +48,11 @@ public class JumpIntoBox : MonoBehaviour
     {
         if (hss.getSuperState() == HasSuperStates.SuperState.GHOST && parentBox != null)
         {
-            StartCoroutine(TravelToParent(direction));
+            if (!dying)
+            {
+                StartCoroutine(TravelToParent(direction));
+            }
+            dying = true;
         }
     }
 
@@ -257,7 +262,7 @@ public class JumpIntoBox : MonoBehaviour
             }
         }
 
-        if(!catNearBox && !inBox && hss.getSuperState() == HasSuperStates.SuperState.GHOST)
+        if(!catNearBox && !inBox && hss.getSuperState() == HasSuperStates.SuperState.GHOST && !dying && !isJumping)
         {
             // if we're not near an existing box, we're not mid-anim, and we are a ghost
             // we can press shift to quickly lerp back to our parent box and become alive
@@ -348,6 +353,8 @@ public class JumpIntoBox : MonoBehaviour
 
     public IEnumerator TravelToParent(int direction)
     {
+        isJumping = true;
+
         float returnDuration = 1f;
         Vector2 targetLocation = parentBox.transform.position;
         Vector2 startLocation = transform.position;
@@ -380,13 +387,26 @@ public class JumpIntoBox : MonoBehaviour
         GetComponent<BasicMovement>().enabled = true;
         catColl.enabled = true;
 
-
+        if (dying)
+        {
+            dying = false;
+        }
     }
 
 
     IEnumerator JumpingAnimation(int direction, bool fromParent)
     {
-        
+        if (nearestBox.transform.parent.GetComponent<BoxDestroyer>() != null)
+        {
+            if (nearestBox.transform.parent.GetComponent<BoxDestroyer>().destroyed)
+            {
+                Debug.Log("Box to be shifted into is destroyed. abort");
+                yield break;
+            }
+        }
+
+        Debug.Log("Now shifting");
+        isJumping = true;
         inBox = true;
         EventBus.Publish<BeginBoxJumpEvent>(new BeginBoxJumpEvent());
         Vector2 priorPosition = transform.position;

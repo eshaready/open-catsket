@@ -44,7 +44,7 @@ public class RespawnBox : MonoBehaviour
 
     IEnumerator WaitToCheckForBoxDeath()
     {
-        yield return new WaitForSeconds(0.2f);
+        //yield return new WaitForSeconds(0.2f);
         if (boxDestroyed)
         {
             Debug.Log("Was a ghost but box destroyed. Now die for real");
@@ -70,6 +70,15 @@ public class RespawnBox : MonoBehaviour
                     {
                         Debug.Log("Was a ghost but box destroyed. Now die for real");
                         GameObject.FindWithTag("Player").GetComponent<HitByEnemy>().DieForReal();
+                    }
+                    else
+                    {
+                        yield return new WaitForSeconds(0.2f);
+                        if (boxDestroyed)
+                        {
+                            Debug.Log("Was a ghost but box destroyed. Now die for real");
+                            GameObject.FindWithTag("Player").GetComponent<HitByEnemy>().DieForReal();
+                        }
                     }
                 }
             }
@@ -127,11 +136,11 @@ public class RespawnBox : MonoBehaviour
             
             Debug.Log("Spawning new box...");
             GameObject spawnedBox = Instantiate(boxToSpawnPrefab, transform, false);
-            boxDestroyed = false;
             box = spawnedBox;
             box.transform.localPosition = new Vector3(0, -1, 0);
             box.transform.localEulerAngles = new Vector3(0, 0, -transform.eulerAngles.z);
             box.GetComponent<TetherSettings>().tetherRadius = originalTether;
+            boxDestroyed = false;
             yield return new WaitForSeconds(0.1f);
             spawningBox = false;
         }

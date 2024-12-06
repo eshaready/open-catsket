@@ -44,7 +44,7 @@ public class BoxDestroyer : MonoBehaviour
     {
         EventBus.Publish<BoxDestroyEvent>(new BoxDestroyEvent());
         destroyed = true;
-        Debug.Log("Box destroyed!");
+        Debug.Log("Box destroying!");
         SpriteRenderer[] childSpriteRenderers = GetComponentsInChildren<SpriteRenderer>();
 
         for (int i = 0; i < childSpriteRenderers.Length; i++)
@@ -61,6 +61,13 @@ public class BoxDestroyer : MonoBehaviour
             yield return new WaitForSeconds(0.1f);
         }
 
+        if (GameObject.FindWithTag("Player").GetComponent<HasSuperStates>().getSuperState() == HasSuperStates.SuperState.GHOST)
+        {
+            Debug.Log("Was a ghost but box destroyed. Now die for real. Boxdestroyer.");
+            GameObject.FindWithTag("Player").GetComponent<HitByEnemy>().DieForReal();
+        }
+
+        Debug.Log("Box now destroyed fr!");
         Destroy(gameObject);
     }
 }
