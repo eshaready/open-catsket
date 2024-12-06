@@ -372,13 +372,13 @@ public class JumpIntoBox : MonoBehaviour
 
         returnDuration = 0.2f;
         // cat "enters" box
-        elapsedTime = 0.0f;
-        while (elapsedTime < returnDuration)
-        {
-            transform.position = Vector2.Lerp(aboveBoxPos, targetLocation, elapsedTime / returnDuration);
-            elapsedTime += Time.deltaTime;
-            yield return null;
-        }
+        //elapsedTime = 0.0f;
+        //while (elapsedTime < returnDuration)
+        //{
+        //    transform.position = Vector2.Lerp(aboveBoxPos, targetLocation, elapsedTime / returnDuration);
+        //    elapsedTime += Time.deltaTime;
+        //    yield return null;
+        //}
 
         yield return StartCoroutine(JumpingAnimation(direction, true));
         GetComponent<BasicMovement>().enabled = true;
