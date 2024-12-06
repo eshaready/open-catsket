@@ -390,6 +390,16 @@ public class JumpIntoBox : MonoBehaviour
 
     IEnumerator JumpingAnimation(int direction, bool fromParent)
     {
+        if (nearestBox.transform.parent.GetComponent<BoxDestroyer>() != null)
+        {
+            if (nearestBox.transform.parent.GetComponent<BoxDestroyer>().destroyed)
+            {
+                Debug.Log("Box to be shifted into is destroyed. abort");
+                yield break;
+            }
+        }
+
+        Debug.Log("Now shifting");
         isJumping = true;
         inBox = true;
         EventBus.Publish<BeginBoxJumpEvent>(new BeginBoxJumpEvent());
