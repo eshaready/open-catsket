@@ -22,7 +22,7 @@ public class BasicMovement : MonoBehaviour
     public float deadMaxSpeed = 3f;
     public float deadHorizontalInAirDampening = .1f;
 
-    private float coyoteTime = 0.2f;
+    private float coyoteTime = 0.1f;
     private float coyoteTimeCounter;
 
     bool on_ground;

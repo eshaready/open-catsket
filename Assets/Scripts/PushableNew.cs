@@ -20,7 +20,7 @@ public class PushableNew : MonoBehaviour
     public float returnDuration = 1f; // how long to return
     public float delayBeforeReturn = 0.2f;
 
-    public float shakeDuration = 0.01f;  // Duration to shake before falling
+    public float shakeDuration = 0.1f;  // Duration to shake before falling
     public float shakeAmount = 0.1f;    // Shake intensity
 
     void Start()
