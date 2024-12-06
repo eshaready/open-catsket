@@ -14885,7 +14885,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5940629458946426848, guid: fe34e3da1a1434bc68a2334e40279495, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8183347015350891080, guid: fe34e3da1a1434bc68a2334e40279495, type: 3}
       propertyPath: m_Pivot.x
@@ -42434,7 +42434,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &874283662
 MonoBehaviour:
   m_ObjectHideFlags: 0
