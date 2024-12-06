@@ -11,6 +11,7 @@ public class JumpIntoBox : MonoBehaviour
     float jumpDuration = 0.2f;
     public bool isJumping;
     Rigidbody rb;
+    ConstantForce cf;
     Rigidbody boxRb;
     BoxCollider boxColl;
     HasSuperStates hss;
@@ -34,6 +35,7 @@ public class JumpIntoBox : MonoBehaviour
         nearestBox = null;
         parentBox = null;
         rb = GetComponent<Rigidbody>();
+        cf = GetComponent<ConstantForce>();
         hss = GetComponent<HasSuperStates>();
         sr = transform.GetChild(0).GetComponent<SpriteRenderer>();
         catColl = GetComponent<CapsuleCollider>();
@@ -47,6 +49,7 @@ public class JumpIntoBox : MonoBehaviour
     {
         if (hss.getSuperState() == HasSuperStates.SuperState.GHOST && parentBox != null)
         {
+            GetComponent<BasicMovement>().enabled = false; // no moving 4 you
             StartCoroutine(TravelToParent(direction));
         }
     }
@@ -256,7 +259,7 @@ public class JumpIntoBox : MonoBehaviour
             }
         }
 
-        if(!catNearBox && !inBox && hss.getSuperState() == HasSuperStates.SuperState.GHOST)
+        if(!catNearBox && !isJumping && !inBox && hss.getSuperState() == HasSuperStates.SuperState.GHOST)
         {
             // if we're not near an existing box, we're not mid-anim, and we are a ghost
             // we can press shift to quickly lerp back to our parent box and become alive
@@ -345,6 +348,10 @@ public class JumpIntoBox : MonoBehaviour
 
     public IEnumerator TravelToParent(int direction)
     {
+        isJumping = true;
+        rb.useGravity = true;
+        cf.enabled = true;
+
         float returnDuration = 1f;
         Vector2 targetLocation = parentBox.transform.position;
         Vector2 startLocation = transform.position;
