@@ -62,4 +62,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Dialogue3.unity
     guid: 3845a5a58522baa4eb61c057cf198891
+  - enabled: 1
+    path: Assets/Scenes/Dialogue1.unity
+    guid: 61c16d9e23819c5458dc9e8efc28ebbd
   m_configObjects: {}
