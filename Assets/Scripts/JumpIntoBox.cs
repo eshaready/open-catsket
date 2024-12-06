@@ -384,7 +384,10 @@ public class JumpIntoBox : MonoBehaviour
         GetComponent<BasicMovement>().enabled = true;
         catColl.enabled = true;
 
-
+        if (dying)
+        {
+            dying = false;
+        }
     }
 
 
