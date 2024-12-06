@@ -7,7 +7,7 @@ public class MusicManager : MonoBehaviour
 {
     public enum MusicTrack
     {
-        THEME, MENU_SELECT, LEVEL_A, LEVEL_B
+        THEME, LEVEL_A, LEVEL_B, LEVEL_C, INTRO, CUTSCENE_EMPTY, VICTORY
     }
 
     public static bool toggleMusic = true;
@@ -37,21 +37,53 @@ public class MusicManager : MonoBehaviour
             PlayTrack(track);
         }
 
+        refreshMusic();
+
+    }
+
+    private static void refreshMusic()
+    {
         if (SceneManager.GetActiveScene().name == "MainMenu" || SceneManager.GetActiveScene().name == "LevelSelect")
         {
-            if (track != MusicTrack.THEME)
-            {
-                track = MusicTrack.THEME;
-                PlayTrack(track);
-            }
+            setTrack(MusicTrack.THEME);
+        }
+        else if (   SceneManager.GetActiveScene().name == "Level1" 
+                 || SceneManager.GetActiveScene().name == "Level2"
+                 || SceneManager.GetActiveScene().name == "Level3")
+        {
+            setTrack(MusicTrack.LEVEL_A);
+        }
+        else if (   SceneManager.GetActiveScene().name == "Level4"
+                 || SceneManager.GetActiveScene().name == "Level5"
+                 || SceneManager.GetActiveScene().name == "Level6")
+        {
+            setTrack(MusicTrack.LEVEL_C);
+        }
+        else if (   SceneManager.GetActiveScene().name == "Level7"
+                 || SceneManager.GetActiveScene().name == "Level8"
+                 || SceneManager.GetActiveScene().name == "Level9")
+        {
+            setTrack(MusicTrack.LEVEL_B);
+        }
+        else if (   SceneManager.GetActiveScene().name == "Level10"
+                 || SceneManager.GetActiveScene().name == "Level11"
+                 || SceneManager.GetActiveScene().name == "Level12"
+                 || SceneManager.GetActiveScene().name == "Level13")
+        {
+            setTrack(MusicTrack.THEME);
         }
         else
         {
-            if (track != MusicTrack.LEVEL_B)
-            {
-                track = MusicTrack.LEVEL_B;
-                PlayTrack(track);
-            }
+            setTrack(MusicTrack.CUTSCENE_EMPTY);
+        }
+    }
+
+    private static void setTrack(MusicTrack mt)
+    {
+        if (track != mt)
+        {
+            track = mt;
+            PlayTrack(track);
         }
     }
 
@@ -135,16 +167,20 @@ public class MusicManager : MonoBehaviour
     {
         switch (mt)
         {
-            case MusicTrack.THEME: return "Music_Theme";
-            case MusicTrack.MENU_SELECT: return "Music_Menu_Select";
-            case MusicTrack.LEVEL_A: return "Music_Level_A";
-            case MusicTrack.LEVEL_B: return "Music_Level_B";
+            case MusicTrack.THEME: return "New_Music_Theme";
+            case MusicTrack.VICTORY: return "Music_Menu_Select";
+            case MusicTrack.LEVEL_A: return "New_Music_Level_A";
+            case MusicTrack.LEVEL_B: return "New_Music_Level_B";
+            case MusicTrack.LEVEL_C: return "New_Music_Level_C";
+            case MusicTrack.CUTSCENE_EMPTY: return "New_Music_Cutscene";
+            case MusicTrack.INTRO: return "New_Music_Intro";
             default: return "";
         }
     }
 
     public static void ToggleMusic(bool turnOff)
     {
+        toggleMusic = !turnOff;
         if (turnOff)
         {
             PauseMusic();

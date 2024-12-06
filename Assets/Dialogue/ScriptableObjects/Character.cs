@@ -9,4 +9,7 @@ public class Character : ScriptableObject
     public Sprite neutral;
     public Sprite happy;
     public Sprite sad;
+    public Sprite excited;
+    public Sprite confused;
+    public Sprite extra;
 }

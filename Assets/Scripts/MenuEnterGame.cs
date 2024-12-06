@@ -6,11 +6,12 @@ using UnityEngine.SceneManagement;
 public class MenuEnterGame : MonoBehaviour
 {
     public string nextSceneName = "Level1";
-    public float waitBeforeLoading = 1.0f;
+    public float waitBeforeLoading = 0f;
+    public FadeScript fade;
     // Start is called before the first frame update
     void Start()
     {
-        
+        EventBus.Subscribe<FadedToBlackEvent>(_LoadCutscene);
     }
 
     // Update is called once per frame
@@ -25,7 +26,14 @@ public class MenuEnterGame : MonoBehaviour
 
     IEnumerator LoadLevelSelect()
     {
+        
         yield return new WaitForSeconds(waitBeforeLoading);
+        fade.fadein = true;
+        
+    }
+
+    void _LoadCutscene(FadedToBlackEvent e)
+    {
         SceneManager.LoadScene(nextSceneName);
     }
 }

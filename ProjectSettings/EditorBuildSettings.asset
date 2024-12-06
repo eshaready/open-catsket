@@ -53,4 +53,16 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/LABs/Fade2LAB.unity
     guid: ae07aef6ad1459c47b6f169bc56b62fe
+  - enabled: 1
+    path: Assets/Scenes/Cutscene.unity
+    guid: 6cf7cd502e03c13448f29bddb91596b9
+  - enabled: 1
+    path: Assets/Scenes/Dialogue2.unity
+    guid: d0b578eb31d6cfe4eb0d3aeb4367e032
+  - enabled: 1
+    path: Assets/Scenes/Dialogue3.unity
+    guid: 3845a5a58522baa4eb61c057cf198891
+  - enabled: 1
+    path: Assets/Scenes/Dialogue1.unity
+    guid: 61c16d9e23819c5458dc9e8efc28ebbd
   m_configObjects: {}
