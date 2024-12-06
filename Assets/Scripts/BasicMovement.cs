@@ -22,6 +22,9 @@ public class BasicMovement : MonoBehaviour
     public float deadMaxSpeed = 3f;
     public float deadHorizontalInAirDampening = .1f;
 
+    private float coyoteTime = 0.1f;
+    private float coyoteTimeCounter;
+
     bool on_ground;
     bool climbing;
     bool stopjumping;
@@ -64,6 +67,15 @@ public class BasicMovement : MonoBehaviour
         currentState = hss.getSuperState();
         UpdateHorizontal();
         CheckIfGrounded();
+
+        if (on_ground)
+        {
+            coyoteTimeCounter = coyoteTime;
+        }
+        else {
+            coyoteTimeCounter -= Time.deltaTime;
+        }
+
         if (FollowPlayer.dontMove)
         {
             return;
@@ -90,7 +102,7 @@ public class BasicMovement : MonoBehaviour
         }
         else
         {
-            if (((Input.GetKeyDown(KeyCode.Space) && !spaceDisabled) || Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W)) && on_ground && rb.useGravity == true)
+            if (((Input.GetKeyDown(KeyCode.Space) && !spaceDisabled) || Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W)) && coyoteTimeCounter > 0f && rb.useGravity == true)
             {
                 EventBus.Publish<JumpEvent>(new JumpEvent());
                 if (groundState == GroundState.GROUNDED)
@@ -100,7 +112,7 @@ public class BasicMovement : MonoBehaviour
                 on_ground = false;
                 justJumped = true;
             }
-            if (!(Input.GetKey(KeyCode.Space) || Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W)) && !on_ground)
+            if (!(Input.GetKey(KeyCode.Space) || Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W)) && coyoteTimeCounter <= 0f)
             {
                 stopjumping = true;
             }
