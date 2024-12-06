@@ -130,6 +130,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.g
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
+      objectReference: {fileID: 0}
     - target: {fileID: 6416150859078723168, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
       propertyPath: m_Name
       value: tile (39)
@@ -315,6 +327,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.g
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -328,6 +352,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.g
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
+      objectReference: {fileID: 0}
     - target: {fileID: 6416150859078723168, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
       propertyPath: m_Name
       value: tile (55)
@@ -385,6 +421,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.g
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
+      objectReference: {fileID: 0}
     - target: {fileID: 6416150859078723168, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
       propertyPath: m_Name
       value: tile (41)
@@ -738,6 +786,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.g
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -800,6 +860,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.g
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -856,6 +928,18 @@ PrefabInstance:
     - target: {fileID: 6318457669964901992, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.g
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1142,6 +1226,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.g
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1198,6 +1294,18 @@ PrefabInstance:
     - target: {fileID: 6318457669964901992, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.g
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1340,6 +1448,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.g
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1353,6 +1473,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.g
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
+      objectReference: {fileID: 0}
     - target: {fileID: 6416150859078723168, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
       propertyPath: m_Name
       value: tile (53)
@@ -1410,6 +1542,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.g
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
+      objectReference: {fileID: 0}
     - target: {fileID: 6416150859078723168, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
       propertyPath: m_Name
       value: tile (57)
@@ -1995,6 +2139,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.g
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2084,6 +2240,114 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1001 &970397049
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1507274479198661399, guid: 5c5b4cf916c3f9645b99058bcdddad58, type: 3}
+      propertyPath: m_Name
+      value: DialogueBG
+      objectReference: {fileID: 0}
+    - target: {fileID: 7021081994893107194, guid: 5c5b4cf916c3f9645b99058bcdddad58, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7021081994893107194, guid: 5c5b4cf916c3f9645b99058bcdddad58, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7021081994893107194, guid: 5c5b4cf916c3f9645b99058bcdddad58, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7021081994893107194, guid: 5c5b4cf916c3f9645b99058bcdddad58, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7021081994893107194, guid: 5c5b4cf916c3f9645b99058bcdddad58, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7021081994893107194, guid: 5c5b4cf916c3f9645b99058bcdddad58, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7021081994893107194, guid: 5c5b4cf916c3f9645b99058bcdddad58, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7021081994893107194, guid: 5c5b4cf916c3f9645b99058bcdddad58, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7021081994893107194, guid: 5c5b4cf916c3f9645b99058bcdddad58, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7021081994893107194, guid: 5c5b4cf916c3f9645b99058bcdddad58, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7021081994893107194, guid: 5c5b4cf916c3f9645b99058bcdddad58, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7021081994893107194, guid: 5c5b4cf916c3f9645b99058bcdddad58, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7021081994893107194, guid: 5c5b4cf916c3f9645b99058bcdddad58, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7021081994893107194, guid: 5c5b4cf916c3f9645b99058bcdddad58, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7021081994893107194, guid: 5c5b4cf916c3f9645b99058bcdddad58, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7021081994893107194, guid: 5c5b4cf916c3f9645b99058bcdddad58, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7021081994893107194, guid: 5c5b4cf916c3f9645b99058bcdddad58, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7021081994893107194, guid: 5c5b4cf916c3f9645b99058bcdddad58, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7021081994893107194, guid: 5c5b4cf916c3f9645b99058bcdddad58, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7021081994893107194, guid: 5c5b4cf916c3f9645b99058bcdddad58, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5c5b4cf916c3f9645b99058bcdddad58, type: 3}
+--- !u!114 &970397050 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7758430206704827835, guid: 5c5b4cf916c3f9645b99058bcdddad58, type: 3}
+  m_PrefabInstance: {fileID: 970397049}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1001269793
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2092,6 +2356,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.g
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
+      objectReference: {fileID: 0}
     - target: {fileID: 6416150859078723168, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
       propertyPath: m_Name
       value: tile (46)
@@ -2193,6 +2469,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.g
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2206,6 +2494,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.g
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
+      objectReference: {fileID: 0}
     - target: {fileID: 6416150859078723168, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
       propertyPath: m_Name
       value: tile (49)
@@ -2307,6 +2607,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.g
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2320,6 +2632,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.g
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
+      objectReference: {fileID: 0}
     - target: {fileID: 6416150859078723168, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
       propertyPath: m_Name
       value: tile (52)
@@ -2562,6 +2886,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.g
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2743,6 +3079,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.g
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
+      objectReference: {fileID: 0}
     - target: {fileID: 6416150859078723168, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
       propertyPath: m_Name
       value: tile (43)
@@ -2850,7 +3198,7 @@ PrefabInstance:
       objectReference: {fileID: 1609464490}
     - target: {fileID: 7758952940050132921, guid: f2ebede1c47c34902a571948cd6d73f0, type: 3}
       propertyPath: nextScene
-      value: Level4
+      value: Level6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2909,6 +3257,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.g
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2922,6 +3282,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.g
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
+      objectReference: {fileID: 0}
     - target: {fileID: 6416150859078723168, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
       propertyPath: m_Name
       value: tile (45)
@@ -3253,6 +3625,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8805249226692326999, guid: be4d5b5c30fd82f4e8a278b97a8fdb4c, type: 3}
+      propertyPath: bgImg
+      value: 
+      objectReference: {fileID: 970397050}
     - target: {fileID: 8805249226692326999, guid: be4d5b5c30fd82f4e8a278b97a8fdb4c, type: 3}
       propertyPath: lines.Array.size
       value: 14
@@ -3602,6 +3978,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.g
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
+      objectReference: {fileID: 0}
     - target: {fileID: 6416150859078723168, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
       propertyPath: m_Name
       value: tile (44)
@@ -3659,6 +4047,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.g
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
+      objectReference: {fileID: 0}
     - target: {fileID: 6416150859078723168, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
       propertyPath: m_Name
       value: tile (40)
@@ -3716,6 +4116,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.g
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
+      objectReference: {fileID: 0}
     - target: {fileID: 6416150859078723168, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
       propertyPath: m_Name
       value: tile (51)
@@ -3773,6 +4185,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.g
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
+      objectReference: {fileID: 0}
     - target: {fileID: 6416150859078723168, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
       propertyPath: m_Name
       value: tile (48)
@@ -3891,6 +4315,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.g
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
+      objectReference: {fileID: 0}
     - target: {fileID: 6416150859078723168, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
       propertyPath: m_Name
       value: tile (42)
@@ -3992,6 +4428,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.g
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4005,6 +4453,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.g
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
+      objectReference: {fileID: 0}
     - target: {fileID: 6416150859078723168, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
       propertyPath: m_Name
       value: tile (50)
@@ -4163,6 +4623,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.g
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4176,6 +4648,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.g
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
+      objectReference: {fileID: 0}
     - target: {fileID: 6416150859078723168, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
       propertyPath: m_Name
       value: tile (56)
@@ -4294,6 +4778,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.g
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
+      objectReference: {fileID: 0}
     - target: {fileID: 6416150859078723168, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
       propertyPath: m_Name
       value: tile (47)
@@ -4395,6 +4891,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.g
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4408,6 +4916,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.g
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
+      objectReference: {fileID: 0}
     - target: {fileID: 6416150859078723168, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
       propertyPath: m_Name
       value: tile (38)
@@ -4465,6 +4985,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.g
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528621951441175414, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
+      objectReference: {fileID: 0}
     - target: {fileID: 6416150859078723168, guid: 222e9071ee9be6e46a22d57bb54de5f3, type: 3}
       propertyPath: m_Name
       value: tile (54)
@@ -4566,6 +5098,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.b
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.g
+      value: 0.88235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 8409669214755812948, guid: 74d14f11c57b39b428f60b9fbe3704f3, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4627,3 +5171,4 @@ SceneRoots:
   - {fileID: 1001269793}
   - {fileID: 1773439402}
   - {fileID: 414104527}
+  - {fileID: 970397049}

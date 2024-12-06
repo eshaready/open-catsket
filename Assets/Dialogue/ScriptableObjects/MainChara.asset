@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: MainChara
   m_EditorClassIdentifier: 
   charName: MC
-  neutral: {fileID: 0}
-  happy: {fileID: 0}
-  sad: {fileID: 0}
-  excited: {fileID: 0}
-  confused: {fileID: 0}
-  extra: {fileID: 0}
+  neutral: {fileID: -2013177307, guid: e8de7fe38778140fea5aec62e3d9a685, type: 3}
+  happy: {fileID: 503196426, guid: e8de7fe38778140fea5aec62e3d9a685, type: 3}
+  sad: {fileID: 625691400, guid: e8de7fe38778140fea5aec62e3d9a685, type: 3}
+  excited: {fileID: -540381466, guid: e8de7fe38778140fea5aec62e3d9a685, type: 3}
+  confused: {fileID: 1108595335, guid: e8de7fe38778140fea5aec62e3d9a685, type: 3}
+  extra: {fileID: -165064684, guid: e8de7fe38778140fea5aec62e3d9a685, type: 3}

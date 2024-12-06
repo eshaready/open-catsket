@@ -11,6 +11,7 @@ public struct DialogueLine
     public Character character;
     public string expression;
     public bool isLeft; // True for left, false for right
+   
 }
 
 public class Dialogue : MonoBehaviour
@@ -18,11 +19,13 @@ public class Dialogue : MonoBehaviour
     public TextMeshProUGUI textComponent;
     public Image characterImageLeft;
     public Image characterImageRight;
+    public Image bgImg;
     public DialogueLine[] lines;
     public float textSpeed;
 
     private int index;
     private bool dialogueBegun;
+   
 
     // Start is called before the first frame update
     void Start()
@@ -32,6 +35,7 @@ public class Dialogue : MonoBehaviour
         characterImageRight.enabled = false;
         dialogueBegun = false;
         gameObject.SetActive(false);
+        bgImg.enabled = false;
         
 
         //StartDialogue();
@@ -60,6 +64,8 @@ public class Dialogue : MonoBehaviour
         {
             dialogueBegun = true;
             gameObject.SetActive(true);
+            bgImg.enabled=true;
+            FollowPlayer.dontMove = true;
             index = 0;
             DisplayCharacterImage();
             StartCoroutine(TypeLine());
@@ -88,6 +94,8 @@ public class Dialogue : MonoBehaviour
         else
         {
             gameObject.SetActive(false);
+            bgImg.enabled = false;
+            FollowPlayer.dontMove = false;
             characterImageLeft.enabled = false;
             characterImageRight.enabled = false;
         }
@@ -126,6 +134,12 @@ public class Dialogue : MonoBehaviour
                 return character.neutral;
             case "sad":
                 return character.sad;
+            case "confused":
+                return character.confused;
+            case "extra":
+                return character.extra;
+            case "excited":
+                return character.excited;
             default:
                 return null;
         }
