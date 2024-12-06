@@ -20,6 +20,7 @@ public class Dialogue : MonoBehaviour
     public Image characterImageLeft;
     public Image characterImageRight;
     public Image bgImg;
+    public GameObject prompt;
     public DialogueLine[] lines;
     public float textSpeed;
 
@@ -44,7 +45,7 @@ public class Dialogue : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetMouseButtonDown(0))
+        if (Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.Return))
         {
             if (textComponent.text == lines[index].text)
             {
@@ -66,6 +67,7 @@ public class Dialogue : MonoBehaviour
             gameObject.SetActive(true);
             bgImg.enabled=true;
             FollowPlayer.dontMove = true;
+            prompt.SetActive(false);
             index = 0;
             DisplayCharacterImage();
             StartCoroutine(TypeLine());
