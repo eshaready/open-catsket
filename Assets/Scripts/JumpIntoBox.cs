@@ -17,7 +17,6 @@ public class JumpIntoBox : MonoBehaviour
     SpriteRenderer sr;
     CapsuleCollider catColl;
     Collider[] hitColliders;
-
     List<GameObject> nearbyBoxes;
     // nearbyBoxes logs all the boxes near to avoid the issue of 2+ being so close together that ontriggerenter/exit doesn't work properly
     // this leads to the player's parent or nearestbox not being accurate and shifting puts you in the wrong place
@@ -27,6 +26,7 @@ public class JumpIntoBox : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        
         direction = 0;
         catNearBox = false;
         inBox = false;
@@ -246,6 +246,7 @@ public class JumpIntoBox : MonoBehaviour
 
                     rb.velocity = Vector3.zero;
                     boxRb.velocity = Vector3.zero;
+                    isJumping = true;
                     StartCoroutine(JumpingAnimation(direction, false));
                 
                     // we want to actually get into the box
@@ -260,13 +261,15 @@ public class JumpIntoBox : MonoBehaviour
         {
             // if we're not near an existing box, we're not mid-anim, and we are a ghost
             // we can press shift to quickly lerp back to our parent box and become alive
-            if (Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.RightShift) && !isJumping && !inBox)
+            if ((Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.RightShift)) && !isJumping && !inBox)
             {
-                Debug.Log("Trying to shift back dir is " + direction + " can i not move " + FollowPlayer.dontMove + " parent is " + parentBox);
+                //Debug.Log("Trying to shift back dir is " + direction + " can i not move " + FollowPlayer.dontMove + " parent is " + parentBox);
                 if (direction > 0 && !FollowPlayer.dontMove)
                 {
                     rb.velocity = Vector3.zero;
                     boxRb.velocity = Vector3.zero;
+                    isJumping = true;
+                    //Debug.LogError(isJumping);
                     StartCoroutine(TravelToParent(direction));
                 }
 
@@ -372,7 +375,7 @@ public class JumpIntoBox : MonoBehaviour
             elapsedTime += Time.deltaTime;
             yield return null;
         }
-
+        
         yield return StartCoroutine(JumpingAnimation(direction, true));
         GetComponent<BasicMovement>().enabled = true;
         catColl.enabled = true;
@@ -383,7 +386,7 @@ public class JumpIntoBox : MonoBehaviour
 
     IEnumerator JumpingAnimation(int direction, bool fromParent)
     {
-        isJumping = true;
+        
         inBox = true;
         EventBus.Publish<BeginBoxJumpEvent>(new BeginBoxJumpEvent());
         Vector2 priorPosition = transform.position;
