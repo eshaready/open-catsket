@@ -7,13 +7,14 @@ public class MusicManager : MonoBehaviour
 {
     public enum MusicTrack
     {
-        THEME, LEVEL_A, LEVEL_B, LEVEL_C, INTRO, CUTSCENE_EMPTY, VICTORY
+        THEME, LEVEL_A, LEVEL_B, LEVEL_C, LEVEL_D, INTRO, CUTSCENE_EMPTY, VICTORY, DIALOGUE
     }
 
     public static bool toggleMusic = true;
 
     private static MusicManager instance;
     public static MusicTrack track = MusicTrack.LEVEL_B;
+    public static float fadeVol = 1f;
 
     private Dictionary<MusicTrack, AudioClip> musicDictionary;
     private AudioSource audioSource;
@@ -48,12 +49,12 @@ public class MusicManager : MonoBehaviour
             setTrack(MusicTrack.THEME);
         }
         else if (   SceneManager.GetActiveScene().name == "Level1" 
-                 || SceneManager.GetActiveScene().name == "Level2"
-                 || SceneManager.GetActiveScene().name == "Level3")
+                 || SceneManager.GetActiveScene().name == "Level2")
         {
             setTrack(MusicTrack.LEVEL_A);
         }
         else if (   SceneManager.GetActiveScene().name == "Level4"
+                 || SceneManager.GetActiveScene().name == "Level3"
                  || SceneManager.GetActiveScene().name == "Level5"
                  || SceneManager.GetActiveScene().name == "Level6")
         {
@@ -63,14 +64,26 @@ public class MusicManager : MonoBehaviour
                  || SceneManager.GetActiveScene().name == "Level8"
                  || SceneManager.GetActiveScene().name == "Level9")
         {
-            setTrack(MusicTrack.LEVEL_B);
+            setTrack(MusicTrack.LEVEL_D);
         }
         else if (   SceneManager.GetActiveScene().name == "Level10"
                  || SceneManager.GetActiveScene().name == "Level11"
                  || SceneManager.GetActiveScene().name == "Level12"
-                 || SceneManager.GetActiveScene().name == "Level13")
+                 || SceneManager.GetActiveScene().name == "Level13"
+                 || SceneManager.GetActiveScene().name == "Bonus")
         {
             setTrack(MusicTrack.THEME);
+        }
+        else if (SceneManager.GetActiveScene().name == "Dialogue1"
+                 || SceneManager.GetActiveScene().name == "Dialogue2"
+                 || SceneManager.GetActiveScene().name == "Dialogue3"
+                 || SceneManager.GetActiveScene().name == "Dialogue4")
+        {
+            setTrack(MusicTrack.DIALOGUE);
+        }
+        else if (SceneManager.GetActiveScene().name == "End")
+        {
+            //setTrack(MusicTrack.VICTORY);
         }
         else
         {
@@ -113,6 +126,8 @@ public class MusicManager : MonoBehaviour
             PlayTrack(track);
         }
 
+        //audioSource.volume = 0.5f * fadeVol;
+
         if (hasSuperStates != null)
         {
             if (hasSuperStates.state == HasSuperStates.SuperState.GHOST)
@@ -141,6 +156,10 @@ public class MusicManager : MonoBehaviour
         musicDictionary = new Dictionary<MusicTrack, AudioClip>();
         audioSource = gameObject.AddComponent<AudioSource>();
         audioSource.loop = false;
+        if (audioSource.volume > 0.5f)
+        {
+            audioSource.volume = 0.5f;
+        }
         audioSource.volume = 0.5f;
 
         chorusFilter = gameObject.AddComponent<AudioChorusFilter>();
@@ -167,13 +186,15 @@ public class MusicManager : MonoBehaviour
     {
         switch (mt)
         {
-            case MusicTrack.THEME: return "New_Music_Theme";
+            case MusicTrack.THEME: return "Music_Theme";
             case MusicTrack.VICTORY: return "Music_Menu_Select";
-            case MusicTrack.LEVEL_A: return "New_Music_Level_A";
-            case MusicTrack.LEVEL_B: return "New_Music_Level_B";
-            case MusicTrack.LEVEL_C: return "New_Music_Level_C";
+            case MusicTrack.LEVEL_A: return "New_Music_Level_A2";
+            case MusicTrack.LEVEL_B: return "New_Music_Level_B2";
+            case MusicTrack.LEVEL_C: return "New_Music_Level_C2";
+            case MusicTrack.LEVEL_D: return "New_Music_Level_A2";
             case MusicTrack.CUTSCENE_EMPTY: return "New_Music_Cutscene";
             case MusicTrack.INTRO: return "New_Music_Intro";
+            case MusicTrack.DIALOGUE: return "New_Music_Dialogue";
             default: return "";
         }
     }
