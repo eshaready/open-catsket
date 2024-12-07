@@ -63,6 +63,7 @@ public class Dialogue : MonoBehaviour
     {
         if (!dialogueBegun)
         {
+            textComponent.text = string.Empty;
             dialogueBegun = true;
             gameObject.SetActive(true);
             bgImg.enabled=true;
