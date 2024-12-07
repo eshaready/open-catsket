@@ -5,6 +5,7 @@ using UnityEngine;
 public class IsAButton : MonoBehaviour
 {
     private bool isPressed = false;
+    private bool pressedOnce = false;
     private int endState = 3;
     public Sprite buttonUp;
     public Sprite buttonDown;
@@ -31,13 +32,24 @@ public class IsAButton : MonoBehaviour
         {
             if (endState == 5)
             {
-                EventBus.Publish<LaserOnEvent>(new LaserOnEvent());
-                EventBus.Publish<ButtonEnterEvent>(new ButtonEnterEvent());
+                if (pressedOnce)
+                {
+                    EventBus.Publish<LaserOnEvent>(new LaserOnEvent());
+                    EventBus.Publish<ButtonEnterEvent>(new ButtonEnterEvent());
+                }
+                else
+                {
+                    pressedOnce = true;
+                }
                 endState = 6;
             }
             if (endState == 4)
             {
                 endState = 5;
+            }
+            if (endState < 4)
+            {
+                endState = 4;
             }
             sr.sprite = buttonDown;
         }
@@ -45,12 +57,23 @@ public class IsAButton : MonoBehaviour
         {
             if (endState == 1)
             {
-                EventBus.Publish<LaserOffEvent>(new LaserOffEvent());
+                if (pressedOnce)
+                {
+                    EventBus.Publish<LaserOffEvent>(new LaserOffEvent());
+                }
+                else
+                {
+                    pressedOnce = true;
+                }
                 endState = 2;
             }
             if (endState == 0)
             {
                 endState = 1;
+            }
+            if (endState > 2)
+            {
+                endState = 0;
             }
             sr.sprite = buttonUp;
         }

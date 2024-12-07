@@ -11,6 +11,7 @@ public class FadeScript : MonoBehaviour
     public CanvasGroup canvasgroup;
     public bool fadein = false;
     public bool fadeout = false;
+    public bool checkVol = false;
 
     private float transitionTime = 1f;
     private float elapsedTime = 0f;
@@ -44,6 +45,7 @@ public class FadeScript : MonoBehaviour
                 if (canvasgroup.alpha >= 1)
                 {
                     fadein = false;
+                    checkVol = false;
                     EventBus.Publish<FadedToBlackEvent>(new FadedToBlackEvent());
                     //canvasgroup.transform.parent.gameObject.SetActive(false);
                 }
@@ -56,6 +58,7 @@ public class FadeScript : MonoBehaviour
             //canvasgroup.transform.parent.gameObject.SetActive(true);
             if (canvasgroup.alpha >= 0)
             {
+                checkVol = true;
                 //Debug.Log("Alpha is " + canvasgroup.alpha);
                 //Debug.Log("Deltatime is " + Time.deltaTime);
                 //Debug.Log("TransitionTime is " + transitionTime);
@@ -69,6 +72,19 @@ public class FadeScript : MonoBehaviour
                 }
             }
         }
+
+        if (checkVol)
+        {
+            if (!fadeout && !fadein)
+            {
+                MusicManager.fadeVol = 1f;
+            }
+            else
+            {
+                MusicManager.fadeVol = 1 - canvasgroup.alpha;
+            }
+        }
+        
     }
 
     public void FadeIn()

@@ -38,7 +38,9 @@ public class DoorOpenToTextEvent { }
 public class AliveEvent { }
 
 public class DeadEvent { }
-public class TrueDeadEvent { } 
+public class TrueDeadEvent { }
+public class TextEventYou { }
+public class TextEventThem { }
 
 public class DieAndResetEvent { 
 
