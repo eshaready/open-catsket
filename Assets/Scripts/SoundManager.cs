@@ -7,7 +7,7 @@ public class SoundManager : MonoBehaviour
     public enum SoundType
     {
         WALK, WALK_GROUND, WALK_CARDBOARD, WALK_METAL, CAT_A, CAT_B, JUMP, JUMP_LAND, BOX_ENTER, BOX_LEAVE, KEY, BUTTON, DEAD,
-        BOX_GRAB, BOX_THROW, CLICK, BOX_DESTROY, LASER_OFF, DOOR
+        BOX_GRAB, BOX_THROW, CLICK, BOX_DESTROY, LASER_OFF, DOOR, TEXT_YOU, TEXT_THEM
     }
 
     public static bool toggleSFX = true;
@@ -86,7 +86,11 @@ public class SoundManager : MonoBehaviour
     {
         soundDictionary = new Dictionary<SoundType, AudioClip[]>();
         audioSource = gameObject.AddComponent<AudioSource>();
-        audioSource.volume = 0.80f;
+        if (audioSource.volume > 0.8f)
+        {
+            audioSource.volume = 0.8f;
+        }
+        audioSource.volume = 0.8f;
 
         chorusFilter = gameObject.AddComponent<AudioChorusFilter>();
         chorusFilter.depth = 0.1f;
@@ -124,6 +128,8 @@ public class SoundManager : MonoBehaviour
         EventBus.Subscribe<LaserOffEvent>(OnLaserOffEvent);
         EventBus.Subscribe<KeyEvent>(OnKeyEvent);
         EventBus.Subscribe<OpenDoorEvent>(OnOpenDoorEvent);
+        EventBus.Subscribe<TextEventYou>(OnTextEventYou);
+        EventBus.Subscribe<TextEventThem>(OnTextEventThem);
     }
 
 
@@ -189,6 +195,10 @@ public class SoundManager : MonoBehaviour
                 return "Box_Destroy";
             case SoundType.LASER_OFF:
                 return "Laser_Return";
+            case SoundType.TEXT_YOU:
+                return "Text_1";
+            case SoundType.TEXT_THEM:
+                return "Text_2";
             default: return "";
 
 
@@ -201,6 +211,8 @@ public class SoundManager : MonoBehaviour
         {
             return;
         }
+
+        //audioSource.volume = 0.8f * MusicManager.fadeVol;
 
         if (instance.soundDictionary.TryGetValue(st, out AudioClip[] audioClips))
         {
@@ -312,5 +324,13 @@ public class SoundManager : MonoBehaviour
     private void OnOpenDoorEvent(OpenDoorEvent e)
     {
         instance.PlaySound(SoundType.CAT_A);
+    }
+    private void OnTextEventYou(TextEventYou e)
+    {
+        instance.PlaySound(SoundType.TEXT_YOU);
+    }
+    private void OnTextEventThem(TextEventThem e)
+    {
+        instance.PlaySound(SoundType.TEXT_THEM);
     }
 }
