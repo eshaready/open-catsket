@@ -161,6 +161,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 9131755552009107275}
     m_Modifications:
+    - target: {fileID: 1853014588201129571, guid: 9092b29e96e7f4a158bceb82182e8e0d, type: 3}
+      propertyPath: m_ExcludeLayers.m_Bits
+      value: 1024
+      objectReference: {fileID: 0}
     - target: {fileID: 2860354751177839900, guid: 9092b29e96e7f4a158bceb82182e8e0d, type: 3}
       propertyPath: m_Name
       value: Box
