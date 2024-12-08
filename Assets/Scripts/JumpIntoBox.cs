@@ -423,7 +423,7 @@ public class JumpIntoBox : MonoBehaviour
         Vector2 priorPeakPosition = boxPosition;
         switch (direction) {
             case 1:
-                priorPeakPosition.y = boxPosition.y+1.5f;
+                priorPeakPosition.y = boxPosition.y+1.2f;
                 break;
             case 2:
                 priorPeakPosition.x = boxPosition.x-1.0f;
@@ -432,7 +432,7 @@ public class JumpIntoBox : MonoBehaviour
                 priorPeakPosition.x = boxPosition.x+1.0f;
                 break;
             case 4:
-                priorPeakPosition.y += boxPosition.y+ 1.5f;
+                priorPeakPosition.y += boxPosition.y+ 1.2f;
                 break;
         }
 
