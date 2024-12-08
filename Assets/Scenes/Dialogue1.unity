@@ -85755,7 +85755,7 @@ PrefabInstance:
     - target: {fileID: 3263375930669019595, guid: a15207f66578d524685922bfacdc99f8, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -1141302792, guid: acb3924aaba5ade4d956c056476401e3, type: 3}
+      objectReference: {fileID: 1730140306, guid: 53f07805b73ff4338bdca39153c3e13d, type: 3}
     - target: {fileID: 5014014020159296337, guid: a15207f66578d524685922bfacdc99f8, type: 3}
       propertyPath: dialogue
       value: 
@@ -85763,67 +85763,67 @@ PrefabInstance:
     - target: {fileID: 5447124793362364378, guid: a15207f66578d524685922bfacdc99f8, type: 3}
       propertyPath: sprites.Array.data[0]
       value: 
-      objectReference: {fileID: -1141302792, guid: acb3924aaba5ade4d956c056476401e3, type: 3}
+      objectReference: {fileID: 1730140306, guid: 53f07805b73ff4338bdca39153c3e13d, type: 3}
     - target: {fileID: 5447124793362364378, guid: a15207f66578d524685922bfacdc99f8, type: 3}
       propertyPath: sprites.Array.data[1]
       value: 
-      objectReference: {fileID: 2011411614, guid: acb3924aaba5ade4d956c056476401e3, type: 3}
+      objectReference: {fileID: 1679178341, guid: 53f07805b73ff4338bdca39153c3e13d, type: 3}
     - target: {fileID: 5447124793362364378, guid: a15207f66578d524685922bfacdc99f8, type: 3}
       propertyPath: sprites.Array.data[2]
       value: 
-      objectReference: {fileID: 120830541, guid: acb3924aaba5ade4d956c056476401e3, type: 3}
+      objectReference: {fileID: 256929991, guid: 53f07805b73ff4338bdca39153c3e13d, type: 3}
     - target: {fileID: 5447124793362364378, guid: a15207f66578d524685922bfacdc99f8, type: 3}
       propertyPath: sprites.Array.data[3]
       value: 
-      objectReference: {fileID: 897961320, guid: acb3924aaba5ade4d956c056476401e3, type: 3}
+      objectReference: {fileID: 866101671, guid: 53f07805b73ff4338bdca39153c3e13d, type: 3}
     - target: {fileID: 5447124793362364378, guid: a15207f66578d524685922bfacdc99f8, type: 3}
       propertyPath: sprites.Array.data[4]
       value: 
-      objectReference: {fileID: 1124696766, guid: acb3924aaba5ade4d956c056476401e3, type: 3}
+      objectReference: {fileID: -432457347, guid: 53f07805b73ff4338bdca39153c3e13d, type: 3}
     - target: {fileID: 5447124793362364378, guid: a15207f66578d524685922bfacdc99f8, type: 3}
       propertyPath: sprites.Array.data[5]
       value: 
-      objectReference: {fileID: -322211300, guid: acb3924aaba5ade4d956c056476401e3, type: 3}
+      objectReference: {fileID: -517089462, guid: 53f07805b73ff4338bdca39153c3e13d, type: 3}
     - target: {fileID: 5447124793362364378, guid: a15207f66578d524685922bfacdc99f8, type: 3}
       propertyPath: sprites.Array.data[6]
       value: 
-      objectReference: {fileID: 976042764, guid: acb3924aaba5ade4d956c056476401e3, type: 3}
+      objectReference: {fileID: 1354888212, guid: 53f07805b73ff4338bdca39153c3e13d, type: 3}
     - target: {fileID: 5447124793362364378, guid: a15207f66578d524685922bfacdc99f8, type: 3}
       propertyPath: sprites.Array.data[7]
       value: 
-      objectReference: {fileID: 1780501900, guid: acb3924aaba5ade4d956c056476401e3, type: 3}
+      objectReference: {fileID: -71506291, guid: 53f07805b73ff4338bdca39153c3e13d, type: 3}
     - target: {fileID: 5447124793362364378, guid: a15207f66578d524685922bfacdc99f8, type: 3}
       propertyPath: sprites.Array.data[8]
       value: 
-      objectReference: {fileID: -347727067, guid: acb3924aaba5ade4d956c056476401e3, type: 3}
+      objectReference: {fileID: -1028194452, guid: 53f07805b73ff4338bdca39153c3e13d, type: 3}
     - target: {fileID: 5447124793362364378, guid: a15207f66578d524685922bfacdc99f8, type: 3}
       propertyPath: sprites.Array.data[9]
       value: 
-      objectReference: {fileID: 1763300525, guid: acb3924aaba5ade4d956c056476401e3, type: 3}
+      objectReference: {fileID: -1877067922, guid: 53f07805b73ff4338bdca39153c3e13d, type: 3}
     - target: {fileID: 5447124793362364378, guid: a15207f66578d524685922bfacdc99f8, type: 3}
       propertyPath: sprites.Array.data[10]
       value: 
-      objectReference: {fileID: -2113910005, guid: acb3924aaba5ade4d956c056476401e3, type: 3}
+      objectReference: {fileID: -1615170936, guid: 53f07805b73ff4338bdca39153c3e13d, type: 3}
     - target: {fileID: 5447124793362364378, guid: a15207f66578d524685922bfacdc99f8, type: 3}
       propertyPath: sprites.Array.data[11]
       value: 
-      objectReference: {fileID: -2038592720, guid: acb3924aaba5ade4d956c056476401e3, type: 3}
+      objectReference: {fileID: 1451438598, guid: 53f07805b73ff4338bdca39153c3e13d, type: 3}
     - target: {fileID: 5447124793362364378, guid: a15207f66578d524685922bfacdc99f8, type: 3}
       propertyPath: sprites.Array.data[12]
       value: 
-      objectReference: {fileID: 405859794, guid: acb3924aaba5ade4d956c056476401e3, type: 3}
+      objectReference: {fileID: -510265818, guid: 53f07805b73ff4338bdca39153c3e13d, type: 3}
     - target: {fileID: 5447124793362364378, guid: a15207f66578d524685922bfacdc99f8, type: 3}
       propertyPath: sprites.Array.data[13]
       value: 
-      objectReference: {fileID: 2053297081, guid: acb3924aaba5ade4d956c056476401e3, type: 3}
+      objectReference: {fileID: -2020078501, guid: 53f07805b73ff4338bdca39153c3e13d, type: 3}
     - target: {fileID: 5447124793362364378, guid: a15207f66578d524685922bfacdc99f8, type: 3}
       propertyPath: sprites.Array.data[14]
       value: 
-      objectReference: {fileID: -578719471, guid: acb3924aaba5ade4d956c056476401e3, type: 3}
+      objectReference: {fileID: -1702927163, guid: 53f07805b73ff4338bdca39153c3e13d, type: 3}
     - target: {fileID: 5447124793362364378, guid: a15207f66578d524685922bfacdc99f8, type: 3}
       propertyPath: sprites.Array.data[15]
       value: 
-      objectReference: {fileID: -368874858, guid: acb3924aaba5ade4d956c056476401e3, type: 3}
+      objectReference: {fileID: -1658957069, guid: 53f07805b73ff4338bdca39153c3e13d, type: 3}
     - target: {fileID: 5653964683535115537, guid: a15207f66578d524685922bfacdc99f8, type: 3}
       propertyPath: m_Name
       value: DialogueCat
