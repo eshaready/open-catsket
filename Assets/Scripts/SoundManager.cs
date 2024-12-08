@@ -212,7 +212,7 @@ public class SoundManager : MonoBehaviour
             return;
         }
 
-        //audioSource.volume = 0.8f * MusicManager.fadeVol;
+        audioSource.volume = 0.8f * MusicManager.fadeVol;
 
         if (instance.soundDictionary.TryGetValue(st, out AudioClip[] audioClips))
         {

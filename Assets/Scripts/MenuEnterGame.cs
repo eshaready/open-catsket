@@ -30,7 +30,24 @@ public class MenuEnterGame : MonoBehaviour
         
         yield return new WaitForSeconds(waitBeforeLoading);
         fade.fadein = true;
-        
+
+        StartCoroutine(Music());
+    }
+
+    IEnumerator Music()
+    {
+
+        float elapsedTime = 0f;
+        while (elapsedTime < 1f)
+        {
+            if (SceneManager.GetActiveScene().name == "Level10" || SceneManager.GetActiveScene().name == "LevelSelect" || SceneManager.GetActiveScene().name == "MainMenu")
+            {
+                MusicManager.fadeVol = 1f - (elapsedTime / 1f);
+            }
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+        MusicManager.fadeVol = 0f;
     }
 
     void _LoadCutscene(FadedToBlackEvent e)
