@@ -6129,7 +6129,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 87014816521129140, guid: 5b16b95ea0fd2454587ead5c121d30a7, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3271827907175085083, guid: 5b16b95ea0fd2454587ead5c121d30a7, type: 3}
       propertyPath: m_Pivot.x
@@ -19403,7 +19403,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2358447081210091314, guid: fe34e3da1a1434bc68a2334e40279495, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8183347015350891080, guid: fe34e3da1a1434bc68a2334e40279495, type: 3}
       propertyPath: m_Pivot.x
@@ -51250,14 +51250,6 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 4659760196859489334, guid: 97ad0101540275f4cbcc76309ded8794, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -2.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5990207153540363591, guid: 97ad0101540275f4cbcc76309ded8794, type: 3}
-      propertyPath: m_Name
-      value: LongestPlatform
-      objectReference: {fileID: 0}
-    - target: {fileID: 4659760196859489334, guid: 97ad0101540275f4cbcc76309ded8794, type: 3}
       propertyPath: m_LocalPosition.x
       value: -14
       objectReference: {fileID: 0}
@@ -51296,6 +51288,10 @@ PrefabInstance:
     - target: {fileID: 4659760196859489334, guid: 97ad0101540275f4cbcc76309ded8794, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5990207153540363591, guid: 97ad0101540275f4cbcc76309ded8794, type: 3}
+      propertyPath: m_Name
+      value: LongestPlatform
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
