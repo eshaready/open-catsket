@@ -3,9 +3,10 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+[DefaultExecutionOrder(100)]
 public class MenuEnterGame : MonoBehaviour
 {
-    public string nextSceneName = "Level1";
+    public string nextSceneName = "Cutscene";
     public float waitBeforeLoading = 0f;
     public FadeScript fade;
     // Start is called before the first frame update
@@ -34,6 +35,7 @@ public class MenuEnterGame : MonoBehaviour
 
     void _LoadCutscene(FadedToBlackEvent e)
     {
-        SceneManager.LoadScene(nextSceneName);
+        Debug.Log(nextSceneName);
+        SceneManager.LoadScene("Cutscene");
     }
 }
