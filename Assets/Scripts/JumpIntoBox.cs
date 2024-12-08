@@ -201,8 +201,8 @@ public class JumpIntoBox : MonoBehaviour
         
         
         }
-        
 
+       // Debug.LogError();
 
     }
 
@@ -256,7 +256,8 @@ public class JumpIntoBox : MonoBehaviour
                     boxRb.velocity = Vector3.zero;
                     isJumping = true;
                     StartCoroutine(JumpingAnimation(direction, false));
-                
+                    rb.velocity = Vector3.zero;
+                    
                     // we want to actually get into the box
                     // lerp the cat into the box
                     // do changes to switch it into a dead cat
@@ -422,7 +423,7 @@ public class JumpIntoBox : MonoBehaviour
         Vector2 priorPeakPosition = boxPosition;
         switch (direction) {
             case 1:
-                priorPeakPosition.y = boxPosition.y+1.5f;
+                priorPeakPosition.y = boxPosition.y+1.2f;
                 break;
             case 2:
                 priorPeakPosition.x = boxPosition.x-1.0f;
@@ -431,7 +432,7 @@ public class JumpIntoBox : MonoBehaviour
                 priorPeakPosition.x = boxPosition.x+1.0f;
                 break;
             case 4:
-                priorPeakPosition.y += boxPosition.y+ 1.5f;
+                priorPeakPosition.y += boxPosition.y+ 1.2f;
                 break;
         }
 
@@ -534,5 +535,6 @@ public class JumpIntoBox : MonoBehaviour
         inBox = false;
         boxRb.isKinematic = false;
         direction = 0;
+        rb.velocity = Vector3.zero;
     }
 }
