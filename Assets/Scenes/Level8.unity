@@ -106268,6 +106268,10 @@ PrefabInstance:
       propertyPath: downForce
       value: -1
       objectReference: {fileID: 0}
+    - target: {fileID: 8230722152063554238, guid: 6ce80bc5edc49f04da67ca9a05b4c0fe, type: 3}
+      propertyPath: fallDuration
+      value: 0.4
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

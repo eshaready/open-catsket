@@ -12946,7 +12946,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 87014816521129140, guid: 5b16b95ea0fd2454587ead5c121d30a7, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3271827907175085083, guid: 5b16b95ea0fd2454587ead5c121d30a7, type: 3}
       propertyPath: m_Pivot.x
@@ -15402,6 +15402,10 @@ PrefabInstance:
     - target: {fileID: 8230722152063554238, guid: 6ce80bc5edc49f04da67ca9a05b4c0fe, type: 3}
       propertyPath: downForce
       value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8230722152063554238, guid: 6ce80bc5edc49f04da67ca9a05b4c0fe, type: 3}
+      propertyPath: fallDuration
+      value: 0.4
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -46164,7 +46168,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2358447081210091314, guid: fe34e3da1a1434bc68a2334e40279495, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8183347015350891080, guid: fe34e3da1a1434bc68a2334e40279495, type: 3}
       propertyPath: m_Pivot.x
@@ -62969,6 +62973,10 @@ PrefabInstance:
     - target: {fileID: 8230722152063554238, guid: 6ce80bc5edc49f04da67ca9a05b4c0fe, type: 3}
       propertyPath: downForce
       value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8230722152063554238, guid: 6ce80bc5edc49f04da67ca9a05b4c0fe, type: 3}
+      propertyPath: fallDuration
+      value: 0.4
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
