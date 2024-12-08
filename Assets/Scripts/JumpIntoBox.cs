@@ -120,14 +120,14 @@ public class JumpIntoBox : MonoBehaviour
         // Raycast to the right
 
         if (nearestBox) { 
-            if (Physics.Raycast(nearestBox.transform.position, Vector3.right, out hit1, 1.5f, layerMask))
+            if (Physics.Raycast(nearestBox.transform.position, Vector3.right, out hit1, 1.0f, layerMask))
             {
                 // Debug.Log("Hit right");
                 Debug.DrawRay(nearestBox.transform.position, Vector3.right * hit1.distance, Color.red);
                 boolHit1 = false;
             }
             // Raycast to the left
-            if (Physics.Raycast(nearestBox.transform.position, Vector3.left, out hit2, 1.5f, layerMask))
+            if (Physics.Raycast(nearestBox.transform.position, Vector3.left, out hit2, 1.0f, layerMask))
             {
                 boolHit2 = false;
                 //Debug.Log("Hit left");
@@ -143,30 +143,33 @@ public class JumpIntoBox : MonoBehaviour
             if (boolHit1 && boolHit2 && boolHit3)
             {
                 // Draw rays to show the directions we checked but did not hit anything
-                Debug.DrawRay(nearestBox.transform.position, Vector3.right * 1.5f, Color.white);
-                Debug.DrawRay(nearestBox.transform.position, Vector3.left * 1.5f, Color.white);
+                Debug.DrawRay(nearestBox.transform.position, Vector3.right * 1.0f, Color.white);
+                Debug.DrawRay(nearestBox.transform.position, Vector3.left * 1.0f, Color.white);
                 Debug.DrawRay(nearestBox.transform.position, Vector3.up * 1.5f, Color.white);
                 //Debug.Log("Did not Hit");
             }
 
 
 
-            if (!Physics.Raycast(nearestBox.transform.position, Vector3.up, out up_unit1, 1.5f, layerMask))
+            if (!Physics.Raycast(nearestBox.transform.position, Vector3.up, out up_unit1, 1.2f, layerMask))
             {
 
                 //Debug.DrawRay(nearestBox.transform.position, Vector3.up * up_unit1.distance, Color.red, layerMask);
                 direction = 1;
             }
-            else if (!Physics.Raycast(nearestBox.transform.position, Vector3.left, out left, 1.5f, layerMask))
+            else if (!Physics.Raycast(nearestBox.transform.position, Vector3.left, out left, 1.0f, layerMask))
             {
                 //Debug.DrawRay(nearestBox.transform.position, Vector3.left * left.distance, Color.red, layerMask);
                 direction = 2;
             }
-            else if (!Physics.Raycast(nearestBox.transform.position, Vector3.right, out right, 1.5f, layerMask))
+            else if (!Physics.Raycast(nearestBox.transform.position, Vector3.right, out right, 1.0f, layerMask))
             {
 
                 //Debug.DrawRay(nearestBox.transform.position, Vector3.right * up_unit1.distance, Color.red, layerMask);
                 direction = 3;
+            } else
+            {
+                direction = 4;
             }
 
 
@@ -422,15 +425,17 @@ public class JumpIntoBox : MonoBehaviour
                 priorPeakPosition.y = boxPosition.y+1.5f;
                 break;
             case 2:
-                priorPeakPosition.x = boxPosition.x-1.5f;
+                priorPeakPosition.x = boxPosition.x-1.0f;
                 break;
             case 3:
-                priorPeakPosition.x = boxPosition.x+1.5f;
+                priorPeakPosition.x = boxPosition.x+1.0f;
                 break;
             case 4:
                 priorPeakPosition.y += boxPosition.y+ 1.5f;
                 break;
         }
+
+        Debug.Log("Prior peak position is: " + priorPeakPosition + " & direction is " + direction);
 
         // needs two vectors so we can jump up and then in
         

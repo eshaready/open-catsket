@@ -9797,6 +9797,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CameraIndicatorCanvas
       objectReference: {fileID: 0}
+    - target: {fileID: 2358447081210091314, guid: fe34e3da1a1434bc68a2334e40279495, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8183347015350891080, guid: fe34e3da1a1434bc68a2334e40279495, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -48589,6 +48593,7 @@ SceneRoots:
   m_Roots:
   - {fileID: 4104623}
   - {fileID: 467654854}
+  - {fileID: 138517142}
   - {fileID: 99824512}
   - {fileID: 1253407715}
   - {fileID: 1127112062}
@@ -48604,7 +48609,6 @@ SceneRoots:
   - {fileID: 1170247637}
   - {fileID: 989834219}
   - {fileID: 1967336040}
-  - {fileID: 138517142}
   - {fileID: 2119538081}
   - {fileID: 393852114}
   - {fileID: 2098493297}

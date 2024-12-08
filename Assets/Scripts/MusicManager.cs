@@ -7,7 +7,7 @@ public class MusicManager : MonoBehaviour
 {
     public enum MusicTrack
     {
-        THEME, LEVEL_A, LEVEL_B, LEVEL_C, LEVEL_D, INTRO, CUTSCENE_EMPTY, VICTORY, DIALOGUE
+        THEME, LEVEL_A, LEVEL_B, LEVEL_C, LEVEL_D, INTRO, CUTSCENE_EMPTY, VICTORY, DIALOGUE, OUTRO
     }
 
     public static bool toggleMusic = true;
@@ -81,9 +81,9 @@ public class MusicManager : MonoBehaviour
         {
             setTrack(MusicTrack.DIALOGUE);
         }
-        else if (SceneManager.GetActiveScene().name == "End")
+        else if (SceneManager.GetActiveScene().name == "Finale")
         {
-            //setTrack(MusicTrack.VICTORY);
+            setTrack(MusicTrack.OUTRO);
         }
         else
         {
@@ -195,6 +195,7 @@ public class MusicManager : MonoBehaviour
             case MusicTrack.CUTSCENE_EMPTY: return "New_Music_Cutscene";
             case MusicTrack.INTRO: return "New_Music_Intro";
             case MusicTrack.DIALOGUE: return "New_Music_Dialogue";
+            case MusicTrack.OUTRO: return "New_Music_Outro";
             default: return "";
         }
     }

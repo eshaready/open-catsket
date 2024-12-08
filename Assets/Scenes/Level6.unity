@@ -782,6 +782,10 @@ PrefabInstance:
       propertyPath: downForce
       value: -2
       objectReference: {fileID: 0}
+    - target: {fileID: 8230722152063554238, guid: 6ce80bc5edc49f04da67ca9a05b4c0fe, type: 3}
+      propertyPath: fallDuration
+      value: 0.4
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -37999,6 +38003,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 9026582977550373306, guid: 09701594edb6f6146b2c8e80100dcb8b, type: 3}
+      propertyPath: fallDuration
+      value: 0.4
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -72398,6 +72406,10 @@ PrefabInstance:
     - target: {fileID: 8230722152063554238, guid: 6ce80bc5edc49f04da67ca9a05b4c0fe, type: 3}
       propertyPath: downForce
       value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8230722152063554238, guid: 6ce80bc5edc49f04da67ca9a05b4c0fe, type: 3}
+      propertyPath: fallDuration
+      value: 0.4
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -116844,6 +116856,10 @@ PrefabInstance:
       propertyPath: downForce
       value: -2
       objectReference: {fileID: 0}
+    - target: {fileID: 8230722152063554238, guid: 6ce80bc5edc49f04da67ca9a05b4c0fe, type: 3}
+      propertyPath: fallDuration
+      value: 0.4
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -141639,6 +141655,10 @@ PrefabInstance:
       propertyPath: downForce
       value: -2.5
       objectReference: {fileID: 0}
+    - target: {fileID: 8230722152063554238, guid: 6ce80bc5edc49f04da67ca9a05b4c0fe, type: 3}
+      propertyPath: fallDuration
+      value: 0.4
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -155501,6 +155521,10 @@ PrefabInstance:
       propertyPath: downForce
       value: -1
       objectReference: {fileID: 0}
+    - target: {fileID: 8230722152063554238, guid: 6ce80bc5edc49f04da67ca9a05b4c0fe, type: 3}
+      propertyPath: fallDuration
+      value: 0.4
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -168927,6 +168951,10 @@ PrefabInstance:
     - target: {fileID: 7122464552894375980, guid: 09701594edb6f6146b2c8e80100dcb8b, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9026582977550373306, guid: 09701594edb6f6146b2c8e80100dcb8b, type: 3}
+      propertyPath: fallDuration
+      value: 0.4
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
