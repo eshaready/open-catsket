@@ -45,7 +45,7 @@ public class Dialogue : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.Return))
+        if (Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Z) || Input.GetKeyDown(KeyCode.T))
         {
             if (textComponent.text == lines[index].text)
             {
@@ -63,6 +63,7 @@ public class Dialogue : MonoBehaviour
     {
         if (!dialogueBegun)
         {
+            textComponent.text = string.Empty;
             dialogueBegun = true;
             gameObject.SetActive(true);
             bgImg.enabled=true;
@@ -80,6 +81,15 @@ public class Dialogue : MonoBehaviour
         foreach (char c in lines[index].text.ToCharArray())
         {
             textComponent.text += c;
+
+            if (lines[index].isLeft)
+            {
+                EventBus.Publish<TextEventYou>(new TextEventYou());
+            }
+            else
+            {
+                EventBus.Publish<TextEventThem>(new TextEventThem());
+            }
             yield return new WaitForSeconds(textSpeed);
         }
     }
@@ -96,6 +106,7 @@ public class Dialogue : MonoBehaviour
         else
         {
             gameObject.SetActive(false);
+            dialogueBegun = false;
             bgImg.enabled = false;
             FollowPlayer.dontMove = false;
             characterImageLeft.enabled = false;

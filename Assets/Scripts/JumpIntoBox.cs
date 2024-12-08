@@ -8,8 +8,9 @@ public class JumpIntoBox : MonoBehaviour
     bool inBox;
     GameObject nearestBox;
     GameObject parentBox;
-    float jumpDuration = 0.2f;
+    float jumpDuration = 0.18f;
     public bool isJumping;
+    bool dying = false;
     Rigidbody rb;
     Rigidbody boxRb;
     BoxCollider boxColl;
@@ -17,7 +18,6 @@ public class JumpIntoBox : MonoBehaviour
     SpriteRenderer sr;
     CapsuleCollider catColl;
     Collider[] hitColliders;
-
     List<GameObject> nearbyBoxes;
     // nearbyBoxes logs all the boxes near to avoid the issue of 2+ being so close together that ontriggerenter/exit doesn't work properly
     // this leads to the player's parent or nearestbox not being accurate and shifting puts you in the wrong place
@@ -27,6 +27,7 @@ public class JumpIntoBox : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        
         direction = 0;
         catNearBox = false;
         inBox = false;
@@ -47,7 +48,11 @@ public class JumpIntoBox : MonoBehaviour
     {
         if (hss.getSuperState() == HasSuperStates.SuperState.GHOST && parentBox != null)
         {
-            StartCoroutine(TravelToParent(direction));
+            if (!dying)
+            {
+                StartCoroutine(TravelToParent(direction));
+            }
+            dying = true;
         }
     }
 
@@ -115,14 +120,14 @@ public class JumpIntoBox : MonoBehaviour
         // Raycast to the right
 
         if (nearestBox) { 
-            if (Physics.Raycast(nearestBox.transform.position, Vector3.right, out hit1, 1.5f, layerMask))
+            if (Physics.Raycast(nearestBox.transform.position, Vector3.right, out hit1, 1.0f, layerMask))
             {
                 // Debug.Log("Hit right");
                 Debug.DrawRay(nearestBox.transform.position, Vector3.right * hit1.distance, Color.red);
                 boolHit1 = false;
             }
             // Raycast to the left
-            if (Physics.Raycast(nearestBox.transform.position, Vector3.left, out hit2, 1.5f, layerMask))
+            if (Physics.Raycast(nearestBox.transform.position, Vector3.left, out hit2, 1.0f, layerMask))
             {
                 boolHit2 = false;
                 //Debug.Log("Hit left");
@@ -138,30 +143,33 @@ public class JumpIntoBox : MonoBehaviour
             if (boolHit1 && boolHit2 && boolHit3)
             {
                 // Draw rays to show the directions we checked but did not hit anything
-                Debug.DrawRay(nearestBox.transform.position, Vector3.right * 1.5f, Color.white);
-                Debug.DrawRay(nearestBox.transform.position, Vector3.left * 1.5f, Color.white);
+                Debug.DrawRay(nearestBox.transform.position, Vector3.right * 1.0f, Color.white);
+                Debug.DrawRay(nearestBox.transform.position, Vector3.left * 1.0f, Color.white);
                 Debug.DrawRay(nearestBox.transform.position, Vector3.up * 1.5f, Color.white);
                 //Debug.Log("Did not Hit");
             }
 
 
 
-            if (!Physics.Raycast(nearestBox.transform.position, Vector3.up, out up_unit1, 1.5f, layerMask))
+            if (!Physics.Raycast(nearestBox.transform.position, Vector3.up, out up_unit1, 1.2f, layerMask))
             {
 
                 //Debug.DrawRay(nearestBox.transform.position, Vector3.up * up_unit1.distance, Color.red, layerMask);
                 direction = 1;
             }
-            else if (!Physics.Raycast(nearestBox.transform.position, Vector3.left, out left, 1.5f, layerMask))
+            else if (!Physics.Raycast(nearestBox.transform.position, Vector3.left, out left, 1.0f, layerMask))
             {
                 //Debug.DrawRay(nearestBox.transform.position, Vector3.left * left.distance, Color.red, layerMask);
                 direction = 2;
             }
-            else if (!Physics.Raycast(nearestBox.transform.position, Vector3.right, out right, 1.5f, layerMask))
+            else if (!Physics.Raycast(nearestBox.transform.position, Vector3.right, out right, 1.0f, layerMask))
             {
 
                 //Debug.DrawRay(nearestBox.transform.position, Vector3.right * up_unit1.distance, Color.red, layerMask);
                 direction = 3;
+            } else
+            {
+                direction = 4;
             }
 
 
@@ -246,6 +254,7 @@ public class JumpIntoBox : MonoBehaviour
 
                     rb.velocity = Vector3.zero;
                     boxRb.velocity = Vector3.zero;
+                    isJumping = true;
                     StartCoroutine(JumpingAnimation(direction, false));
                 
                     // we want to actually get into the box
@@ -256,17 +265,19 @@ public class JumpIntoBox : MonoBehaviour
             }
         }
 
-        if(!catNearBox && !inBox && hss.getSuperState() == HasSuperStates.SuperState.GHOST)
+        if(!catNearBox && !inBox && hss.getSuperState() == HasSuperStates.SuperState.GHOST && !dying && !isJumping)
         {
             // if we're not near an existing box, we're not mid-anim, and we are a ghost
             // we can press shift to quickly lerp back to our parent box and become alive
-            if (Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.RightShift) && !isJumping && !inBox)
+            if ((Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.RightShift)) && !isJumping && !inBox)
             {
-                Debug.Log("Trying to shift back dir is " + direction + " can i not move " + FollowPlayer.dontMove + " parent is " + parentBox);
+                //Debug.Log("Trying to shift back dir is " + direction + " can i not move " + FollowPlayer.dontMove + " parent is " + parentBox);
                 if (direction > 0 && !FollowPlayer.dontMove)
                 {
                     rb.velocity = Vector3.zero;
                     boxRb.velocity = Vector3.zero;
+                    isJumping = true;
+                    //Debug.LogError(isJumping);
                     StartCoroutine(TravelToParent(direction));
                 }
 
@@ -345,6 +356,8 @@ public class JumpIntoBox : MonoBehaviour
 
     public IEnumerator TravelToParent(int direction)
     {
+        isJumping = true;
+
         float returnDuration = 1f;
         Vector2 targetLocation = parentBox.transform.position;
         Vector2 startLocation = transform.position;
@@ -372,17 +385,30 @@ public class JumpIntoBox : MonoBehaviour
             elapsedTime += Time.deltaTime;
             yield return null;
         }
-
+        
         yield return StartCoroutine(JumpingAnimation(direction, true));
         GetComponent<BasicMovement>().enabled = true;
         catColl.enabled = true;
 
-
+        if (dying)
+        {
+            dying = false;
+        }
     }
 
 
     IEnumerator JumpingAnimation(int direction, bool fromParent)
     {
+        if (nearestBox.transform.parent.GetComponent<BoxDestroyer>() != null)
+        {
+            if (nearestBox.transform.parent.GetComponent<BoxDestroyer>().destroyed)
+            {
+                Debug.Log("Box to be shifted into is destroyed. abort");
+                yield break;
+            }
+        }
+
+        Debug.Log("Now shifting");
         isJumping = true;
         inBox = true;
         EventBus.Publish<BeginBoxJumpEvent>(new BeginBoxJumpEvent());
@@ -399,15 +425,17 @@ public class JumpIntoBox : MonoBehaviour
                 priorPeakPosition.y = boxPosition.y+1.5f;
                 break;
             case 2:
-                priorPeakPosition.x = boxPosition.x-1.5f;
+                priorPeakPosition.x = boxPosition.x-1.0f;
                 break;
             case 3:
-                priorPeakPosition.x = boxPosition.x+1.5f;
+                priorPeakPosition.x = boxPosition.x+1.0f;
                 break;
             case 4:
                 priorPeakPosition.y += boxPosition.y+ 1.5f;
                 break;
         }
+
+        Debug.Log("Prior peak position is: " + priorPeakPosition + " & direction is " + direction);
 
         // needs two vectors so we can jump up and then in
         
