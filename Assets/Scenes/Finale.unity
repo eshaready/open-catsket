@@ -720,6 +720,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   fade: {fileID: 1330246956}
+  scene: Credits
+  waitDuration: 6
 --- !u!4 &2042663682
 Transform:
   m_ObjectHideFlags: 0

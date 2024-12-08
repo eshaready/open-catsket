@@ -271,7 +271,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_TargetDisplay: 0
 --- !u!114 &4353078385483548161
 MonoBehaviour:
@@ -406,6 +406,7 @@ MonoBehaviour:
   characterImageLeft: {fileID: 4075921413693515402}
   characterImageRight: {fileID: 6950995745894522258}
   bgImg: {fileID: 0}
+  prompt: {fileID: 0}
   lines:
   - text: Hello, how are you?
     character: {fileID: 11400000, guid: e729672304984054d96c32dce1a1cfcb, type: 2}
