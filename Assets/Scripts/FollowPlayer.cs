@@ -172,7 +172,7 @@ public class FollowPlayer : MonoBehaviour
         transform.position = targetPosition;
     }
 
-    void Update()
+    void LateUpdate()
     {
         if (Input.GetKeyDown(KeyCode.C) && currentState != CameraState.TRANSITION)
         {

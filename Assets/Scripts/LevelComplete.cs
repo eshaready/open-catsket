@@ -62,9 +62,33 @@ public class GoalReached : MonoBehaviour
     {
         fade.FadeIn();
         GameObject.FindWithTag("Player").GetComponent<BasicMovement>().spaceDisabled = false;
+
+        StartCoroutine(Music());
         yield return new WaitForSeconds(1);
         SceneManager.LoadScene(nextScene);
 
+    }
+
+    IEnumerator Music()
+    {
+
+        float elapsedTime = 0f;
+        while (elapsedTime < 1f)
+        {
+            if (SceneManager.GetActiveScene().name == "Level10" ||
+                SceneManager.GetActiveScene().name == "Level2"  ||
+                SceneManager.GetActiveScene().name == "Level6" ||
+                SceneManager.GetActiveScene().name == "Dialogue1" ||
+                SceneManager.GetActiveScene().name == "Dialogue2" ||
+                SceneManager.GetActiveScene().name == "Dialogue3" ||
+                SceneManager.GetActiveScene().name == "Level9"  || SceneManager.GetActiveScene().name == "LevelSelect" || SceneManager.GetActiveScene().name == "MainMenu")
+            {
+                MusicManager.fadeVol = 1f - (elapsedTime / 1f);
+            }
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+        MusicManager.fadeVol = 0f;
     }
 
     private void OnTriggerEnter(Collider other)

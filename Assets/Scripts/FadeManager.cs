@@ -72,18 +72,6 @@ public class FadeScript : MonoBehaviour
                 }
             }
         }
-
-        if (checkVol)
-        {
-            if (!fadeout && !fadein)
-            {
-                MusicManager.fadeVol = 1f;
-            }
-            else
-            {
-                MusicManager.fadeVol = 1 - canvasgroup.alpha;
-            }
-        }
         
     }
 
