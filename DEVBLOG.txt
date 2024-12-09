@@ -1,5 +1,5 @@
 DEVLOGS: 
-https://forums.tigsource.com/index.php?topic=76035.msg1466794#msg1466794
+https://forums.tigsource.com/index.php?topic=76035.msg1467031#msg1467031
 https://www.indiedb.com/members/eshaready/blogs
 
 PORTFOLIOS:
@@ -7,3 +7,8 @@ https://eshaready.github.io/
 http://ec2-3-16-213-120.us-east-2.compute.amazonaws.com:8000/
 https://regieleki.github.io/ 
 https://luke-waechter.github.io/
+https://universaldestro.github.io/EECs-494/
+
+UPLOADED ON:
+https://eshaready.itch.io/open-catsket
+https://gamejolt.com/games/opencatsket/950148
