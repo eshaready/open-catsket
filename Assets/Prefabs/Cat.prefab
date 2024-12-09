@@ -201,7 +201,6 @@ GameObject:
   - component: {fileID: 2759676351927651262}
   - component: {fileID: 961200832024426750}
   - component: {fileID: 6158386606415400791}
-  - component: {fileID: -3912070665247171552}
   m_Layer: 12
   m_Name: Cat
   m_TagString: Player
@@ -527,15 +526,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   grabbing: 0
---- !u!114 &-3912070665247171552
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7162634377994547556}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b599635cc6564f14f9f1f41882df8e63, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
